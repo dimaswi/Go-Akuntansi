@@ -1,17 +1,20 @@
 import React, { useEffect, useState } from 'react';
 import AppLayout from '@/layouts/app-layout';
+import api from '@/api/client';
 import { assetApi, AssetRoom } from '@/api/asset';
 import { Button } from '@/components/ui/button';
+import { BarcodeCard } from '@/components/aset/barcode-card';
 import { Can } from '@/components/can';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { toast } from 'sonner';
-import { DoorOpen, ArrowLeft, Edit3, RefreshCw } from 'lucide-react';
+import { DoorOpen, ArrowLeft, Edit3, RefreshCw, Printer } from 'lucide-react';
 
 export const AssetRoomShow: React.FC = () => {
     const { id } = useParams<{ id: string }>();
     const navigate = useNavigate();
     const [room, setRoom] = useState<AssetRoom | null>(null);
     const [loading, setLoading] = useState<boolean>(true);
+    const [printingAll, setPrintingAll] = useState<boolean>(false);
 
     useEffect(() => {
         const fetchDetail = async () => {
@@ -95,18 +98,60 @@ export const AssetRoomShow: React.FC = () => {
                             </div>
                         </div>
 
-                        <Can permission={['aset.rooms.edit', 'aset.assets.edit']}>
-                            <Link to={`/rooms/${room.id}/edit`}>
-                                <Button
-                                    size="sm"
-                                    className="bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 hover:bg-neutral-800 rounded-none h-8 px-3 text-xs font-semibold gap-1.5 shadow-none"
-                                >
-                                    <Edit3 className="size-3.5" />
-                                    <span>Edit Ruangan</span>
-                                </Button>
-                            </Link>
-                        </Can>
+                        <div className="flex flex-wrap items-center gap-2">
+                            <Button
+                                type="button"
+                                variant="outline"
+                                size="sm"
+                                disabled={printingAll || (room.assets_count || 0) === 0}
+                                onClick={async () => {
+                                    try {
+                                        setPrintingAll(true);
+                                        const res = await api.get(`/aset/rooms/${room.id}/assets-labels-pdf`, {
+                                            params: { origin: window.location.origin },
+                                            responseType: 'blob',
+                                        });
+                                        const blobUrl = URL.createObjectURL(new Blob([res.data], { type: 'application/pdf' }));
+                                        window.open(blobUrl, '_blank', 'noopener,noreferrer');
+                                    } catch (err: any) {
+                                        toast.error(err?.response?.data?.message || 'Gagal membuat PDF label aset ruangan');
+                                    } finally {
+                                        setPrintingAll(false);
+                                    }
+                                }}
+                                className="rounded-none h-8 px-3 text-xs font-semibold gap-1.5 shadow-none border-neutral-200 dark:border-neutral-800"
+                                title={(room.assets_count || 0) === 0 ? 'Belum ada aset di ruangan ini' : 'Cetak semua label aset di ruangan ini (A4 4×6)'}
+                            >
+                                <Printer className="size-3.5" />
+                                <span>
+                                    {printingAll
+                                        ? 'Menyiapkan PDF...'
+                                        : `Cetak Semua Aset Ruangan (${room.assets_count || 0})`}
+                                </span>
+                            </Button>
+                            <Can permission={['aset.rooms.edit', 'aset.assets.edit']}>
+                                <Link to={`/rooms/${room.id}/edit`}>
+                                    <Button
+                                        size="sm"
+                                        className="bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 hover:bg-neutral-800 rounded-none h-8 px-3 text-xs font-semibold gap-1.5 shadow-none"
+                                    >
+                                        <Edit3 className="size-3.5" />
+                                        <span>Edit Ruangan</span>
+                                    </Button>
+                                </Link>
+                            </Can>
+                        </div>
                     </div>
+
+                    {/* Barcode / QR Code Ruangan */}
+                    <BarcodeCard
+                        title="Barcode / QR Code Ruangan"
+                        code={room.code}
+                        name={room.name}
+                        subtitle={[room.building, room.floor].filter(Boolean).join(' • ') || undefined}
+                        scanPath={`/public/aset/rooms/${room.id}`}
+                        pdfPath={`/aset/rooms/${room.id}/label-pdf`}
+                    />
 
                     {/* Detail Grid */}
                     <div className="p-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">

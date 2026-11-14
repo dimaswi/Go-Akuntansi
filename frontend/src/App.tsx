@@ -173,6 +173,8 @@ import { SalaryInputGaji } from '@/pages/penggajian/input-gaji';
 import { SalaryPostToJournal } from '@/pages/penggajian/post-to-journal';
 import { MySalaryPage } from '@/pages/penggajian/my-salary';
 import { SalarySlipPage } from '@/pages/penggajian/slip';
+import PublicAssetScanPage from '@/pages/public/asset-scan';
+import PublicRoomScanPage from '@/pages/public/room-scan';
 import ProtectedRoute from '@/components/protected-route';
 
 export const App: React.FC = () => {
@@ -183,6 +185,10 @@ export const App: React.FC = () => {
                 <Routes>
                     {/* Login Public */}
                     <Route path="/login" element={<LoginPage />} />
+
+                    {/* Public Barcode Scan Pages (No Login Required) */}
+                    <Route path="/public/aset/assets/:id" element={<PublicAssetScanPage />} />
+                    <Route path="/public/aset/rooms/:id" element={<PublicRoomScanPage />} />
 
                     {/* Protected ERP Routes */}
                     <Route element={<ProtectedRoute />}>

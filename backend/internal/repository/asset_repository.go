@@ -27,6 +27,7 @@ type AssetRepository interface {
 
 	// Assets
 	GetAssets(page, perPage int, search string, categoryID, departmentID uint, status string) ([]model.Asset, int64, error)
+	GetAssetsByLocation(location string) ([]model.Asset, error)
 	GetAssetByID(id uint) (*model.Asset, error)
 	CreateAsset(asset *model.Asset) error
 	UpdateAsset(asset *model.Asset) error
@@ -230,6 +231,16 @@ func (r *assetRepository) GetAssets(page, perPage int, search string, categoryID
 	offset := (page - 1) * perPage
 	err := query.Order("id DESC").Limit(perPage).Offset(offset).Find(&assets).Error
 	return assets, total, err
+}
+
+func (r *assetRepository) GetAssetsByLocation(location string) ([]model.Asset, error) {
+	var assets []model.Asset
+	err := r.db.Preload("Category").
+		Preload("Department").
+		Where("location = ?", location).
+		Order("code ASC, id DESC").
+		Find(&assets).Error
+	return assets, err
 }
 
 func (r *assetRepository) GetAssetByID(id uint) (*model.Asset, error) {

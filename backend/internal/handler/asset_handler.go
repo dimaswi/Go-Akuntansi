@@ -227,6 +227,45 @@ func (h *AssetHandler) GetAssetByID(c *gin.Context) {
 	c.JSON(http.StatusOK, gin.H{"success": true, "data": data})
 }
 
+func (h *AssetHandler) GetPublicAssetByID(c *gin.Context) {
+	id, err := strconv.Atoi(c.Param("id"))
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"success": false, "message": "ID tidak valid"})
+		return
+	}
+	data, err := h.service.GetAssetByID(uint(id))
+	if err != nil {
+		c.JSON(http.StatusNotFound, gin.H{"success": false, "message": "Aset tidak ditemukan"})
+		return
+	}
+	c.JSON(http.StatusOK, gin.H{"success": true, "data": data})
+}
+
+func (h *AssetHandler) GetPublicRoomWithAssets(c *gin.Context) {
+	id, err := strconv.Atoi(c.Param("id"))
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"success": false, "message": "ID ruangan tidak valid"})
+		return
+	}
+	room, err := h.service.GetRoomByID(uint(id))
+	if err != nil {
+		c.JSON(http.StatusNotFound, gin.H{"success": false, "message": "Ruangan tidak ditemukan"})
+		return
+	}
+	assets, err := h.service.GetAssetsByLocation(room.Name)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"success": false, "message": "Gagal memuat daftar aset ruangan"})
+		return
+	}
+	c.JSON(http.StatusOK, gin.H{
+		"success": true,
+		"data": gin.H{
+			"room":   room,
+			"assets": assets,
+		},
+	})
+}
+
 func (h *AssetHandler) CreateAsset(c *gin.Context) {
 	var input model.Asset
 	if err := c.ShouldBindJSON(&input); err != nil {

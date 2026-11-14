@@ -106,6 +106,13 @@ func main() {
 				authGroup.POST("/logout", authHandler.Logout)
 			}
 
+			// Public Asset & Room Barcode Scan Endpoints (No Auth Required)
+			publicAset := api.Group("/public/aset")
+			{
+				publicAset.GET("/assets/:id", assetHandler.GetPublicAssetByID)
+				publicAset.GET("/rooms/:id", assetHandler.GetPublicRoomWithAssets)
+			}
+
 			// Auth Me & Session
 			api.GET("/auth/me", middleware.AuthMiddleware(db), authHandler.GetProfile)
 			api.POST("/auth/change-password", middleware.AuthMiddleware(db), authHandler.ChangePassword)
@@ -321,6 +328,8 @@ func main() {
 				// Master Ruangan Aset
 				asetGroup.GET("/rooms", assetHandler.GetRooms)
 				asetGroup.GET("/rooms/:id", assetHandler.GetRoomByID)
+				asetGroup.GET("/rooms/:id/label-pdf", assetHandler.GetRoomLabelPDF)
+				asetGroup.GET("/rooms/:id/assets-labels-pdf", assetHandler.GetRoomAssetsLabelsPDF)
 				asetGroup.POST("/rooms", assetHandler.CreateRoom)
 				asetGroup.PUT("/rooms/:id", assetHandler.UpdateRoom)
 				asetGroup.DELETE("/rooms/:id", assetHandler.DeleteRoom)
@@ -328,6 +337,8 @@ func main() {
 				// Daftar Aset
 				asetGroup.GET("/assets", assetHandler.GetAssets)
 				asetGroup.GET("/assets/:id", assetHandler.GetAssetByID)
+				asetGroup.GET("/assets/:id/label-pdf", assetHandler.GetAssetLabelPDF)
+				asetGroup.POST("/labels/pdf", assetHandler.PostBatchLabelsPDF)
 				asetGroup.POST("/assets", assetHandler.CreateAsset)
 				asetGroup.PUT("/assets/:id", assetHandler.UpdateAsset)
 				asetGroup.DELETE("/assets/:id", assetHandler.DeleteAsset)

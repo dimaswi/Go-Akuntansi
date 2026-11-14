@@ -1,4 +1,12 @@
+import axios from 'axios';
 import api from './client';
+
+const publicApi = axios.create({
+    baseURL: import.meta.env.VITE_API_URL || 'http://localhost:8080/api/v1',
+    headers: {
+        'Content-Type': 'application/json',
+    },
+});
 
 export interface AssetCategory {
     id: number;
@@ -277,5 +285,11 @@ export const assetApi = {
         api.get<{ success: boolean; data: AssetBudget }>(`/aset/budgets/${id}`),
     createBudget: (data: Partial<AssetBudget>) =>
         api.post<{ success: boolean; data: AssetBudget }>('/aset/budgets', data),
+
+    // Public Scan Endpoints (No Auth Required)
+    getPublicAsset: (id: number | string) =>
+        publicApi.get<{ success: boolean; data: Asset }>(`/public/aset/assets/${id}`),
+    getPublicRoom: (id: number | string) =>
+        publicApi.get<{ success: boolean; data: { room: AssetRoom; assets: Asset[] } }>(`/public/aset/rooms/${id}`),
 };
 

@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Can } from '@/components/can';
 import { DataTable, Column } from '@/components/data-table';
 import { StatusIcon } from '@/components/status-icon';
+import { BarcodeCard } from '@/components/aset/barcode-card';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
@@ -232,6 +233,16 @@ export const AssetShow: React.FC = () => {
                             </Can>
                         </div>
                     </div>
+
+                    {/* Barcode / QR Code Aset */}
+                    <BarcodeCard
+                        title="Barcode / QR Code Aset"
+                        code={asset.code}
+                        name={asset.name}
+                        subtitle={asset.location ? `Lokasi: ${asset.location}` : undefined}
+                        scanPath={`/public/aset/assets/${asset.id}`}
+                        pdfPath={`/aset/assets/${asset.id}/label-pdf`}
+                    />
 
                     {/* Metadata Strip (Clean, Flat, No nested border cards) */}
                     <div className="p-4 grid grid-cols-2 sm:grid-cols-4 gap-4 border-b border-neutral-200 dark:border-neutral-800 bg-neutral-50/50 dark:bg-neutral-900/20 text-xs">

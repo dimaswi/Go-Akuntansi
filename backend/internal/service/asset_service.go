@@ -27,6 +27,7 @@ type AssetService interface {
 
 	// Assets
 	GetAssets(page, perPage int, search string, categoryID, departmentID uint, status string) ([]model.Asset, int64, error)
+	GetAssetsByLocation(location string) ([]model.Asset, error)
 	GetAssetByID(id uint) (*model.Asset, error)
 	CreateAsset(asset *model.Asset) error
 	UpdateAsset(asset *model.Asset) error
@@ -151,6 +152,10 @@ func (s *assetService) GetAssets(page, perPage int, search string, categoryID, d
 		perPage = 10
 	}
 	return s.repo.GetAssets(page, perPage, search, categoryID, departmentID, status)
+}
+
+func (s *assetService) GetAssetsByLocation(location string) ([]model.Asset, error) {
+	return s.repo.GetAssetsByLocation(location)
 }
 
 func (s *assetService) GetAssetByID(id uint) (*model.Asset, error) {
