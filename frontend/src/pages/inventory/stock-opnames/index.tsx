@@ -1,6 +1,7 @@
 import NativeSearchableSelect from '@/components/ui/native-searchable-select';
 import React, { useEffect, useState } from 'react';
 import AppLayout from '@/layouts/app-layout';
+import { StatusIcon } from '@/components/status-icon';
 import { inventoryApi, StockOpname } from '@/api/inventory';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -264,14 +265,7 @@ export const StockOpnamesIndex: React.FC = () => {
                                                 {opn.notes || '-'}
                                             </td>
                                             <td className="py-2 px-3 text-center whitespace-nowrap">
-                                                <span className={cn(
-                                                    'inline-block px-2 py-0.5 text-[10px] font-mono font-semibold uppercase tracking-wider border rounded-none',
-                                                    opn.status === 'completed'
-                                                        ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400 border-emerald-300 dark:border-emerald-800'
-                                                        : 'bg-neutral-100 text-neutral-600 dark:bg-neutral-800 dark:text-neutral-400 border-neutral-300 dark:border-neutral-700'
-                                                )}>
-                                                    {opn.status}
-                                                </span>
+                                                <StatusIcon status={opn.status} />
                                             </td>
                                             <td
                                                 className="py-2 px-3 text-right whitespace-nowrap"

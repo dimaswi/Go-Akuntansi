@@ -1,5 +1,6 @@
 import React, { useEffect, useState, useMemo } from 'react';
 import AppLayout from '@/layouts/app-layout';
+import { StatusIcon } from '@/components/status-icon';
 import { salaryApi, SalaryBatch, SalarySummary } from '@/api/salary';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -351,18 +352,7 @@ export const SalaryBatchesIndex: React.FC = () => {
                                             </td>
                                             <td className="py-2 px-3 text-center font-sans">
                                                 <div>
-                                                    <span
-                                                        className={cn(
-                                                            'px-2 py-0.5 text-[10px] font-mono font-bold uppercase rounded-none border',
-                                                            row.status === 'posted'
-                                                                ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400 border-emerald-300 dark:border-emerald-800'
-                                                                : row.status === 'done'
-                                                                ? 'bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-400 border-blue-300 dark:border-blue-800'
-                                                                : 'bg-neutral-100 text-neutral-600 dark:bg-neutral-800 dark:text-neutral-400 border-neutral-300 dark:border-neutral-700'
-                                                        )}
-                                                    >
-                                                        {row.status}
-                                                    </span>
+                                                    <StatusIcon status={row.status === 'done' ? 'completed' : row.status} label={row.status?.toUpperCase()} />
                                                     {row.journal && (
                                                         <div className="text-[10px] text-neutral-500 font-mono mt-0.5">
                                                             {row.journal.nomor_jurnal}

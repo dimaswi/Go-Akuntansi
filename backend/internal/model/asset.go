@@ -65,10 +65,32 @@ func (AssetCategory) TableName() string {
 	return "asset_categories"
 }
 
+// AssetRoom mewakili master ruangan / lokasi fisik aset tetap
+type AssetRoom struct {
+	ID           uint        `gorm:"primaryKey" json:"id"`
+	Code         string      `gorm:"type:varchar(30);unique;not null" json:"code"`
+	Name         string      `gorm:"type:varchar(255);not null" json:"name"`
+	Building     string      `gorm:"type:varchar(100)" json:"building"`
+	Floor        string      `gorm:"type:varchar(50)" json:"floor"`
+	DepartmentID *uint       `json:"department_id"`
+	Department   *Department `gorm:"foreignKey:DepartmentID" json:"department,omitempty"`
+	Description  string      `gorm:"type:text" json:"description"`
+	IsActive     bool        `gorm:"column:is_active;default:true" json:"is_active"`
+	CreatedAt    time.Time   `json:"created_at"`
+	UpdatedAt    time.Time   `json:"updated_at"`
+
+	// Virtual count
+	AssetsCount int64 `gorm:"-" json:"assets_count,omitempty"`
+}
+
+func (AssetRoom) TableName() string {
+	return "asset_rooms"
+}
+
 // Asset mewakili master aset tetap
 type Asset struct {
 	ID          uint   `gorm:"primaryKey" json:"id"`
-	Code        string `gorm:"type:varchar(30);unique;not null" json:"code"` // AST-2026-0001
+	Code        string `gorm:"type:varchar(150);unique;not null" json:"code"` // 0001-ME-NAMA ASET-2026-001
 	Name        string `gorm:"type:varchar(255);not null" json:"name"`
 	Description string `gorm:"type:text" json:"description"`
 
@@ -87,7 +109,7 @@ type Asset struct {
 	PlateNumber  string `gorm:"type:varchar(50)" json:"plate_number"`
 
 	// Pembelian / Perolehan
-	AcquisitionDate time.Time `gorm:"type:date;not null" json:"acquisition_date"`
+	AcquisitionDate FlexTime  `gorm:"type:date;not null" json:"acquisition_date"`
 	AcquisitionType string    `gorm:"type:varchar(30);default:'purchase'" json:"acquisition_type"` // purchase, donation, transfer_in, leasing, self_built
 	AcquisitionCost float64   `gorm:"type:decimal(15,2);not null" json:"acquisition_cost"`
 	PurchaseID      *uint     `json:"purchase_id"`
@@ -99,18 +121,33 @@ type Asset struct {
 	DepreciationMethod      string    `gorm:"type:varchar(30);default:'straight_line'" json:"depreciation_method"`
 	CurrentBookValue        float64   `gorm:"type:decimal(15,2);not null" json:"current_book_value"`
 	AccumulatedDepreciation float64   `gorm:"type:decimal(15,2);default:0" json:"accumulated_depreciation"`
-	DepreciationStartDate   time.Time `gorm:"type:date;not null" json:"depreciation_start_date"`
+	DepreciationStartDate   FlexTime  `gorm:"type:date;not null" json:"depreciation_start_date"`
 
 	// Status & Kondisi
 	Status    string `gorm:"type:varchar(20);default:'active'" json:"status"`    // active, maintenance, disposed, inactive
 	Condition string `gorm:"type:varchar(20);default:'good'" json:"condition"` // excellent, good, fair, poor, damaged
 
 	// Tambahan
-	WarrantyExpiryDate *time.Time `gorm:"type:date" json:"warranty_expiry_date"`
+	Barcode            string     `gorm:"type:varchar(100)" json:"barcode"`
+	AssignedTo         string     `gorm:"type:varchar(255)" json:"assigned_to"`
+	VendorSupplier     string     `gorm:"type:varchar(255)" json:"vendor_supplier"`
+	InvoiceNumber      string     `gorm:"type:varchar(100)" json:"invoice_number"`
+	WarrantyExpiryDate *FlexTime  `gorm:"type:date" json:"warranty_expiry_date"`
 	Photo              string     `gorm:"type:varchar(255)" json:"photo"`
 	Notes              string     `gorm:"type:text" json:"notes"`
-	CreatedByID        *uint      `json:"created_by"`
+	CreatedByID        *uint      `gorm:"column:created_by" json:"created_by"`
 	CreatedBy          *User      `gorm:"foreignKey:CreatedByID" json:"created_by_user,omitempty"`
+
+	// Alias JSON untuk kompatibilitas frontend
+	PurchaseDate  *FlexTime `gorm:"-" json:"purchase_date,omitempty"`
+	PurchaseCost  *float64  `gorm:"-" json:"purchase_cost,omitempty"`
+	ResidualValue *float64  `gorm:"-" json:"residual_value,omitempty"`
+	BookValue     *float64  `gorm:"-" json:"book_value,omitempty"`
+
+	Depreciations []AssetDepreciation `gorm:"foreignKey:AssetID" json:"depreciations,omitempty"`
+	Maintenances  []AssetMaintenance  `gorm:"foreignKey:AssetID" json:"maintenances,omitempty"`
+	Transfers     []AssetTransfer     `gorm:"foreignKey:AssetID" json:"transfers,omitempty"`
+	Disposals     []AssetDisposal     `gorm:"foreignKey:AssetID" json:"disposals,omitempty"`
 
 	CreatedAt time.Time  `json:"created_at"`
 	UpdatedAt time.Time  `json:"updated_at"`
@@ -121,12 +158,47 @@ func (Asset) TableName() string {
 	return "assets"
 }
 
+func (a *Asset) SyncAliases() {
+	if a.PurchaseDate != nil && !a.PurchaseDate.IsZero() && a.AcquisitionDate.IsZero() {
+		a.AcquisitionDate = *a.PurchaseDate
+	}
+	if a.AcquisitionDate.IsZero() {
+		a.AcquisitionDate = FlexTime{Time: time.Now()}
+	}
+	if a.DepreciationStartDate.IsZero() {
+		a.DepreciationStartDate = a.AcquisitionDate
+	}
+	if a.PurchaseCost != nil && a.AcquisitionCost == 0 {
+		a.AcquisitionCost = *a.PurchaseCost
+	}
+	if a.ResidualValue != nil && a.SalvageValue == 0 {
+		a.SalvageValue = *a.ResidualValue
+	}
+}
+
+func (a *Asset) BeforeSave(tx *gorm.DB) error {
+	a.SyncAliases()
+	return nil
+}
+
+func (a *Asset) AfterFind(tx *gorm.DB) error {
+	acqDate := a.AcquisitionDate
+	acqCost := a.AcquisitionCost
+	salvage := a.SalvageValue
+	bookVal := a.CurrentBookValue
+	a.PurchaseDate = &acqDate
+	a.PurchaseCost = &acqCost
+	a.ResidualValue = &salvage
+	a.BookValue = &bookVal
+	return nil
+}
+
 // AssetDepreciation riwayat kalkulasi & jurnal penyusutan
 type AssetDepreciation struct {
 	ID                      uint      `gorm:"primaryKey" json:"id"`
 	AssetID                 uint      `gorm:"not null" json:"asset_id"`
 	Asset                   *Asset    `gorm:"foreignKey:AssetID" json:"asset,omitempty"`
-	PeriodDate              time.Time `gorm:"type:date;not null" json:"period_date"`
+	PeriodDate              FlexTime  `gorm:"type:date;not null" json:"period_date"`
 	PeriodNumber            int       `gorm:"not null" json:"period_number"`
 	DepreciationAmount      float64   `gorm:"type:decimal(15,2);not null" json:"depreciation_amount"`
 	AccumulatedDepreciation float64   `gorm:"type:decimal(15,2);not null" json:"accumulated_depreciation"`
@@ -135,7 +207,7 @@ type AssetDepreciation struct {
 	JurnalID                *uint     `json:"jurnal_id"`
 	Jurnal                  *Journal  `gorm:"foreignKey:JurnalID" json:"jurnal,omitempty"`
 	Notes                   string    `gorm:"type:text" json:"notes"`
-	CreatedByID             *uint     `json:"created_by"`
+	CreatedByID             *uint     `gorm:"column:created_by" json:"created_by"`
 	CreatedBy               *User     `gorm:"foreignKey:CreatedByID" json:"created_by_user,omitempty"`
 	CreatedAt               time.Time `json:"created_at"`
 	UpdatedAt               time.Time `json:"updated_at"`
@@ -153,22 +225,57 @@ type AssetMaintenance struct {
 	Asset             *Asset     `gorm:"foreignKey:AssetID" json:"asset,omitempty"`
 	Type              string     `gorm:"type:varchar(30);not null" json:"type"` // preventive, corrective, emergency
 	Description       string     `gorm:"type:text;not null" json:"description"`
-	ScheduledDate     time.Time  `gorm:"type:date;not null" json:"scheduled_date"`
-	CompletedDate     *time.Time `gorm:"type:date" json:"completed_date"`
+	ScheduledDate     FlexTime   `gorm:"type:date;not null" json:"scheduled_date"`
+	CompletedDate     *FlexTime  `gorm:"type:date" json:"completed_date"`
 	Cost              float64    `gorm:"type:decimal(15,2);default:0" json:"cost"`
-	Vendor            string     `gorm:"type:varchar(255)" json:"vendor"`
-	VendorContact     string     `gorm:"type:varchar(255)" json:"vendor_contact"`
-	Status            string     `gorm:"type:varchar(20);default:'scheduled'" json:"status"` // scheduled, in_progress, completed, cancelled
-	Notes             string     `gorm:"type:text" json:"notes"`
-	Result            string     `gorm:"type:text" json:"result"`
-	CreatedByID       *uint      `json:"created_by"`
-	CreatedBy         *User      `gorm:"foreignKey:CreatedByID" json:"created_by_user,omitempty"`
-	CreatedAt         time.Time  `json:"created_at"`
-	UpdatedAt         time.Time  `json:"updated_at"`
+	Vendor              string     `gorm:"type:varchar(255)" json:"vendor"`
+	VendorContact       string     `gorm:"type:varchar(255)" json:"vendor_contact"`
+	PerformedBy         string     `gorm:"type:varchar(255)" json:"performed_by"`
+	NextMaintenanceDate *FlexTime  `gorm:"type:date" json:"next_maintenance_date"`
+	Status              string     `gorm:"type:varchar(20);default:'scheduled'" json:"status"` // scheduled, in_progress, completed, cancelled
+	Notes               string     `gorm:"type:text" json:"notes"`
+	Result              string     `gorm:"type:text" json:"result"`
+	CreatedByID         *uint      `gorm:"column:created_by" json:"created_by"`
+	CreatedBy           *User      `gorm:"foreignKey:CreatedByID" json:"created_by_user,omitempty"`
+	CreatedAt           time.Time  `json:"created_at"`
+	UpdatedAt           time.Time  `json:"updated_at"`
+
+	// Alias JSON untuk kompatibilitas frontend
+	MaintenanceDate *FlexTime `gorm:"-" json:"maintenance_date,omitempty"`
+	ServiceType     string    `gorm:"-" json:"service_type,omitempty"`
+	VendorName      string    `gorm:"-" json:"vendor_name,omitempty"`
 }
 
 func (AssetMaintenance) TableName() string {
 	return "asset_maintenances"
+}
+
+func (m *AssetMaintenance) BeforeSave(tx *gorm.DB) error {
+	if m.MaintenanceDate != nil && !m.MaintenanceDate.IsZero() && m.ScheduledDate.IsZero() {
+		m.ScheduledDate = *m.MaintenanceDate
+	}
+	if m.ScheduledDate.IsZero() {
+		m.ScheduledDate = FlexTime{Time: time.Now()}
+	}
+	if m.ServiceType != "" && m.Type == "" {
+		m.Type = m.ServiceType
+	}
+	if m.VendorName != "" && m.Vendor == "" {
+		m.Vendor = m.VendorName
+	}
+	return nil
+}
+
+func (m *AssetMaintenance) AfterFind(tx *gorm.DB) error {
+	sched := m.ScheduledDate
+	m.MaintenanceDate = &sched
+	if m.ServiceType == "" {
+		m.ServiceType = m.Type
+	}
+	if m.VendorName == "" {
+		m.VendorName = m.Vendor
+	}
+	return nil
 }
 
 // AssetDisposal pelepasan / penghapusan aset
@@ -177,7 +284,7 @@ type AssetDisposal struct {
 	DisposalNumber      string     `gorm:"type:varchar(30);unique;not null" json:"disposal_number"` // DSP-2026-0001
 	AssetID             uint       `gorm:"not null" json:"asset_id"`
 	Asset               *Asset     `gorm:"foreignKey:AssetID" json:"asset,omitempty"`
-	DisposalDate        time.Time  `gorm:"type:date;not null" json:"disposal_date"`
+	DisposalDate        FlexTime   `gorm:"type:date;not null" json:"disposal_date"`
 	DisposalMethod      string     `gorm:"type:varchar(30);not null" json:"disposal_method"` // sale, scrap, donation, trade_in, write_off
 	DisposalPrice       float64    `gorm:"type:decimal(15,2);default:0" json:"disposal_price"`
 	BookValueAtDisposal float64    `gorm:"type:decimal(15,2);not null" json:"book_value_at_disposal"`
@@ -187,18 +294,53 @@ type AssetDisposal struct {
 	Status              string     `gorm:"type:varchar(20);default:'pending'" json:"status"` // pending, approved, completed, cancelled
 	JurnalID            *uint      `json:"jurnal_id"`
 	Jurnal              *Journal   `gorm:"foreignKey:JurnalID" json:"jurnal,omitempty"`
-	ApprovedByID        *uint      `json:"approved_by"`
+	ApprovedByID        *uint      `gorm:"column:approved_by" json:"approved_by"`
 	ApprovedBy          *User      `gorm:"foreignKey:ApprovedByID" json:"approved_by_user,omitempty"`
 	ApprovedAt          *time.Time `json:"approved_at"`
 	Notes               string     `gorm:"type:text" json:"notes"`
-	CreatedByID         *uint      `json:"created_by"`
+	CreatedByID         *uint      `gorm:"column:created_by" json:"created_by"`
 	CreatedBy           *User      `gorm:"foreignKey:CreatedByID" json:"created_by_user,omitempty"`
 	CreatedAt           time.Time  `json:"created_at"`
 	UpdatedAt           time.Time  `json:"updated_at"`
+
+	// Alias JSON untuk kompatibilitas frontend
+	DisposalType string   `gorm:"-" json:"disposal_type,omitempty"`
+	SaleProceeds *float64 `gorm:"-" json:"sale_proceeds,omitempty"`
+	Recipient    string   `gorm:"-" json:"recipient,omitempty"`
 }
 
 func (AssetDisposal) TableName() string {
 	return "asset_disposals"
+}
+
+func (d *AssetDisposal) BeforeSave(tx *gorm.DB) error {
+	if d.DisposalDate.IsZero() {
+		d.DisposalDate = FlexTime{Time: time.Now()}
+	}
+	if d.DisposalType != "" && d.DisposalMethod == "" {
+		d.DisposalMethod = d.DisposalType
+	}
+	if d.SaleProceeds != nil && d.DisposalPrice == 0 {
+		d.DisposalPrice = *d.SaleProceeds
+	}
+	if d.Recipient != "" && d.BuyerInfo == "" {
+		d.BuyerInfo = d.Recipient
+	}
+	return nil
+}
+
+func (d *AssetDisposal) AfterFind(tx *gorm.DB) error {
+	if d.DisposalType == "" {
+		d.DisposalType = d.DisposalMethod
+	}
+	price := d.DisposalPrice
+	if d.SaleProceeds == nil {
+		d.SaleProceeds = &price
+	}
+	if d.Recipient == "" {
+		d.Recipient = d.BuyerInfo
+	}
+	return nil
 }
 
 // AssetTransfer mutasi / transfer aset antar unit
@@ -207,18 +349,21 @@ type AssetTransfer struct {
 	TransferNumber   string     `gorm:"type:varchar(30);unique;not null" json:"transfer_number"` // ATR-2026-0001
 	AssetID          uint       `gorm:"not null" json:"asset_id"`
 	Asset            *Asset     `gorm:"foreignKey:AssetID" json:"asset,omitempty"`
-	FromDepartmentID uint       `gorm:"not null" json:"from_department_id"`
+	FromDepartmentID *uint       `json:"from_department_id"`
 	FromDepartment   *Department `gorm:"foreignKey:FromDepartmentID" json:"from_department,omitempty"`
-	ToDepartmentID   uint       `gorm:"not null" json:"to_department_id"`
+	ToDepartmentID   *uint       `json:"to_department_id"`
 	ToDepartment     *Department `gorm:"foreignKey:ToDepartmentID" json:"to_department,omitempty"`
-	TransferDate     time.Time  `gorm:"type:date;not null" json:"transfer_date"`
+	FromLocation     string      `gorm:"type:varchar(255)" json:"from_location"`
+	ToLocation       string      `gorm:"type:varchar(255)" json:"to_location"`
+	ReceivedBy       string      `gorm:"type:varchar(255)" json:"received_by"`
+	TransferDate     FlexTime   `gorm:"type:date;not null" json:"transfer_date"`
 	Reason           string     `gorm:"type:text" json:"reason"`
 	Status           string     `gorm:"type:varchar(20);default:'pending'" json:"status"` // pending, approved, completed, cancelled
-	ApprovedByID     *uint      `json:"approved_by"`
+	ApprovedByID     *uint      `gorm:"column:approved_by" json:"approved_by"`
 	ApprovedBy       *User      `gorm:"foreignKey:ApprovedByID" json:"approved_by_user,omitempty"`
 	ApprovedAt       *time.Time `json:"approved_at"`
 	Notes            string     `gorm:"type:text" json:"notes"`
-	CreatedByID      *uint      `json:"created_by"`
+	CreatedByID      *uint      `gorm:"column:created_by" json:"created_by"`
 	CreatedBy        *User      `gorm:"foreignKey:CreatedByID" json:"created_by_user,omitempty"`
 	CreatedAt        time.Time  `json:"created_at"`
 	UpdatedAt        time.Time  `json:"updated_at"`
@@ -244,13 +389,13 @@ type AssetBudget struct {
 	TotalRealized float64     `gorm:"type:decimal(15,2);default:0" json:"total_realized"`
 	RealizedAmount float64    `gorm:"-" json:"realized_amount,omitempty"`
 	Status        string      `gorm:"type:varchar(20);default:'draft'" json:"status"` // draft, submitted, approved, closed
-	SubmittedByID *uint       `json:"submitted_by"`
+	SubmittedByID *uint       `gorm:"column:submitted_by" json:"submitted_by"`
 	SubmittedBy   *User       `gorm:"foreignKey:SubmittedByID" json:"submitted_by_user,omitempty"`
 	SubmittedAt   *time.Time  `json:"submitted_at"`
-	ApprovedByID  *uint       `json:"approved_by"`
+	ApprovedByID  *uint       `gorm:"column:approved_by" json:"approved_by"`
 	ApprovedBy    *User       `gorm:"foreignKey:ApprovedByID" json:"approved_by_user,omitempty"`
 	ApprovedAt    *time.Time  `json:"approved_at"`
-	CreatedByID   *uint       `json:"created_by"`
+	CreatedByID   *uint       `gorm:"column:created_by" json:"created_by"`
 	CreatedBy     *User       `gorm:"foreignKey:CreatedByID" json:"created_by_user,omitempty"`
 	CreatedAt     time.Time   `json:"created_at"`
 	UpdatedAt     time.Time   `json:"updated_at"`

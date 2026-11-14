@@ -2,6 +2,7 @@ import NativeSearchableSelect from '@/components/ui/native-searchable-select';
 import React, { useState, useEffect, useCallback } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import AppLayout from '@/layouts/app-layout';
+import { StatusIcon } from '@/components/status-icon';
 import api from '@/api/client';
 import { BankAccount } from '@/types/kas';
 import { Button } from '@/components/ui/button';
@@ -353,16 +354,7 @@ export default function BankAccountIndex() {
                                                 {formatRupiah(Number(acc.saldo_berjalan) || 0)}
                                             </td>
                                             <td className="py-1.5 px-3 text-center whitespace-nowrap">
-                                                <span
-                                                    className={cn(
-                                                        'inline-block px-1.5 py-0 rounded-none text-[11px] font-semibold uppercase tracking-wider border whitespace-nowrap',
-                                                        acc.is_aktif
-                                                            ? 'bg-emerald-50 text-emerald-700 border-emerald-300 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800'
-                                                            : 'bg-neutral-100 text-neutral-700 border-neutral-300 dark:bg-neutral-800 dark:text-neutral-300 dark:border-neutral-700'
-                                                    )}
-                                                >
-                                                    {acc.is_aktif ? 'Aktif' : 'Non-Aktif'}
-                                                </span>
+                                                <StatusIcon status={acc.is_aktif} label={acc.is_aktif ? 'Aktif' : 'Non-Aktif'} />
                                             </td>
                                             <td
                                                 className="py-1.5 px-3 text-right whitespace-nowrap"

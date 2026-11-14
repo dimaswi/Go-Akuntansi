@@ -155,17 +155,19 @@ export const AssetCategoryCreate: React.FC = () => {
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
                                 <div>
                                     <label className="block text-neutral-700 dark:text-neutral-300 font-bold mb-1">
-                                        Kode Kategori (Opsional)
+                                        Kode Kategori
                                     </label>
-                                    <Input
+                                    <SearchableSelect
                                         value={form.code}
-                                        onChange={(e) => setForm({ ...form, code: e.target.value })}
-                                        placeholder="Otomatis jika dikosongkan..."
-                                        className="h-8 text-xs rounded-none font-mono"
+                                        onChange={(val) => setForm({ ...form, code: val })}
+                                        placeholder="Pilih kode kategori..."
+                                        options={[
+                                            { value: 'ME', label: 'ME - Medis Elektronik' },
+                                            { value: 'MNE', label: 'MNE - Medis Non Elektronik' },
+                                            { value: 'NME', label: 'NME - Elektronik Non Medis' },
+                                            { value: 'NMNE', label: 'NMNE - Furnitur / Non Medis Non Elektronik' },
+                                        ]}
                                     />
-                                    <span className="text-[10px] text-neutral-400 font-mono mt-0.5 block">
-                                        Contoh: CAT-001, CAT-MED, CAT-KND
-                                    </span>
                                 </div>
 
                                 <div>

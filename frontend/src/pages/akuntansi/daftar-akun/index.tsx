@@ -1,5 +1,6 @@
 import React, { useEffect, useState, useMemo, useCallback } from 'react';
 import AppLayout from '@/layouts/app-layout';
+import { StatusIcon } from '@/components/status-icon';
 import api from '@/api/client';
 import { ChartOfAccount, JenisAkun } from '@/types/accounting';
 import { Button } from '@/components/ui/button';
@@ -708,17 +709,7 @@ export default function DaftarAkunIndex() {
 
                                                 {/* Status */}
                                                 <td className="py-2 px-3 text-center whitespace-nowrap">
-                                                    {row.is_aktif ? (
-                                                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium border border-emerald-300 text-emerald-700 bg-emerald-50/40">
-                                                            <span className="size-1.5 rounded-full bg-emerald-500" />
-                                                            Aktif
-                                                        </span>
-                                                    ) : (
-                                                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium border border-neutral-300 text-neutral-500 bg-neutral-50">
-                                                            <span className="size-1.5 rounded-full bg-neutral-400" />
-                                                            Nonaktif
-                                                        </span>
-                                                    )}
+                                                    <StatusIcon status={row.is_aktif} label={row.is_aktif ? 'Aktif' : 'Nonaktif'} />
                                                 </td>
 
                                                 {/* Aksi Cepat */}

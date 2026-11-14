@@ -56,7 +56,7 @@ export const AssetDisposalEdit: React.FC = () => {
                 }
             } catch (err) {
                 toast.error('Gagal memuat detail pelepasan aset');
-                navigate('/aset/disposals');
+                navigate('/aset/assets');
             } finally {
                 setLoading(false);
             }
@@ -84,7 +84,7 @@ export const AssetDisposalEdit: React.FC = () => {
 
             await assetApi.updateDisposal(id, payload);
             toast.success('Perubahan pengajuan pelepasan aset berhasil disimpan');
-            navigate(`/aset/disposals/${id}`);
+            navigate(`/aset/assets/disposals/${id}`);
         } catch (err: any) {
             toast.error(err?.response?.data?.message || 'Gagal menyimpan perubahan');
         } finally {
@@ -102,8 +102,9 @@ export const AssetDisposalEdit: React.FC = () => {
 
     const breadcrumbs = [
         { title: 'Aset', href: '/aset' },
-        { title: 'Disposal', href: '/aset/disposals' },
-        { title: form.disposal_number ? `Edit: ${form.disposal_number}` : 'Edit Pelepasan' },
+        { title: 'Daftar Aset', href: '/aset/assets' },
+        { title: 'Detail Aset', href: form.asset_id ? `/aset/assets/${form.asset_id}` : '/aset/assets' },
+        { title: 'Edit Pelepasan' },
     ];
 
     if (loading) {
@@ -127,7 +128,7 @@ export const AssetDisposalEdit: React.FC = () => {
                     {/* Header Bar */}
                     <div className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950">
                         <div className="flex items-center gap-2.5">
-                            <Link to={`/aset/disposals/${id}`}>
+                            <Link to={`/aset/assets/disposals/${id}`}>
                                 <Button
                                     type="button"
                                     variant="outline"
@@ -271,7 +272,7 @@ export const AssetDisposalEdit: React.FC = () => {
 
                     {/* Footer Actions */}
                     <div className="p-4 border-t border-neutral-200 dark:border-neutral-800 bg-neutral-50/50 dark:bg-neutral-900/30 flex items-center justify-end gap-2">
-                        <Link to={`/aset/disposals/${id}`}>
+                        <Link to={`/aset/assets/disposals/${id}`}>
                             <Button
                                 type="button"
                                 variant="outline"

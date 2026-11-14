@@ -193,10 +193,19 @@ export const AssetCategoryEdit: React.FC = () => {
                                     <label className="block text-neutral-700 dark:text-neutral-300 font-bold mb-1">
                                         Kode Kategori
                                     </label>
-                                    <Input
+                                    <SearchableSelect
                                         value={form.code}
-                                        onChange={(e) => setForm({ ...form, code: e.target.value })}
-                                        className="h-8 text-xs rounded-none font-mono"
+                                        onChange={(val) => setForm({ ...form, code: val })}
+                                        placeholder="Pilih kode kategori..."
+                                        options={[
+                                            ...(form.code && !['ME', 'MNE', 'NME', 'NMNE'].includes(form.code.toUpperCase())
+                                                ? [{ value: form.code, label: `${form.code} (Kode Saat Ini)` }]
+                                                : []),
+                                            { value: 'ME', label: 'ME - Medis Elektronik' },
+                                            { value: 'MNE', label: 'MNE - Medis Non Elektronik' },
+                                            { value: 'NME', label: 'NME - Elektronik Non Medis' },
+                                            { value: 'NMNE', label: 'NMNE - Furnitur / Non Medis Non Elektronik' },
+                                        ]}
                                     />
                                 </div>
 

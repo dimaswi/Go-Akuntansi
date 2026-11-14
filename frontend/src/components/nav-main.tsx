@@ -8,6 +8,7 @@ import {
     SidebarMenuSub,
     SidebarMenuSubButton,
     SidebarMenuSubItem,
+    useSidebar,
 } from '@/components/ui/sidebar';
 import { Link, useLocation } from 'react-router-dom';
 import { ChevronDown, LucideIcon } from 'lucide-react';
@@ -54,6 +55,7 @@ export function NavMain({ items: allItems = [] }: { items: NavItem[] }) {
     const location = useLocation();
     const currentPath = location.pathname;
     const { hasPermission } = useAuth();
+    const { state, setOpen } = useSidebar();
 
     // Saring menu berdasarkan permission user. Parent dengan children tampil
     // hanya jika minimal satu child boleh diakses.
@@ -135,7 +137,7 @@ export function NavMain({ items: allItems = [] }: { items: NavItem[] }) {
                                 <SidebarMenuButton asChild isActive={active} tooltip={item.title}>
                                     <Link to={item.href}>
                                         <Icon />
-                                        <span>{item.title}</span>
+                                        <span className="group-data-[collapsible=icon]:hidden">{item.title}</span>
                                     </Link>
                                 </SidebarMenuButton>
                             </SidebarMenuItem>
@@ -148,13 +150,31 @@ export function NavMain({ items: allItems = [] }: { items: NavItem[] }) {
                             asChild
                             open={isOpen}
                             onOpenChange={() => toggleOpen(item.title)}
+                            className="group/collapsible"
                         >
                             <SidebarMenuItem>
                                 <CollapsibleTrigger asChild>
-                                    <SidebarMenuButton tooltip={item.title} isActive={active}>
+                                    <SidebarMenuButton
+                                        tooltip={item.title}
+                                        isActive={active}
+                                        onClick={() => {
+                                            if (state === 'collapsed') {
+                                                setOpen(true);
+                                                setOpenMap((prev) => {
+                                                    const next = { ...prev, [item.title]: true };
+                                                    try {
+                                                        localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+                                                    } catch {
+                                                        // ignore
+                                                    }
+                                                    return next;
+                                                });
+                                            }
+                                        }}
+                                    >
                                         <Icon />
-                                        <span>{item.title}</span>
-                                        <ChevronDown className="ml-auto transition-transform duration-200 group-data-[state=open]/collapsible:rotate-180" />
+                                        <span className="group-data-[collapsible=icon]:hidden">{item.title}</span>
+                                        <ChevronDown className="ml-auto transition-transform duration-200 group-data-[state=open]/collapsible:rotate-180 group-data-[collapsible=icon]:hidden" />
                                     </SidebarMenuButton>
                                 </CollapsibleTrigger>
                                 <CollapsibleContent>

@@ -48,19 +48,19 @@ export const AssetMaintenanceEdit: React.FC = () => {
                     setForm({
                         asset_id: String(m.asset_id),
                         maintenance_date: m.maintenance_date ? m.maintenance_date.slice(0, 10) : '',
-                        service_type: m.service_type || 'ROUTINE',
+                        service_type: (m.service_type || 'ROUTINE').toUpperCase(),
                         description: m.description || '',
                         cost: String(m.cost || 0),
                         vendor_name: m.vendor_name || '',
                         performed_by: m.performed_by || '',
-                        status: m.status || 'SCHEDULED',
+                        status: (m.status || 'SCHEDULED').toUpperCase(),
                         next_maintenance_date: m.next_maintenance_date ? m.next_maintenance_date.slice(0, 10) : '',
                         notes: m.notes || '',
                     });
                 }
             } catch (err) {
                 toast.error('Gagal memuat rincian pemeliharaan');
-                navigate('/aset/maintenances');
+                navigate('/aset/assets');
             } finally {
                 setLoading(false);
             }
@@ -94,7 +94,7 @@ export const AssetMaintenanceEdit: React.FC = () => {
 
             await assetApi.updateMaintenance(id, payload);
             toast.success('Data pemeliharaan berhasil diperbarui');
-            navigate(`/aset/maintenances/${id}`);
+            navigate(`/aset/assets/maintenances/${id}`);
         } catch (err: any) {
             toast.error(err?.response?.data?.message || 'Gagal menyimpan perubahan');
         } finally {
@@ -112,7 +112,8 @@ export const AssetMaintenanceEdit: React.FC = () => {
 
     const breadcrumbs = [
         { title: 'Aset', href: '/aset' },
-        { title: 'Maintenance', href: '/aset/maintenances' },
+        { title: 'Daftar Aset', href: '/aset/assets' },
+        { title: 'Detail Aset', href: form.asset_id ? `/aset/assets/${form.asset_id}` : '/aset/assets' },
         { title: 'Edit Pemeliharaan' },
     ];
 
@@ -137,7 +138,7 @@ export const AssetMaintenanceEdit: React.FC = () => {
                     {/* Header Bar */}
                     <div className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950">
                         <div className="flex items-center gap-2.5">
-                            <Link to={`/aset/maintenances/${id}`}>
+                            <Link to={`/aset/assets/maintenances/${id}`}>
                                 <Button
                                     type="button"
                                     variant="outline"
@@ -313,7 +314,7 @@ export const AssetMaintenanceEdit: React.FC = () => {
 
                     {/* Footer Actions */}
                     <div className="p-4 border-t border-neutral-200 dark:border-neutral-800 bg-neutral-50/50 dark:bg-neutral-900/30 flex items-center justify-end gap-2">
-                        <Link to={`/aset/maintenances/${id}`}>
+                        <Link to={`/aset/assets/maintenances/${id}`}>
                             <Button
                                 type="button"
                                 variant="outline"

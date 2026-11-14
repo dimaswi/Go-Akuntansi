@@ -55,7 +55,7 @@ export const DepartmentShow: React.FC = () => {
                 }
             } catch {
                 toast.error('Gagal memuat rincian departemen');
-                navigate('/inventory/departments');
+                navigate('/departments');
             } finally {
                 setLoading(false);
             }
@@ -65,7 +65,7 @@ export const DepartmentShow: React.FC = () => {
 
     if (loading || !department) {
         return (
-            <AppLayout>
+            <AppLayout breadcrumbs={[{ title: 'Pengaturan', href: '/users' }, { title: 'Departemen', href: '/departments' }, { title: 'Detail Departemen' }]}>
                 <div className="w-full border border-neutral-200 dark:border-neutral-800 rounded-none bg-white dark:bg-neutral-950 p-12 text-center text-xs text-neutral-500 font-mono">
                     Memuat data departemen...
                 </div>
@@ -76,7 +76,7 @@ export const DepartmentShow: React.FC = () => {
     const totalQty = stocks.reduce((sum, s) => sum + Number(s.quantity_on_hand || 0), 0);
 
     return (
-        <AppLayout>
+        <AppLayout breadcrumbs={[{ title: 'Pengaturan', href: '/users' }, { title: 'Departemen', href: '/departments' }, { title: 'Detail Departemen' }]}>
             <div className="w-full max-w-full space-y-4">
                 <div className="w-full border border-neutral-200 dark:border-neutral-800 rounded-none bg-white dark:bg-neutral-950 overflow-hidden shadow-none">
                     
@@ -87,7 +87,7 @@ export const DepartmentShow: React.FC = () => {
                                 type="button"
                                 variant="outline"
                                 size="sm"
-                                onClick={() => navigate('/inventory/departments')}
+                                onClick={() => navigate('/departments')}
                                 className="h-8 w-8 p-0 rounded-none border border-neutral-200 dark:border-neutral-800 shadow-none text-neutral-700 dark:text-neutral-300"
                                 title="Kembali"
                             >
@@ -126,7 +126,7 @@ export const DepartmentShow: React.FC = () => {
 
                         <div className="flex items-center gap-2">
                             <Can permission="inventory.departments.edit">
-                                <Link to={`/inventory/departments/${department.id}/users`}>
+                                <Link to={`/departments/${department.id}/users`}>
                                     <Button
                                         variant="outline"
                                         size="sm"
@@ -138,7 +138,7 @@ export const DepartmentShow: React.FC = () => {
                                 </Link>
                             </Can>
                             <Can permission="inventory.departments.edit">
-                                <Link to={`/inventory/departments/${department.id}/edit`}>
+                                <Link to={`/departments/${department.id}/edit`}>
                                     <Button
                                         size="sm"
                                         className="bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 hover:bg-neutral-800 rounded-none h-8 px-3 text-xs font-semibold gap-1.5 shadow-none"
@@ -212,7 +212,7 @@ export const DepartmentShow: React.FC = () => {
                                     <Users className="size-3.5" />
                                     <span>Daftar User di Departemen ({deptUsers.length})</span>
                                 </h3>
-                                <Link to={`/inventory/departments/${department.id}/users`}>
+                                <Link to={`/departments/${department.id}/users`}>
                                     <Button
                                         variant="outline"
                                         size="sm"

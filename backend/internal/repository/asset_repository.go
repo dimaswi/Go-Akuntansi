@@ -3,6 +3,7 @@ package repository
 import (
 	"backend/internal/model"
 	"fmt"
+	"strings"
 	"time"
 
 	"gorm.io/gorm"
@@ -16,13 +17,21 @@ type AssetRepository interface {
 	UpdateCategory(cat *model.AssetCategory) error
 	DeleteCategory(id uint) error
 
+	// Rooms
+	GetRooms(search string, departmentID uint) ([]model.AssetRoom, error)
+	GetRoomByID(id uint) (*model.AssetRoom, error)
+	CreateRoom(room *model.AssetRoom) error
+	UpdateRoom(room *model.AssetRoom) error
+	DeleteRoom(id uint) error
+	GenerateRoomCode() (string, error)
+
 	// Assets
 	GetAssets(page, perPage int, search string, categoryID, departmentID uint, status string) ([]model.Asset, int64, error)
 	GetAssetByID(id uint) (*model.Asset, error)
 	CreateAsset(asset *model.Asset) error
 	UpdateAsset(asset *model.Asset) error
 	DeleteAsset(id uint) error
-	GenerateAssetCode(categoryCode string) (string, error)
+	GenerateAssetCode(categoryCode, assetName string, purchaseYear int) (string, error)
 
 	// Depreciations
 	GetDepreciations(assetID uint, periodDate string) ([]model.AssetDepreciation, error)
@@ -123,6 +132,72 @@ func (r *assetRepository) DeleteCategory(id uint) error {
 }
 
 // ==========================================
+// ROOMS (MASTER RUANGAN)
+// ==========================================
+func (r *assetRepository) GetRooms(search string, departmentID uint) ([]model.AssetRoom, error) {
+	var rooms []model.AssetRoom
+	query := r.db.Preload("Department")
+
+	if search != "" {
+		q := "%" + search + "%"
+		query = query.Where("code ILIKE ? OR name ILIKE ? OR building ILIKE ? OR floor ILIKE ?", q, q, q, q)
+	}
+	if departmentID > 0 {
+		query = query.Where("department_id = ?", departmentID)
+	}
+
+	if err := query.Order("code ASC, name ASC").Find(&rooms).Error; err != nil {
+		return nil, err
+	}
+
+	for i := range rooms {
+		var count int64
+		r.db.Model(&model.Asset{}).Where("location = ?", rooms[i].Name).Count(&count)
+		rooms[i].AssetsCount = count
+	}
+
+	return rooms, nil
+}
+
+func (r *assetRepository) GetRoomByID(id uint) (*model.AssetRoom, error) {
+	var room model.AssetRoom
+	if err := r.db.Preload("Department").First(&room, id).Error; err != nil {
+		return nil, err
+	}
+	var count int64
+	r.db.Model(&model.Asset{}).Where("location = ?", room.Name).Count(&count)
+	room.AssetsCount = count
+	return &room, nil
+}
+
+func (r *assetRepository) CreateRoom(room *model.AssetRoom) error {
+	return r.db.Create(room).Error
+}
+
+func (r *assetRepository) UpdateRoom(room *model.AssetRoom) error {
+	return r.db.Save(room).Error
+}
+
+func (r *assetRepository) DeleteRoom(id uint) error {
+	return r.db.Delete(&model.AssetRoom{}, id).Error
+}
+
+func (r *assetRepository) GenerateRoomCode() (string, error) {
+	var count int64
+	r.db.Model(&model.AssetRoom{}).Count(&count)
+	next := count + 1
+	for {
+		code := fmt.Sprintf("RM-%04d", next)
+		var exists int64
+		r.db.Model(&model.AssetRoom{}).Where("code = ?", code).Count(&exists)
+		if exists == 0 {
+			return code, nil
+		}
+		next++
+	}
+}
+
+// ==========================================
 // ASSETS
 // ==========================================
 func (r *assetRepository) GetAssets(page, perPage int, search string, categoryID, departmentID uint, status string) ([]model.Asset, int64, error) {
@@ -165,6 +240,18 @@ func (r *assetRepository) GetAssetByID(id uint) (*model.Asset, error) {
 		Preload("Department").
 		Preload("Supplier").
 		Preload("Purchase").
+		Preload("Depreciations", func(db *gorm.DB) *gorm.DB {
+			return db.Order("period_date DESC, id DESC")
+		}).
+		Preload("Maintenances", func(db *gorm.DB) *gorm.DB {
+			return db.Order("scheduled_date DESC, id DESC")
+		}).
+		Preload("Transfers", func(db *gorm.DB) *gorm.DB {
+			return db.Preload("FromDepartment").Preload("ToDepartment").Order("transfer_date DESC, id DESC")
+		}).
+		Preload("Disposals", func(db *gorm.DB) *gorm.DB {
+			return db.Order("disposal_date DESC, id DESC")
+		}).
 		First(&asset, id).Error
 	if err != nil {
 		return nil, err
@@ -184,16 +271,43 @@ func (r *assetRepository) DeleteAsset(id uint) error {
 	return r.db.Delete(&model.Asset{}, id).Error
 }
 
-func (r *assetRepository) GenerateAssetCode(categoryCode string) (string, error) {
-	year := time.Now().Year()
-	prefix := fmt.Sprintf("AST-%d-", year)
-	if categoryCode != "" {
-		prefix = fmt.Sprintf("AST-%s-%d-", categoryCode, year)
+func (r *assetRepository) GenerateAssetCode(categoryCode, assetName string, purchaseYear int) (string, error) {
+	if purchaseYear <= 0 {
+		purchaseYear = time.Now().Year()
 	}
 
-	var count int64
-	r.db.Model(&model.Asset{}).Where("code LIKE ?", prefix+"%").Count(&count)
-	return fmt.Sprintf("%s%04d", prefix, count+1), nil
+	catCode := strings.ToUpper(strings.TrimSpace(categoryCode))
+	if catCode == "" {
+		catCode = "AST"
+	}
+
+	cleanName := strings.ReplaceAll(strings.TrimSpace(assetName), "-", " ")
+	cleanName = strings.Join(strings.Fields(cleanName), " ")
+	cleanName = strings.ToUpper(cleanName)
+	if cleanName == "" {
+		cleanName = "ASET"
+	}
+
+	var totalCount int64
+	r.db.Unscoped().Model(&model.Asset{}).Count(&totalCount)
+
+	var sameCount int64
+	r.db.Unscoped().Model(&model.Asset{}).
+		Where("LOWER(TRIM(name)) = LOWER(TRIM(?))", assetName).
+		Count(&sameCount)
+
+	globalSeq := totalCount + 1
+	sameSeq := sameCount + 1
+
+	for {
+		candidate := fmt.Sprintf("%04d-%s-%s-%04d-%03d", globalSeq, catCode, cleanName, purchaseYear, sameSeq)
+		var existing int64
+		r.db.Unscoped().Model(&model.Asset{}).Where("code = ?", candidate).Count(&existing)
+		if existing == 0 {
+			return candidate, nil
+		}
+		globalSeq++
+	}
 }
 
 // ==========================================
@@ -393,4 +507,3 @@ func (r *assetRepository) GetDashboardStats() (map[string]interface{}, error) {
 		"total_accumulated_depreciation": totalAccumulatedDepreciation,
 	}, nil
 }
-

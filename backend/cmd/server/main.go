@@ -318,6 +318,13 @@ func main() {
 				asetGroup.PUT("/categories/:id", assetHandler.UpdateCategory)
 				asetGroup.DELETE("/categories/:id", assetHandler.DeleteCategory)
 
+				// Master Ruangan Aset
+				asetGroup.GET("/rooms", assetHandler.GetRooms)
+				asetGroup.GET("/rooms/:id", assetHandler.GetRoomByID)
+				asetGroup.POST("/rooms", assetHandler.CreateRoom)
+				asetGroup.PUT("/rooms/:id", assetHandler.UpdateRoom)
+				asetGroup.DELETE("/rooms/:id", assetHandler.DeleteRoom)
+
 				// Daftar Aset
 				asetGroup.GET("/assets", assetHandler.GetAssets)
 				asetGroup.GET("/assets/:id", assetHandler.GetAssetByID)
@@ -340,12 +347,14 @@ func main() {
 				asetGroup.GET("/disposals/:id", assetHandler.GetDisposalByID)
 				asetGroup.POST("/disposals", assetHandler.CreateDisposal)
 				asetGroup.POST("/disposals/:id/approve", assetHandler.ApproveDisposal)
+				asetGroup.POST("/disposals/:id/reject", assetHandler.RejectDisposal)
 
 				// Mutasi / Transfer Lokasi
 				asetGroup.GET("/transfers", assetHandler.GetTransfers)
 				asetGroup.GET("/transfers/:id", assetHandler.GetTransferByID)
 				asetGroup.POST("/transfers", assetHandler.CreateTransfer)
 				asetGroup.POST("/transfers/:id/approve", assetHandler.ApproveTransfer)
+				asetGroup.POST("/transfers/:id/reject", assetHandler.RejectTransfer)
 
 				// Anggaran & RAB Aset (Budgets)
 				asetGroup.GET("/budgets", assetHandler.GetBudgets)

@@ -27,7 +27,7 @@ export const AssetTransferShow: React.FC = () => {
             }
         } catch (err) {
             toast.error('Gagal memuat catatan mutasi aset');
-            navigate('/aset/transfers');
+            navigate('/aset/assets');
         } finally {
             setLoading(false);
         }
@@ -52,10 +52,13 @@ export const AssetTransferShow: React.FC = () => {
         }
     };
 
+    const backTarget = transfer?.asset_id ? `/aset/assets/${transfer.asset_id}` : '/aset/assets';
+
     const breadcrumbs = [
         { title: 'Aset', href: '/aset' },
-        { title: 'Transfer', href: '/aset/transfers' },
-        { title: transfer ? transfer.transfer_number : 'Detail Mutasi' },
+        { title: 'Daftar Aset', href: '/aset/assets' },
+        { title: 'Detail Aset', href: backTarget },
+        { title: 'Detail Mutasi' },
     ];
 
     if (loading) {
@@ -86,7 +89,7 @@ export const AssetTransferShow: React.FC = () => {
                     {/* Header Bar */}
                     <div className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950">
                         <div className="flex items-center gap-2.5">
-                            <Link to="/aset/transfers">
+                            <Link to={backTarget}>
                                 <Button
                                     variant="outline"
                                     size="sm"
@@ -137,7 +140,7 @@ export const AssetTransferShow: React.FC = () => {
                                 </Can>
                             )}
                             <Can permission="aset.transfers.edit">
-                                <Link to={`/aset/transfers/${transfer.id}/edit`}>
+                                <Link to={`/aset/assets/transfers/${transfer.id}/edit`}>
                                     <Button
                                         variant="outline"
                                         size="sm"

@@ -52,6 +52,7 @@ export interface Asset {
     depreciations?: AssetDepreciation[];
     maintenances?: AssetMaintenance[];
     transfers?: AssetTransfer[];
+    disposals?: AssetDisposal[];
 }
 
 export interface AssetDepreciation {
@@ -159,6 +160,21 @@ export interface AssetBudget {
     items?: AssetBudgetItem[];
 }
 
+export interface AssetRoom {
+    id: number;
+    code: string;
+    name: string;
+    building?: string;
+    floor?: string;
+    department_id?: number | null;
+    department?: { id: number; code?: string; name: string };
+    description?: string;
+    is_active: boolean;
+    assets_count?: number;
+    created_at?: string;
+    updated_at?: string;
+}
+
 export interface AssetDashboardStats {
     total_assets: number;
     total_asset_value: number;
@@ -185,6 +201,18 @@ export const assetApi = {
         api.put<{ success: boolean; data: AssetCategory }>(`/aset/categories/${id}`, data),
     deleteCategory: (id: number | string) =>
         api.delete<{ success: boolean; message: string }>(`/aset/categories/${id}`),
+
+    // Rooms (Master Ruangan)
+    getRooms: (params?: { search?: string; department_id?: number | string }) =>
+        api.get<{ success: boolean; data: AssetRoom[] }>('/aset/rooms', { params }),
+    getRoom: (id: number | string) =>
+        api.get<{ success: boolean; data: AssetRoom }>(`/aset/rooms/${id}`),
+    createRoom: (data: Partial<AssetRoom>) =>
+        api.post<{ success: boolean; data: AssetRoom }>('/aset/rooms', data),
+    updateRoom: (id: number | string, data: Partial<AssetRoom>) =>
+        api.put<{ success: boolean; data: AssetRoom }>(`/aset/rooms/${id}`, data),
+    deleteRoom: (id: number | string) =>
+        api.delete<{ success: boolean; message: string }>(`/aset/rooms/${id}`),
 
     // Assets
     getAssets: (params?: { page?: number; per_page?: number; search?: string; category_id?: number; department_id?: number; status?: string }) =>
@@ -225,6 +253,8 @@ export const assetApi = {
         api.put<{ success: boolean; data: AssetDisposal }>(`/aset/disposals/${id}`, data),
     approveDisposal: (id: number | string) =>
         api.post<{ success: boolean; message: string }>(`/aset/disposals/${id}/approve`),
+    rejectDisposal: (id: number | string) =>
+        api.post<{ success: boolean; message: string }>(`/aset/disposals/${id}/reject`),
 
     // Transfers
     getTransfers: (params?: { asset_id?: number; status?: string }) =>
@@ -237,6 +267,8 @@ export const assetApi = {
         api.put<{ success: boolean; data: AssetTransfer }>(`/aset/transfers/${id}`, data),
     approveTransfer: (id: number | string) =>
         api.post<{ success: boolean; message: string }>(`/aset/transfers/${id}/approve`),
+    rejectTransfer: (id: number | string) =>
+        api.post<{ success: boolean; message: string }>(`/aset/transfers/${id}/reject`),
 
     // Budgets (RAB)
     getBudgets: (params?: { fiscal_year?: number; status?: string }) =>

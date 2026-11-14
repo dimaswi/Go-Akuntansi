@@ -7,6 +7,7 @@ import { Input } from '@/components/ui/input';
 import { useNavigate, Link } from 'react-router-dom';
 import { toast } from 'sonner';
 import { SearchableSelect } from '@/components/ui/searchable-select';
+import { RoomSelect } from '@/components/aset/room-select';
 import { Can } from '@/components/can';
 import {
     Boxes,
@@ -247,11 +248,11 @@ export const AssetCreate: React.FC = () => {
                                     <Input
                                         value={form.code}
                                         onChange={(e) => setForm({ ...form, code: e.target.value })}
-                                        placeholder="Otomatis (AST-YYYYMM-XXXX)..."
+                                        placeholder="Otomatis (0001-ME-NAMA ASET-2026-001)..."
                                         className="h-8 text-xs rounded-none font-mono"
                                     />
                                     <span className="text-[10px] text-neutral-400 font-mono mt-0.5 block">
-                                        Kosongkan untuk penomoran otomatis
+                                        Format otomatis: NO URUT-KODE KATEGORI-NAMA ASET-TAHUN-URUT SAMA
                                     </span>
                                 </div>
 
@@ -493,11 +494,20 @@ export const AssetCreate: React.FC = () => {
                                     <label className="block text-neutral-700 dark:text-neutral-300 font-bold mb-1">
                                         Lokasi Fisik / Ruangan
                                     </label>
-                                    <Input
+                                    <RoomSelect
                                         value={form.location}
-                                        onChange={(e) => setForm({ ...form, location: e.target.value })}
-                                        placeholder="Contoh: Gedung A Lt. 2 R. Radiologi"
-                                        className="h-8 text-xs rounded-none"
+                                        defaultDepartmentId={form.department_id}
+                                        onChange={(val, room) =>
+                                            setForm((prev) => ({
+                                                ...prev,
+                                                location: val,
+                                                department_id:
+                                                    !prev.department_id && room?.department_id
+                                                        ? String(room.department_id)
+                                                        : prev.department_id,
+                                            }))
+                                        }
+                                        placeholder="Pilih ruangan dari Master Ruangan..."
                                     />
                                 </div>
 

@@ -1,19 +1,24 @@
 import React, { useEffect, useState } from 'react';
 import AppLayout from '@/layouts/app-layout';
 import api from '@/api/client';
-import { assetApi, Asset } from '@/api/asset';
+import { assetApi, Asset, AssetRoom } from '@/api/asset';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { useNavigate, Link } from 'react-router-dom';
+import { useNavigate, useParams, useSearchParams, Link } from 'react-router-dom';
 import { toast } from 'sonner';
 import { SearchableSelect } from '@/components/ui/searchable-select';
+import { RoomSelect } from '@/components/aset/room-select';
 import { Can } from '@/components/can';
 import { ArrowRightLeft, ArrowLeft, Save } from 'lucide-react';
 
 export const AssetTransferCreate: React.FC = () => {
     const navigate = useNavigate();
+    const { assetId: routeAssetId } = useParams<{ assetId?: string }>();
+    const [searchParams] = useSearchParams();
+    const preselectedAssetId = routeAssetId || searchParams.get('asset_id') || '';
     const [assets, setAssets] = useState<Asset[]>([]);
     const [departments, setDepartments] = useState<any[]>([]);
+    const [rooms, setRooms] = useState<AssetRoom[]>([]);
     const [loading, setLoading] = useState<boolean>(true);
     const [submitting, setSubmitting] = useState<boolean>(false);
 
@@ -33,14 +38,45 @@ export const AssetTransferCreate: React.FC = () => {
         const fetchDependencies = async () => {
             try {
                 setLoading(true);
-                const [assetRes, deptRes] = await Promise.all([
+                const [assetRes, deptRes, targetAssetRes, roomRes] = await Promise.all([
                     assetApi.getAssets({ per_page: 200, status: 'ACTIVE' }),
                     api.get('/departments'),
+                    preselectedAssetId ? assetApi.getAsset(preselectedAssetId).catch(() => null) : Promise.resolve(null),
+                    assetApi.getRooms().catch(() => null),
                 ]);
 
-                if (assetRes.data?.success) {
-                    setAssets(assetRes.data.data || []);
+                if (roomRes?.data?.success) {
+                    setRooms((roomRes.data.data || []).filter((r: AssetRoom) => r.is_active));
                 }
+
+                const loadedAssets: Asset[] = (assetRes.data?.success ? (assetRes.data.data || []) : []).filter(
+                    (a: Asset) => a.status?.toLowerCase() !== 'disposed'
+                );
+                const targetAsset: Asset | undefined =
+                    targetAssetRes?.data?.success && targetAssetRes.data.data
+                        ? targetAssetRes.data.data
+                        : loadedAssets.find((a) => String(a.id) === String(preselectedAssetId));
+
+                if (targetAsset?.status?.toLowerCase() === 'disposed') {
+                    toast.error('Aset sudah di-disposal dan tidak dapat dimutasi/transfer');
+                    navigate(`/aset/assets/${targetAsset.id}`);
+                    return;
+                }
+
+                if (targetAsset && !loadedAssets.some((a) => String(a.id) === String(targetAsset.id))) {
+                    loadedAssets.unshift(targetAsset);
+                }
+                setAssets(loadedAssets);
+
+                if (targetAsset) {
+                    setForm((prev) => ({
+                        ...prev,
+                        asset_id: String(targetAsset.id),
+                        from_department_id: targetAsset.department_id ? String(targetAsset.department_id) : '',
+                        from_location: targetAsset.location || targetAsset.department?.name || '',
+                    }));
+                }
+
                 const dData = deptRes.data?.data || deptRes.data || [];
                 if (Array.isArray(dData)) {
                     setDepartments(dData);
@@ -53,7 +89,7 @@ export const AssetTransferCreate: React.FC = () => {
         };
 
         fetchDependencies();
-    }, []);
+    }, [preselectedAssetId]);
 
     const handleAssetChange = (assetId: string) => {
         const selected = assets.find((a) => String(a.id) === assetId);
@@ -62,7 +98,7 @@ export const AssetTransferCreate: React.FC = () => {
                 ...prev,
                 asset_id: assetId,
                 from_department_id: selected.department_id ? String(selected.department_id) : '',
-                from_location: selected.location || '',
+                from_location: selected.location || selected.department?.name || '',
             }));
         } else {
             setForm((prev) => ({ ...prev, asset_id: assetId }));
@@ -96,7 +132,7 @@ export const AssetTransferCreate: React.FC = () => {
 
             await assetApi.createTransfer(payload);
             toast.success('Pengajuan mutasi aset berhasil disimpan');
-            navigate('/aset/transfers');
+            navigate(form.asset_id ? `/aset/assets/${form.asset_id}` : '/aset/assets');
         } catch (err: any) {
             toast.error(err?.response?.data?.message || 'Gagal mengajukan mutasi');
         } finally {
@@ -120,11 +156,22 @@ export const AssetTransferCreate: React.FC = () => {
         })),
     ];
 
-    const breadcrumbs = [
-        { title: 'Aset', href: '/aset' },
-        { title: 'Transfer', href: '/aset/transfers' },
-        { title: 'Pengajuan Mutasi' },
-    ];
+    const backTarget = preselectedAssetId
+        ? `/aset/assets/${preselectedAssetId}`
+        : '/aset/assets';
+
+    const breadcrumbs = preselectedAssetId
+        ? [
+            { title: 'Aset', href: '/aset' },
+            { title: 'Daftar Aset', href: '/aset/assets' },
+            { title: 'Detail Aset', href: `/aset/assets/${preselectedAssetId}` },
+            { title: 'Pengajuan Mutasi' },
+        ]
+        : [
+            { title: 'Aset', href: '/aset' },
+            { title: 'Daftar Aset', href: '/aset/assets' },
+            { title: 'Pengajuan Mutasi' },
+        ];
 
     return (
         <AppLayout breadcrumbs={breadcrumbs}>
@@ -136,7 +183,7 @@ export const AssetTransferCreate: React.FC = () => {
                     {/* Header Bar */}
                     <div className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950">
                         <div className="flex items-center gap-2.5">
-                            <Link to="/aset/transfers">
+                            <Link to={backTarget}>
                                 <Button
                                     type="button"
                                     variant="outline"
@@ -227,12 +274,21 @@ export const AssetTransferCreate: React.FC = () => {
                                     <label className="block text-neutral-700 dark:text-neutral-300 font-bold mb-1">
                                         Ruangan / Lokasi Tujuan Baru <span className="text-rose-500">*</span>
                                     </label>
-                                    <Input
+                                    <RoomSelect
+                                        rooms={rooms}
+                                        onRoomCreated={(newRoom) => setRooms((prev) => [...prev, newRoom])}
                                         value={form.to_location}
-                                        onChange={(e) => setForm({ ...form, to_location: e.target.value })}
-                                        placeholder="Contoh: Gedung B Lt. 3 R. Hemodialisa..."
-                                        required
-                                        className="h-8 text-xs rounded-none"
+                                        defaultDepartmentId={form.to_department_id}
+                                        onChange={(val, matched) =>
+                                            setForm((prev) => ({
+                                                ...prev,
+                                                to_location: val,
+                                                to_department_id: matched?.department_id
+                                                    ? String(matched.department_id)
+                                                    : prev.to_department_id,
+                                            }))
+                                        }
+                                        placeholder="Pilih ruangan dari Master Ruangan..."
                                     />
                                 </div>
                             </div>
@@ -280,7 +336,7 @@ export const AssetTransferCreate: React.FC = () => {
 
                     {/* Footer Actions */}
                     <div className="p-4 border-t border-neutral-200 dark:border-neutral-800 bg-neutral-50/50 dark:bg-neutral-900/30 flex items-center justify-end gap-2">
-                        <Link to="/aset/transfers">
+                        <Link to={backTarget}>
                             <Button
                                 type="button"
                                 variant="outline"

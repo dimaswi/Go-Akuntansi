@@ -1,6 +1,7 @@
 import React, { useEffect, useState, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import AppLayout from '@/layouts/app-layout';
+import { StatusIcon } from '@/components/status-icon';
 import api from '@/api/client';
 import { Button } from '@/components/ui/button';
 import { Users, Plus, Eye, Edit3, Trash2, Shield } from 'lucide-react';
@@ -165,11 +166,7 @@ export default function UserIndexPage() {
             key: 'status',
             label: 'Status',
             className: 'w-28 text-center',
-            render: () => (
-                <span className="inline-block px-2.5 py-0.5 rounded-none text-xs font-medium border border-emerald-400 text-emerald-600 bg-emerald-50/30">
-                    Aktif
-                </span>
-            ),
+            render: () => <StatusIcon status="active" label="Aktif" />,
         },
         {
             key: 'aksi',

@@ -138,22 +138,23 @@ import AssetCategoriesIndex from '@/pages/aset/categories/index';
 import AssetCategoryCreate from '@/pages/aset/categories/create';
 import AssetCategoryEdit from '@/pages/aset/categories/edit';
 import AssetCategoryShow from '@/pages/aset/categories/show';
+import AssetRoomsIndex from '@/pages/aset/rooms/index';
+import AssetRoomCreate from '@/pages/aset/rooms/create';
+import AssetRoomEdit from '@/pages/aset/rooms/edit';
+import AssetRoomShow from '@/pages/aset/rooms/show';
 import AssetsIndex from '@/pages/aset/assets/index';
 import AssetCreate from '@/pages/aset/assets/create';
 import AssetEdit from '@/pages/aset/assets/edit';
 import AssetShow from '@/pages/aset/assets/show';
 import AssetDepreciationsIndex from '@/pages/aset/depreciations/index';
-import AssetMaintenancesIndex from '@/pages/aset/maintenances/index';
 import AssetMaintenanceCreate from '@/pages/aset/maintenances/create';
 import AssetMaintenanceEdit from '@/pages/aset/maintenances/edit';
 import AssetMaintenanceShow from '@/pages/aset/maintenances/show';
 
-import AssetDisposalsIndex from '@/pages/aset/disposals/index';
 import AssetDisposalCreate from '@/pages/aset/disposals/create';
 import AssetDisposalEdit from '@/pages/aset/disposals/edit';
 import AssetDisposalShow from '@/pages/aset/disposals/show';
 
-import AssetTransfersIndex from '@/pages/aset/transfers/index';
 import AssetTransferCreate from '@/pages/aset/transfers/create';
 import AssetTransferEdit from '@/pages/aset/transfers/edit';
 import AssetTransferShow from '@/pages/aset/transfers/show';
@@ -304,11 +305,12 @@ export const App: React.FC = () => {
                     <Route path="/inventory/department-stocks" element={<DepartmentStocksIndex />} />
                     <Route path="/inventory/department-stocks/:id" element={<DepartmentStockShow />} />
 
-                    <Route path="/inventory/departments" element={<InventoryDepartmentsIndex />} />
-                    <Route path="/inventory/departments/create" element={<DepartmentCreate />} />
-                    <Route path="/inventory/departments/:id" element={<DepartmentShow />} />
-                    <Route path="/inventory/departments/:id/edit" element={<DepartmentEdit />} />
-                    <Route path="/inventory/departments/:id/users" element={<DepartmentUsers />} />
+                    <Route path="/departments" element={<InventoryDepartmentsIndex />} />
+                    <Route path="/departments/create" element={<DepartmentCreate />} />
+                    <Route path="/departments/:id" element={<DepartmentShow />} />
+                    <Route path="/departments/:id/edit" element={<DepartmentEdit />} />
+                    <Route path="/departments/:id/users" element={<DepartmentUsers />} />
+                    <Route path="/inventory/departments" element={<Navigate to="/departments" replace />} />
 
                     <Route path="/inventory/stock-opnames" element={<StockOpnamesIndex />} />
                     <Route path="/inventory/stock-opnames/create" element={<StockOpnameCreate />} />
@@ -324,32 +326,46 @@ export const App: React.FC = () => {
                     <Route path="/aset/categories/create" element={<AssetCategoryCreate />} />
                     <Route path="/aset/categories/:id" element={<AssetCategoryShow />} />
                     <Route path="/aset/categories/:id/edit" element={<AssetCategoryEdit />} />
+                    <Route path="/rooms" element={<AssetRoomsIndex />} />
+                    <Route path="/rooms/create" element={<AssetRoomCreate />} />
+                    <Route path="/rooms/:id" element={<AssetRoomShow />} />
+                    <Route path="/rooms/:id/edit" element={<AssetRoomEdit />} />
+                    <Route path="/aset/rooms" element={<Navigate to="/rooms" replace />} />
                     <Route path="/aset/assets" element={<AssetsIndex />} />
                     <Route path="/aset/assets/create" element={<AssetCreate />} />
                     <Route path="/aset/assets/:id" element={<AssetShow />} />
                     <Route path="/aset/assets/:id/edit" element={<AssetEdit />} />
                     <Route path="/aset/depreciations" element={<AssetDepreciationsIndex />} />
 
-                    <Route path="/aset/maintenances" element={<AssetMaintenancesIndex />} />
-                    <Route path="/aset/maintenances/create" element={<AssetMaintenanceCreate />} />
-                    <Route path="/aset/maintenances/:id" element={<AssetMaintenanceShow />} />
-                    <Route path="/aset/maintenances/:id/edit" element={<AssetMaintenanceEdit />} />
+                    <Route path="/aset/assets/maintenance/create" element={<AssetMaintenanceCreate />} />
+                    <Route path="/aset/assets/:assetId/maintenance/create" element={<AssetMaintenanceCreate />} />
+                    <Route path="/aset/assets/maintenances/:id" element={<AssetMaintenanceShow />} />
+                    <Route path="/aset/assets/maintenances/:id/edit" element={<AssetMaintenanceEdit />} />
 
-                    <Route path="/aset/disposals" element={<AssetDisposalsIndex />} />
-                    <Route path="/aset/disposals/create" element={<AssetDisposalCreate />} />
-                    <Route path="/aset/disposals/:id" element={<AssetDisposalShow />} />
-                    <Route path="/aset/disposals/:id/edit" element={<AssetDisposalEdit />} />
+                    <Route path="/aset/assets/disposal/create" element={<AssetDisposalCreate />} />
+                    <Route path="/aset/assets/:assetId/disposal/create" element={<AssetDisposalCreate />} />
+                    <Route path="/aset/assets/disposals/:id" element={<AssetDisposalShow />} />
+                    <Route path="/aset/assets/disposals/:id/edit" element={<AssetDisposalEdit />} />
 
-                    <Route path="/aset/transfers" element={<AssetTransfersIndex />} />
-                    <Route path="/aset/transfers/create" element={<AssetTransferCreate />} />
-                    <Route path="/aset/transfers/:id" element={<AssetTransferShow />} />
-                    <Route path="/aset/transfers/:id/edit" element={<AssetTransferEdit />} />
+                    <Route path="/aset/assets/transfer/create" element={<AssetTransferCreate />} />
+                    <Route path="/aset/assets/:assetId/transfer/create" element={<AssetTransferCreate />} />
+                    <Route path="/aset/assets/transfers/:id" element={<AssetTransferShow />} />
+                    <Route path="/aset/assets/transfers/:id/edit" element={<AssetTransferEdit />} />
+
+                    <Route path="/aset/maintenances" element={<Navigate to="/aset/assets" replace />} />
+                    <Route path="/aset/maintenances/create" element={<Navigate to="/aset/assets/maintenance/create" replace />} />
+                    <Route path="/aset/disposals" element={<Navigate to="/aset/assets" replace />} />
+                    <Route path="/aset/disposals/create" element={<Navigate to="/aset/assets/disposal/create" replace />} />
+                    <Route path="/aset/transfers" element={<Navigate to="/aset/assets" replace />} />
+                    <Route path="/aset/transfers/create" element={<Navigate to="/aset/assets/transfer/create" replace />} />
 
                     <Route path="/aset/budgets" element={<AssetBudgetsIndex />} />
                     <Route path="/aset/budgets/create" element={<AssetBudgetCreate />} />
                     <Route path="/aset/budgets/:id" element={<AssetBudgetShow />} />
                     <Route path="/aset/reports/register" element={<AssetRegisterReport />} />
                     <Route path="/aset/reports/depreciation" element={<AssetDepreciationReport />} />
+                    <Route path="/aset/reports/lifecycle" element={<Navigate to="/aset/assets" replace />} />
+                    <Route path="/aset/assets/lifecycle" element={<Navigate to="/aset/assets" replace />} />
 
                     {/* Modul Penggajian (Payroll) */}
                     <Route path="/penggajian" element={<SalaryBatchesIndex />} />

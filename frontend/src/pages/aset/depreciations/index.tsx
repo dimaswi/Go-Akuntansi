@@ -1,5 +1,6 @@
 import React, { useEffect, useState, useMemo } from 'react';
 import AppLayout from '@/layouts/app-layout';
+import { StatusIcon } from '@/components/status-icon';
 import { assetApi, AssetDepreciation } from '@/api/asset';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -269,9 +270,7 @@ export const AssetDepreciationsIndex: React.FC = () => {
                                                 {formatCurrency(d.book_value)}
                                             </td>
                                             <td className="py-2 px-3 text-center whitespace-nowrap">
-                                                <span className="inline-block px-2 py-0.5 text-[10px] font-mono font-semibold uppercase tracking-wider bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400 border border-emerald-300 dark:border-emerald-800 rounded-none">
-                                                    POSTED
-                                                </span>
+                                                <StatusIcon status="POSTED" />
                                             </td>
                                         </tr>
                                     ))

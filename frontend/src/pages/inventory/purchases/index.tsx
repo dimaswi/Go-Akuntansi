@@ -1,6 +1,7 @@
 import NativeSearchableSelect from '@/components/ui/native-searchable-select';
 import React, { useEffect, useState } from 'react';
 import AppLayout from '@/layouts/app-layout';
+import { StatusIcon } from '@/components/status-icon';
 import { inventoryApi, Purchase } from '@/api/inventory';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -329,16 +330,7 @@ export const InventoryPurchasesIndex: React.FC = () => {
                                                 {formatCurrency(p.ap_outstanding)}
                                             </td>
                                             <td className="py-2 px-3 text-center whitespace-nowrap">
-                                                <span className={cn(
-                                                    'inline-block px-2 py-0.5 text-[10px] font-mono font-semibold uppercase tracking-wider border rounded-none',
-                                                    p.status === 'received' || p.status === 'completed'
-                                                        ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400 border-emerald-300 dark:border-emerald-800'
-                                                        : p.status === 'ordered'
-                                                        ? 'bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-400 border-blue-300 dark:border-blue-800'
-                                                        : 'bg-neutral-100 text-neutral-700 dark:bg-neutral-800 dark:text-neutral-300 border-neutral-300 dark:border-neutral-700'
-                                                )}>
-                                                    {p.status}
-                                                </span>
+                                                <StatusIcon status={p.status} />
                                             </td>
                                             <td className="py-2 px-3 text-center whitespace-nowrap">
                                                 {p.jurnal_posted ? (

@@ -1,6 +1,7 @@
 import NativeSearchableSelect from '@/components/ui/native-searchable-select';
 import React, { useEffect, useState, useCallback } from 'react';
 import AppLayout from '@/layouts/app-layout';
+import { StatusIcon } from '@/components/status-icon';
 import api from '@/api/client';
 import { Journal } from '@/types/accounting';
 import { Button } from '@/components/ui/button';
@@ -357,18 +358,7 @@ export default function JurnalPenyesuaianIndex() {
                                                 {formatRupiah(j.total_kredit)}
                                             </td>
                                             <td className="py-3 px-4 text-center">
-                                                <span
-                                                    className={cn(
-                                                        'inline-block px-2.5 py-0.5 rounded-none text-xs font-semibold uppercase tracking-wider border',
-                                                        j.status === 'posted'
-                                                            ? 'bg-emerald-50 text-emerald-700 border-emerald-300 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800'
-                                                            : j.status === 'reversed'
-                                                                ? 'bg-rose-50 text-rose-700 border-rose-300 dark:bg-rose-950/40 dark:text-rose-300 dark:border-rose-800'
-                                                                : 'bg-neutral-100 text-neutral-700 border-neutral-300 dark:bg-neutral-800 dark:text-neutral-300 dark:border-neutral-700',
-                                                    )}
-                                                >
-                                                    {j.status}
-                                                </span>
+                                                <StatusIcon status={j.status} />
                                             </td>
                                             <td
                                                 className="py-3 px-4 text-right"

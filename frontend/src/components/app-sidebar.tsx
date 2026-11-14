@@ -8,6 +8,8 @@ import {
     SidebarMenu,
     SidebarMenuButton,
     SidebarMenuItem,
+    SidebarRail,
+    useSidebar,
 } from '@/components/ui/sidebar';
 import { Link } from 'react-router-dom';
 import {
@@ -26,6 +28,7 @@ import {
     ClipboardList,
     CreditCard,
     DollarSign,
+    DoorOpen,
     FileBarChart,
     FileText,
     Home,
@@ -219,12 +222,6 @@ export const mainNavItems: NavItem[] = [
                 icon: Building2,
             },
             {
-                title: 'Departemen',
-                href: '/inventory/departments',
-                permission: 'inventory.departments.view',
-                icon: Users,
-            },
-            {
                 title: 'Laporan Inventory',
                 href: '/inventory/reports',
                 permission: 'inventory.reports.view',
@@ -261,24 +258,6 @@ export const mainNavItems: NavItem[] = [
                 href: '/aset/depreciations',
                 permission: 'aset.depreciations.view',
                 icon: TrendingDown,
-            },
-            {
-                title: 'Maintenance',
-                href: '/aset/maintenances',
-                permission: 'aset.maintenances.view',
-                icon: Wrench,
-            },
-            {
-                title: 'Disposal',
-                href: '/aset/disposals',
-                permission: 'aset.disposals.view',
-                icon: Trash2,
-            },
-            {
-                title: 'Transfer',
-                href: '/aset/transfers',
-                permission: 'aset.transfers.view',
-                icon: ArrowRightLeft,
             },
             {
                 title: 'RAB (Anggaran)',
@@ -343,31 +322,52 @@ export const mainNavItems: NavItem[] = [
                 permission: 'permission.view',
                 icon: KeyRound,
             },
+            {
+                title: 'Departemen',
+                href: '/departments',
+                permission: 'inventory.departments.view',
+                icon: Building2,
+            },
+            {
+                title: 'Master Ruangan',
+                href: '/rooms',
+                permission: ['aset.rooms.view', 'aset.assets.view'],
+                icon: DoorOpen,
+            },
         ],
     },
 ];
 
 export function AppSidebar() {
     const { user, logout } = useAuth();
+    const { state, isMobile } = useSidebar();
 
     return (
-        <Sidebar>
-            <SidebarHeader className="px-4 py-3">
-                <Link to="/" className="flex items-center gap-3">
-                    <img
-                        src="/1.png"
-                        alt="Logo"
-                        className="size-9 object-contain rounded-full shrink-0"
-                    />
-                    <div className="flex flex-col text-left">
-                        <span className="font-bold text-sm tracking-tight text-neutral-900 dark:text-white leading-tight">
-                            Akuntansi
-                        </span>
-                        <span className="text-xs text-neutral-500 dark:text-neutral-400 font-normal leading-tight mt-0.5">
-                            Sistem Keuangan & ERP
-                        </span>
-                    </div>
-                </Link>
+        <Sidebar collapsible="icon">
+            <SidebarHeader className="p-2">
+                <SidebarMenu>
+                    <SidebarMenuItem>
+                        <SidebarMenuButton size="lg" asChild tooltip="Akuntansi - Sistem Keuangan & ERP">
+                            <Link to="/" className="flex items-center gap-3">
+                                <div className="flex aspect-square size-8 items-center justify-center shrink-0">
+                                    <img
+                                        src="/1.png"
+                                        alt="Logo"
+                                        className="size-8 object-contain rounded-full shrink-0"
+                                    />
+                                </div>
+                                <div className="flex flex-col text-left leading-tight overflow-hidden group-data-[collapsible=icon]:hidden">
+                                    <span className="truncate font-bold text-sm tracking-tight text-neutral-900 dark:text-white leading-tight">
+                                        Akuntansi
+                                    </span>
+                                    <span className="truncate text-xs text-neutral-500 dark:text-neutral-400 font-normal leading-tight mt-0.5">
+                                        Sistem Keuangan & ERP
+                                    </span>
+                                </div>
+                            </Link>
+                        </SidebarMenuButton>
+                    </SidebarMenuItem>
+                </SidebarMenu>
             </SidebarHeader>
             <SidebarContent>
                 <NavMain items={mainNavItems} />
@@ -379,21 +379,22 @@ export function AppSidebar() {
                             <DropdownMenuTrigger asChild>
                                 <SidebarMenuButton
                                     size="lg"
+                                    tooltip={user?.name || 'Administrator'}
                                     className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
                                 >
                                     <div className="h-8 w-8 rounded-lg bg-primary text-primary-foreground flex items-center justify-center font-semibold text-xs shrink-0">
                                         {user?.name?.slice(0, 2).toUpperCase() || 'AD'}
                                     </div>
-                                    <div className="grid flex-1 text-left text-sm leading-tight">
+                                    <div className="grid flex-1 text-left text-sm leading-tight group-data-[collapsible=icon]:hidden">
                                         <span className="truncate font-semibold">{user?.name || 'Administrator'}</span>
                                         <span className="truncate text-xs text-muted-foreground">{user?.nip || user?.role?.name || 'Administrator'}</span>
                                     </div>
-                                    <ChevronsUpDown className="ml-auto size-4" />
+                                    <ChevronsUpDown className="ml-auto size-4 group-data-[collapsible=icon]:hidden" />
                                 </SidebarMenuButton>
                             </DropdownMenuTrigger>
                             <DropdownMenuContent
                                 className="w-[--radix-dropdown-menu-trigger-width] min-w-56 rounded-lg"
-                                side="bottom"
+                                side={isMobile ? 'bottom' : state === 'collapsed' ? 'right' : 'bottom'}
                                 align="end"
                                 sideOffset={4}
                             >
@@ -424,6 +425,7 @@ export function AppSidebar() {
                     </SidebarMenuItem>
                 </SidebarMenu>
             </SidebarFooter>
+            <SidebarRail />
         </Sidebar>
     );
 }

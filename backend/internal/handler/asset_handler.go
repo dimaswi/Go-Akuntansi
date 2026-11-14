@@ -94,6 +94,79 @@ func (h *AssetHandler) DeleteCategory(c *gin.Context) {
 }
 
 // ==========================================
+// ROOMS (MASTER RUANGAN)
+// ==========================================
+func (h *AssetHandler) GetRooms(c *gin.Context) {
+	search := c.Query("search")
+	departmentID, _ := strconv.Atoi(c.Query("department_id"))
+	data, err := h.service.GetRooms(search, uint(departmentID))
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"success": false, "message": err.Error()})
+		return
+	}
+	c.JSON(http.StatusOK, gin.H{"success": true, "data": data})
+}
+
+func (h *AssetHandler) GetRoomByID(c *gin.Context) {
+	id, err := strconv.Atoi(c.Param("id"))
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"success": false, "message": "ID tidak valid"})
+		return
+	}
+	data, err := h.service.GetRoomByID(uint(id))
+	if err != nil {
+		c.JSON(http.StatusNotFound, gin.H{"success": false, "message": "Ruangan aset tidak ditemukan"})
+		return
+	}
+	c.JSON(http.StatusOK, gin.H{"success": true, "data": data})
+}
+
+func (h *AssetHandler) CreateRoom(c *gin.Context) {
+	var input model.AssetRoom
+	if err := c.ShouldBindJSON(&input); err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"success": false, "message": "Format data tidak valid: " + err.Error()})
+		return
+	}
+	if err := h.service.CreateRoom(&input); err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"success": false, "message": "Gagal menyimpan ruangan: " + err.Error()})
+		return
+	}
+	c.JSON(http.StatusCreated, gin.H{"success": true, "message": "Ruangan aset berhasil ditambahkan", "data": input})
+}
+
+func (h *AssetHandler) UpdateRoom(c *gin.Context) {
+	id, err := strconv.Atoi(c.Param("id"))
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"success": false, "message": "ID tidak valid"})
+		return
+	}
+	var input model.AssetRoom
+	if err := c.ShouldBindJSON(&input); err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"success": false, "message": "Format data tidak valid: " + err.Error()})
+		return
+	}
+	input.ID = uint(id)
+	if err := h.service.UpdateRoom(&input); err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"success": false, "message": "Gagal memperbarui ruangan: " + err.Error()})
+		return
+	}
+	c.JSON(http.StatusOK, gin.H{"success": true, "message": "Ruangan aset berhasil diperbarui", "data": input})
+}
+
+func (h *AssetHandler) DeleteRoom(c *gin.Context) {
+	id, err := strconv.Atoi(c.Param("id"))
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"success": false, "message": "ID tidak valid"})
+		return
+	}
+	if err := h.service.DeleteRoom(uint(id)); err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"success": false, "message": err.Error()})
+		return
+	}
+	c.JSON(http.StatusOK, gin.H{"success": true, "message": "Ruangan aset berhasil dihapus"})
+}
+
+// ==========================================
 // ASSETS
 // ==========================================
 func (h *AssetHandler) GetAssets(c *gin.Context) {
@@ -376,6 +449,23 @@ func (h *AssetHandler) ApproveDisposal(c *gin.Context) {
 	c.JSON(http.StatusOK, gin.H{"success": true, "message": "Disposal berhasil disetujui"})
 }
 
+func (h *AssetHandler) RejectDisposal(c *gin.Context) {
+	id, err := strconv.Atoi(c.Param("id"))
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"success": false, "message": "ID tidak valid"})
+		return
+	}
+	var userID uint = 1
+	if uid, exists := c.Get("user_id"); exists {
+		userID = uid.(uint)
+	}
+	if err := h.service.RejectDisposal(uint(id), userID); err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"success": false, "message": err.Error()})
+		return
+	}
+	c.JSON(http.StatusOK, gin.H{"success": true, "message": "Disposal berhasil ditolak"})
+}
+
 // ==========================================
 // TRANSFERS
 // ==========================================
@@ -437,6 +527,23 @@ func (h *AssetHandler) ApproveTransfer(c *gin.Context) {
 		return
 	}
 	c.JSON(http.StatusOK, gin.H{"success": true, "message": "Transfer aset berhasil disetujui"})
+}
+
+func (h *AssetHandler) RejectTransfer(c *gin.Context) {
+	id, err := strconv.Atoi(c.Param("id"))
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"success": false, "message": "ID tidak valid"})
+		return
+	}
+	var userID uint = 1
+	if uid, exists := c.Get("user_id"); exists {
+		userID = uid.(uint)
+	}
+	if err := h.service.RejectTransfer(uint(id), userID); err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"success": false, "message": err.Error()})
+		return
+	}
+	c.JSON(http.StatusOK, gin.H{"success": true, "message": "Transfer aset ditolak"})
 }
 
 // ==========================================

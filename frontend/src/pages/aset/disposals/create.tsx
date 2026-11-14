@@ -3,7 +3,7 @@ import AppLayout from '@/layouts/app-layout';
 import { assetApi, Asset } from '@/api/asset';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { useNavigate, Link } from 'react-router-dom';
+import { useNavigate, useParams, useSearchParams, Link } from 'react-router-dom';
 import { toast } from 'sonner';
 import { SearchableSelect } from '@/components/ui/searchable-select';
 import { Can } from '@/components/can';
@@ -11,6 +11,9 @@ import { Trash2, ArrowLeft, Save } from 'lucide-react';
 
 export const AssetDisposalCreate: React.FC = () => {
     const navigate = useNavigate();
+    const { assetId: routeAssetId } = useParams<{ assetId?: string }>();
+    const [searchParams] = useSearchParams();
+    const preselectedAssetId = routeAssetId || searchParams.get('asset_id') || '';
     const [assets, setAssets] = useState<Asset[]>([]);
     const [loading, setLoading] = useState<boolean>(true);
     const [submitting, setSubmitting] = useState<boolean>(false);
@@ -32,9 +35,33 @@ export const AssetDisposalCreate: React.FC = () => {
         const fetchAssets = async () => {
             try {
                 setLoading(true);
-                const res = await assetApi.getAssets({ per_page: 200, status: 'ACTIVE' });
-                if (res.data?.success) {
-                    setAssets(res.data.data || []);
+                const [res, targetRes] = await Promise.all([
+                    assetApi.getAssets({ per_page: 200, status: 'ACTIVE' }),
+                    preselectedAssetId ? assetApi.getAsset(preselectedAssetId).catch(() => null) : Promise.resolve(null),
+                ]);
+
+                const loadedAssets: Asset[] = (res.data?.success ? (res.data.data || []) : []).filter(
+                    (a: Asset) => a.status?.toLowerCase() !== 'disposed'
+                );
+                const targetAsset: Asset | undefined =
+                    targetRes?.data?.success && targetRes.data.data
+                        ? targetRes.data.data
+                        : loadedAssets.find((a) => String(a.id) === String(preselectedAssetId));
+
+                if (targetAsset?.status?.toLowerCase() === 'disposed') {
+                    toast.error('Aset sudah berstatus disposed');
+                    navigate(`/aset/assets/${targetAsset.id}`);
+                    return;
+                }
+
+                if (targetAsset && !loadedAssets.some((a) => String(a.id) === String(targetAsset.id))) {
+                    loadedAssets.unshift(targetAsset);
+                }
+                setAssets(loadedAssets);
+
+                if (targetAsset) {
+                    setSelectedAsset(targetAsset);
+                    setForm((prev) => ({ ...prev, asset_id: String(targetAsset.id) }));
                 }
             } catch (err) {
                 toast.error('Gagal memuat daftar aset aktif');
@@ -44,7 +71,7 @@ export const AssetDisposalCreate: React.FC = () => {
         };
 
         fetchAssets();
-    }, []);
+    }, [preselectedAssetId]);
 
     const handleAssetSelect = (assetId: string) => {
         const found = assets.find((a) => String(a.id) === assetId);
@@ -74,7 +101,7 @@ export const AssetDisposalCreate: React.FC = () => {
 
             await assetApi.createDisposal(payload);
             toast.success('Pengajuan pelepasan aset berhasil disimpan');
-            navigate('/aset/disposals');
+            navigate(form.asset_id ? `/aset/assets/${form.asset_id}` : '/aset/assets');
         } catch (err: any) {
             toast.error(err?.response?.data?.message || 'Gagal menyimpan pengajuan pelepasan aset');
         } finally {
@@ -90,11 +117,22 @@ export const AssetDisposalCreate: React.FC = () => {
         })),
     ];
 
-    const breadcrumbs = [
-        { title: 'Aset', href: '/aset' },
-        { title: 'Disposal', href: '/aset/disposals' },
-        { title: 'Pengajuan Pelepasan' },
-    ];
+    const backTarget = preselectedAssetId
+        ? `/aset/assets/${preselectedAssetId}`
+        : '/aset/assets';
+
+    const breadcrumbs = preselectedAssetId
+        ? [
+            { title: 'Aset', href: '/aset' },
+            { title: 'Daftar Aset', href: '/aset/assets' },
+            { title: 'Detail Aset', href: `/aset/assets/${preselectedAssetId}` },
+            { title: 'Pengajuan Pelepasan' },
+        ]
+        : [
+            { title: 'Aset', href: '/aset' },
+            { title: 'Daftar Aset', href: '/aset/assets' },
+            { title: 'Pengajuan Pelepasan' },
+        ];
 
     return (
         <AppLayout breadcrumbs={breadcrumbs}>
@@ -106,7 +144,7 @@ export const AssetDisposalCreate: React.FC = () => {
                     {/* Header Bar */}
                     <div className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950">
                         <div className="flex items-center gap-2.5">
-                            <Link to="/aset/disposals">
+                            <Link to={backTarget}>
                                 <Button
                                     type="button"
                                     variant="outline"
@@ -261,7 +299,7 @@ export const AssetDisposalCreate: React.FC = () => {
 
                     {/* Footer Actions */}
                     <div className="p-4 border-t border-neutral-200 dark:border-neutral-800 bg-neutral-50/50 dark:bg-neutral-900/30 flex items-center justify-end gap-2">
-                        <Link to="/aset/disposals">
+                        <Link to={backTarget}>
                             <Button
                                 type="button"
                                 variant="outline"

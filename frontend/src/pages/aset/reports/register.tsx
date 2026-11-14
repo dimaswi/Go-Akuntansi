@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import AppLayout from '@/layouts/app-layout';
+import { StatusIcon } from '@/components/status-icon';
 import { assetApi, Asset, AssetCategory } from '@/api/asset';
 import { Button } from '@/components/ui/button';
 import { Can } from '@/components/can';
@@ -241,9 +242,7 @@ export const AssetRegisterReport: React.FC = () => {
                                                 {formatCurrency(asset.book_value)}
                                             </td>
                                             <td className="py-2.5 px-3 text-center">
-                                                <span className="px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300">
-                                                    {asset.status}
-                                                </span>
+                                                <StatusIcon status={asset.status} />
                                             </td>
                                         </tr>
                                     ))

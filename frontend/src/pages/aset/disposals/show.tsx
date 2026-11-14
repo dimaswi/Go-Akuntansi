@@ -27,7 +27,7 @@ export const AssetDisposalShow: React.FC = () => {
             }
         } catch (err) {
             toast.error('Gagal memuat catatan pelepasan aset');
-            navigate('/aset/disposals');
+            navigate('/aset/assets');
         } finally {
             setLoading(false);
         }
@@ -62,10 +62,13 @@ export const AssetDisposalShow: React.FC = () => {
         }).format(num);
     };
 
+    const backTarget = disposal?.asset_id ? `/aset/assets/${disposal.asset_id}` : '/aset/assets';
+
     const breadcrumbs = [
         { title: 'Aset', href: '/aset' },
-        { title: 'Disposal', href: '/aset/disposals' },
-        { title: disposal ? disposal.disposal_number : 'Detail Pelepasan' },
+        { title: 'Daftar Aset', href: '/aset/assets' },
+        { title: 'Detail Aset', href: backTarget },
+        { title: 'Detail Pelepasan' },
     ];
 
     if (loading) {
@@ -98,7 +101,7 @@ export const AssetDisposalShow: React.FC = () => {
                     {/* Header Bar */}
                     <div className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950">
                         <div className="flex items-center gap-2.5">
-                            <Link to="/aset/disposals">
+                            <Link to={backTarget}>
                                 <Button
                                     variant="outline"
                                     size="sm"
@@ -149,7 +152,7 @@ export const AssetDisposalShow: React.FC = () => {
                                 </Can>
                             )}
                             <Can permission="aset.disposals.edit">
-                                <Link to={`/aset/disposals/${disposal.id}/edit`}>
+                                <Link to={`/aset/assets/disposals/${disposal.id}/edit`}>
                                     <Button
                                         variant="outline"
                                         size="sm"

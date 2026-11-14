@@ -1,6 +1,7 @@
 import NativeSearchableSelect from '@/components/ui/native-searchable-select';
 import React, { useEffect, useState, useCallback } from 'react';
 import AppLayout from '@/layouts/app-layout';
+import { StatusIcon } from '@/components/status-icon';
 import api from '@/api/client';
 import { CashTransaction, CashSummary } from '@/types/kas';
 import { Button } from '@/components/ui/button';
@@ -380,17 +381,7 @@ export default function CashTransactionIndex() {
                                                     {formatRupiah(jumlahNum)}
                                                 </td>
                                                 <td className="py-1.5 px-3 text-center whitespace-nowrap">
-                                                    <Badge
-                                                        variant="outline"
-                                                        className={cn(
-                                                            'text-xs font-mono uppercase font-semibold rounded-none px-2 py-0.5',
-                                                            tx.status === 'posted'
-                                                                ? 'text-blue-700 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/40 border-blue-300 dark:border-blue-800'
-                                                                : 'text-amber-700 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/40 border-amber-300 dark:border-amber-800'
-                                                        )}
-                                                    >
-                                                        {tx.status}
-                                                    </Badge>
+                                                    <StatusIcon status={tx.status} />
                                                 </td>
                                                 <td className="py-1.5 px-3 text-center whitespace-nowrap">
                                                     <div className="flex items-center justify-center gap-0.5">

@@ -7,6 +7,7 @@ import { Input } from '@/components/ui/input';
 import { useNavigate, useParams, Link } from 'react-router-dom';
 import { toast } from 'sonner';
 import { SearchableSelect } from '@/components/ui/searchable-select';
+import { RoomSelect } from '@/components/aset/room-select';
 import { Can } from '@/components/can';
 import { ArrowRightLeft, ArrowLeft, Save, RefreshCw } from 'lucide-react';
 
@@ -67,7 +68,7 @@ export const AssetTransferEdit: React.FC = () => {
                 }
             } catch (err) {
                 toast.error('Gagal memuat detail mutasi aset');
-                navigate('/aset/transfers');
+                navigate('/aset/assets');
             } finally {
                 setLoading(false);
             }
@@ -97,7 +98,7 @@ export const AssetTransferEdit: React.FC = () => {
 
             await assetApi.updateTransfer(id, payload);
             toast.success('Perubahan mutasi aset berhasil disimpan');
-            navigate(`/aset/transfers/${id}`);
+            navigate(`/aset/assets/transfers/${id}`);
         } catch (err: any) {
             toast.error(err?.response?.data?.message || 'Gagal menyimpan perubahan');
         } finally {
@@ -123,8 +124,9 @@ export const AssetTransferEdit: React.FC = () => {
 
     const breadcrumbs = [
         { title: 'Aset', href: '/aset' },
-        { title: 'Transfer', href: '/aset/transfers' },
-        { title: form.transfer_number ? `Edit: ${form.transfer_number}` : 'Edit Mutasi' },
+        { title: 'Daftar Aset', href: '/aset/assets' },
+        { title: 'Detail Aset', href: form.asset_id ? `/aset/assets/${form.asset_id}` : '/aset/assets' },
+        { title: 'Edit Mutasi' },
     ];
 
     if (loading) {
@@ -148,7 +150,7 @@ export const AssetTransferEdit: React.FC = () => {
                     {/* Header Bar */}
                     <div className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950">
                         <div className="flex items-center gap-2.5">
-                            <Link to={`/aset/transfers/${id}`}>
+                            <Link to={`/aset/assets/transfers/${id}`}>
                                 <Button
                                     type="button"
                                     variant="outline"
@@ -238,11 +240,19 @@ export const AssetTransferEdit: React.FC = () => {
                                     <label className="block text-neutral-700 dark:text-neutral-300 font-bold mb-1">
                                         Ruangan / Lokasi Tujuan Baru <span className="text-rose-500">*</span>
                                     </label>
-                                    <Input
+                                    <RoomSelect
                                         value={form.to_location}
-                                        onChange={(e) => setForm({ ...form, to_location: e.target.value })}
-                                        required
-                                        className="h-8 text-xs rounded-none"
+                                        defaultDepartmentId={form.to_department_id}
+                                        onChange={(val, matched) =>
+                                            setForm((prev) => ({
+                                                ...prev,
+                                                to_location: val,
+                                                to_department_id: matched?.department_id
+                                                    ? String(matched.department_id)
+                                                    : prev.to_department_id,
+                                            }))
+                                        }
+                                        placeholder="Pilih ruangan dari Master Ruangan..."
                                     />
                                 </div>
                             </div>
@@ -287,7 +297,7 @@ export const AssetTransferEdit: React.FC = () => {
 
                     {/* Footer Actions */}
                     <div className="p-4 border-t border-neutral-200 dark:border-neutral-800 bg-neutral-50/50 dark:bg-neutral-900/30 flex items-center justify-end gap-2">
-                        <Link to={`/aset/transfers/${id}`}>
+                        <Link to={`/aset/assets/transfers/${id}`}>
                             <Button
                                 type="button"
                                 variant="outline"

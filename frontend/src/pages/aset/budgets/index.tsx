@@ -1,5 +1,6 @@
 import React, { useEffect, useState, useMemo } from 'react';
 import AppLayout from '@/layouts/app-layout';
+import { StatusIcon } from '@/components/status-icon';
 import { assetApi, AssetBudget } from '@/api/asset';
 import { Button } from '@/components/ui/button';
 import { Can } from '@/components/can';
@@ -248,16 +249,7 @@ export const AssetBudgetsIndex: React.FC = () => {
                                                     {formatCurrency(remaining)}
                                                 </td>
                                                 <td className="py-2 px-3 text-center whitespace-nowrap">
-                                                    <span
-                                                        className={cn(
-                                                            'inline-block px-2 py-0.5 text-[10px] font-mono font-semibold uppercase tracking-wider rounded-none border',
-                                                            b.status === 'APPROVED'
-                                                                ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400 border-emerald-300 dark:border-emerald-800'
-                                                                : 'bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-400 border-amber-300 dark:border-amber-800'
-                                                        )}
-                                                    >
-                                                        {b.status}
-                                                    </span>
+                                                    <StatusIcon status={b.status} />
                                                 </td>
                                                 <td className="py-2 px-3 text-right whitespace-nowrap">
                                                     <div className="flex items-center justify-end">

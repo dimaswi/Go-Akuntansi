@@ -4,6 +4,7 @@ import (
 	"backend/internal/model"
 	"backend/internal/repository"
 	"fmt"
+	"strings"
 	"time"
 
 	"gorm.io/gorm"
@@ -16,6 +17,13 @@ type AssetService interface {
 	CreateCategory(cat *model.AssetCategory) error
 	UpdateCategory(cat *model.AssetCategory) error
 	DeleteCategory(id uint) error
+
+	// Rooms
+	GetRooms(search string, departmentID uint) ([]model.AssetRoom, error)
+	GetRoomByID(id uint) (*model.AssetRoom, error)
+	CreateRoom(room *model.AssetRoom) error
+	UpdateRoom(room *model.AssetRoom) error
+	DeleteRoom(id uint) error
 
 	// Assets
 	GetAssets(page, perPage int, search string, categoryID, departmentID uint, status string) ([]model.Asset, int64, error)
@@ -39,12 +47,14 @@ type AssetService interface {
 	GetDisposalByID(id uint) (*model.AssetDisposal, error)
 	CreateDisposal(d *model.AssetDisposal) error
 	ApproveDisposal(id uint, approvedByID uint) error
+	RejectDisposal(id uint, rejectedByID uint) error
 
 	// Transfers
 	GetTransfers(assetID uint, status string) ([]model.AssetTransfer, error)
 	GetTransferByID(id uint) (*model.AssetTransfer, error)
 	CreateTransfer(t *model.AssetTransfer) error
 	ApproveTransfer(id uint, approvedByID uint) error
+	RejectTransfer(id uint, rejectedByID uint) error
 
 	// Budgets (RAB)
 	GetBudgets(fiscalYear int, status string) ([]model.AssetBudget, error)
@@ -101,6 +111,36 @@ func (s *assetService) DeleteCategory(id uint) error {
 }
 
 // ==========================================
+// ROOMS (MASTER RUANGAN)
+// ==========================================
+func (s *assetService) GetRooms(search string, departmentID uint) ([]model.AssetRoom, error) {
+	return s.repo.GetRooms(search, departmentID)
+}
+
+func (s *assetService) GetRoomByID(id uint) (*model.AssetRoom, error) {
+	return s.repo.GetRoomByID(id)
+}
+
+func (s *assetService) CreateRoom(room *model.AssetRoom) error {
+	if room.Code == "" {
+		code, err := s.repo.GenerateRoomCode()
+		if err != nil {
+			return err
+		}
+		room.Code = code
+	}
+	return s.repo.CreateRoom(room)
+}
+
+func (s *assetService) UpdateRoom(room *model.AssetRoom) error {
+	return s.repo.UpdateRoom(room)
+}
+
+func (s *assetService) DeleteRoom(id uint) error {
+	return s.repo.DeleteRoom(id)
+}
+
+// ==========================================
 // ASSETS
 // ==========================================
 func (s *assetService) GetAssets(page, perPage int, search string, categoryID, departmentID uint, status string) ([]model.Asset, int64, error) {
@@ -118,6 +158,8 @@ func (s *assetService) GetAssetByID(id uint) (*model.Asset, error) {
 }
 
 func (s *assetService) CreateAsset(asset *model.Asset) error {
+	asset.SyncAliases()
+
 	// Generate Code jika kosong
 	if asset.Code == "" {
 		cat, _ := s.repo.GetCategoryByID(asset.CategoryID)
@@ -125,7 +167,7 @@ func (s *assetService) CreateAsset(asset *model.Asset) error {
 		if cat != nil {
 			catCode = cat.Code
 		}
-		code, err := s.repo.GenerateAssetCode(catCode)
+		code, err := s.repo.GenerateAssetCode(catCode, asset.Name, asset.AcquisitionDate.Year())
 		if err == nil {
 			asset.Code = code
 		}
@@ -216,7 +258,7 @@ func (s *assetService) RunDepreciation(periodDateStr string, userID uint) (int, 
 
 		dep := model.AssetDepreciation{
 			AssetID:                 asset.ID,
-			PeriodDate:              periodDate,
+			PeriodDate:              model.FlexTime{Time: periodDate},
 			PeriodNumber:            int(depCount) + 1,
 			DepreciationAmount:      monthlyDep,
 			AccumulatedDepreciation: newAccum,
@@ -252,6 +294,14 @@ func (s *assetService) GetMaintenanceByID(id uint) (*model.AssetMaintenance, err
 }
 
 func (s *assetService) CreateMaintenance(m *model.AssetMaintenance) error {
+	asset, err := s.repo.GetAssetByID(m.AssetID)
+	if err != nil {
+		return fmt.Errorf("aset tidak ditemukan")
+	}
+	if strings.EqualFold(asset.Status, "disposed") {
+		return fmt.Errorf("aset sudah di-disposal dan tidak dapat dilakukan pemeliharaan")
+	}
+
 	if m.MaintenanceNumber == "" {
 		m.MaintenanceNumber = fmt.Sprintf("MNT-%d-%04d", time.Now().Year(), time.Now().Unix()%10000)
 	}
@@ -281,6 +331,9 @@ func (s *assetService) CreateDisposal(d *model.AssetDisposal) error {
 	// Hitung Gain/Loss (Harga Jual - Nilai Buku)
 	asset, err := s.repo.GetAssetByID(d.AssetID)
 	if err == nil && asset != nil {
+		if strings.EqualFold(asset.Status, "disposed") {
+			return fmt.Errorf("aset sudah berstatus disposed")
+		}
 		d.BookValueAtDisposal = asset.CurrentBookValue
 		d.GainLoss = d.DisposalPrice - asset.CurrentBookValue
 	}
@@ -308,6 +361,23 @@ func (s *assetService) ApproveDisposal(id uint, approvedByID uint) error {
 	return s.repo.UpdateDisposal(disp)
 }
 
+func (s *assetService) RejectDisposal(id uint, rejectedByID uint) error {
+	disp, err := s.repo.GetDisposalByID(id)
+	if err != nil {
+		return err
+	}
+	if disp.Status != "pending" {
+		return fmt.Errorf("disposal sudah diproses")
+	}
+
+	now := time.Now()
+	disp.Status = "rejected"
+	disp.ApprovedByID = &rejectedByID
+	disp.ApprovedAt = &now
+
+	return s.repo.UpdateDisposal(disp)
+}
+
 // ==========================================
 // TRANSFERS
 // ==========================================
@@ -320,6 +390,14 @@ func (s *assetService) GetTransferByID(id uint) (*model.AssetTransfer, error) {
 }
 
 func (s *assetService) CreateTransfer(t *model.AssetTransfer) error {
+	asset, err := s.repo.GetAssetByID(t.AssetID)
+	if err != nil {
+		return fmt.Errorf("aset tidak ditemukan")
+	}
+	if strings.EqualFold(asset.Status, "disposed") {
+		return fmt.Errorf("aset sudah di-disposal dan tidak dapat dimutasi/transfer")
+	}
+
 	if t.TransferNumber == "" {
 		t.TransferNumber = fmt.Sprintf("ATR-%d-%04d", time.Now().Year(), time.Now().Unix()%10000)
 	}
@@ -334,14 +412,46 @@ func (s *assetService) ApproveTransfer(id uint, approvedByID uint) error {
 	if trans.Status != "pending" {
 		return fmt.Errorf("transfer sudah diproses")
 	}
+	if trans.Asset != nil && strings.EqualFold(trans.Asset.Status, "disposed") {
+		return fmt.Errorf("aset sudah di-disposal dan tidak dapat dimutasi/transfer")
+	}
 
 	now := time.Now()
 	trans.Status = "approved"
 	trans.ApprovedByID = &approvedByID
 	trans.ApprovedAt = &now
 
-	// Update unit kerja / departemen aset ke tujuan baru
-	s.db.Model(&model.Asset{}).Where("id = ?", trans.AssetID).Update("department_id", trans.ToDepartmentID)
+	// Update unit kerja / departemen & lokasi aset ke tujuan baru
+	updates := map[string]interface{}{}
+	if trans.ToDepartmentID != nil {
+		updates["department_id"] = *trans.ToDepartmentID
+	}
+	if trans.ToLocation != "" {
+		updates["location"] = trans.ToLocation
+	}
+	if trans.ReceivedBy != "" {
+		updates["assigned_to"] = trans.ReceivedBy
+	}
+	if len(updates) > 0 {
+		s.db.Model(&model.Asset{}).Where("id = ?", trans.AssetID).Updates(updates)
+	}
+
+	return s.repo.UpdateTransfer(trans)
+}
+
+func (s *assetService) RejectTransfer(id uint, rejectedByID uint) error {
+	trans, err := s.repo.GetTransferByID(id)
+	if err != nil {
+		return err
+	}
+	if trans.Status != "pending" {
+		return fmt.Errorf("transfer sudah diproses")
+	}
+
+	now := time.Now()
+	trans.Status = "rejected"
+	trans.ApprovedByID = &rejectedByID
+	trans.ApprovedAt = &now
 
 	return s.repo.UpdateTransfer(trans)
 }

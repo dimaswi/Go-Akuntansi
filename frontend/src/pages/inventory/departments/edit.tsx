@@ -46,7 +46,7 @@ export const DepartmentEdit: React.FC = () => {
                 }
             } catch {
                 toast.error('Gagal memuat data departemen');
-                navigate('/inventory/departments');
+                navigate('/departments');
             } finally {
                 setLoading(false);
             }
@@ -73,7 +73,7 @@ export const DepartmentEdit: React.FC = () => {
 
             await inventoryApi.updateDepartment(id!, payload);
             toast.success('Departemen berhasil diperbarui');
-            navigate('/inventory/departments');
+            navigate('/departments');
         } catch (err: any) {
             toast.error(err.response?.data?.message || 'Gagal menyimpan perubahan departemen');
         } finally {
@@ -83,7 +83,7 @@ export const DepartmentEdit: React.FC = () => {
 
     if (loading) {
         return (
-            <AppLayout>
+            <AppLayout breadcrumbs={[{ title: 'Pengaturan', href: '/users' }, { title: 'Departemen', href: '/departments' }, { title: 'Edit Departemen' }]}>
                 <div className="w-full border border-neutral-200 dark:border-neutral-800 rounded-none bg-white dark:bg-neutral-950 p-12 text-center text-xs text-neutral-500 font-mono">
                     Memuat data departemen...
                 </div>
@@ -92,7 +92,7 @@ export const DepartmentEdit: React.FC = () => {
     }
 
     return (
-        <AppLayout>
+        <AppLayout breadcrumbs={[{ title: 'Pengaturan', href: '/users' }, { title: 'Departemen', href: '/departments' }, { title: 'Edit Departemen' }]}>
             <div className="w-full max-w-full space-y-4">
                 <form onSubmit={handleSubmit} className="w-full border border-neutral-200 dark:border-neutral-800 rounded-none bg-white dark:bg-neutral-950 overflow-hidden shadow-none">
                     
@@ -103,7 +103,7 @@ export const DepartmentEdit: React.FC = () => {
                                 type="button"
                                 variant="outline"
                                 size="sm"
-                                onClick={() => navigate('/inventory/departments')}
+                                onClick={() => navigate('/departments')}
                                 className="h-8 w-8 p-0 rounded-none border border-neutral-200 dark:border-neutral-800 shadow-none text-neutral-700 dark:text-neutral-300"
                                 title="Kembali"
                             >
@@ -214,7 +214,7 @@ export const DepartmentEdit: React.FC = () => {
                             type="button"
                             variant="outline"
                             size="sm"
-                            onClick={() => navigate('/inventory/departments')}
+                            onClick={() => navigate('/departments')}
                             className="h-8 rounded-none border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 text-xs px-3 shadow-none"
                         >
                             Batal

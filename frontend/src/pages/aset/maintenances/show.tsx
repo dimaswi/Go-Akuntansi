@@ -25,7 +25,7 @@ export const AssetMaintenanceShow: React.FC = () => {
                 }
             } catch (err) {
                 toast.error('Gagal memuat catatan pemeliharaan');
-                navigate('/aset/maintenances');
+                navigate('/aset/assets');
             } finally {
                 setLoading(false);
             }
@@ -44,10 +44,13 @@ export const AssetMaintenanceShow: React.FC = () => {
         }).format(num);
     };
 
+    const backTarget = maintenance?.asset_id ? `/aset/assets/${maintenance.asset_id}` : '/aset/assets';
+
     const breadcrumbs = [
         { title: 'Aset', href: '/aset' },
-        { title: 'Maintenance', href: '/aset/maintenances' },
-        { title: maintenance ? `Pemeliharaan #${maintenance.id}` : 'Detail Pemeliharaan' },
+        { title: 'Daftar Aset', href: '/aset/assets' },
+        { title: 'Detail Aset', href: backTarget },
+        { title: 'Detail Pemeliharaan' },
     ];
 
     if (loading) {
@@ -78,7 +81,7 @@ export const AssetMaintenanceShow: React.FC = () => {
                     {/* Header Bar */}
                     <div className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950">
                         <div className="flex items-center gap-2.5">
-                            <Link to="/aset/maintenances">
+                            <Link to={backTarget}>
                                 <Button
                                     variant="outline"
                                     size="sm"
@@ -119,7 +122,7 @@ export const AssetMaintenanceShow: React.FC = () => {
 
                         <div className="flex items-center gap-2">
                             <Can permission="aset.maintenances.edit">
-                                <Link to={`/aset/maintenances/${maintenance.id}/edit`}>
+                                <Link to={`/aset/assets/maintenances/${maintenance.id}/edit`}>
                                     <Button
                                         variant="outline"
                                         size="sm"

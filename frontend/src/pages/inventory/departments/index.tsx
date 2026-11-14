@@ -1,6 +1,7 @@
 import NativeSearchableSelect from '@/components/ui/native-searchable-select';
 import React, { useEffect, useState } from 'react';
 import AppLayout from '@/layouts/app-layout';
+import { StatusIcon } from '@/components/status-icon';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Link, useNavigate } from 'react-router-dom';
@@ -97,7 +98,7 @@ export const InventoryDepartmentsIndex: React.FC = () => {
     const paginated = filtered.slice((page - 1) * perPage, page * perPage);
 
     return (
-        <AppLayout>
+        <AppLayout breadcrumbs={[{ title: 'Pengaturan', href: '/users' }, { title: 'Departemen' }]}>
             <div className="w-full max-w-full space-y-4">
                 <div className="w-full border border-neutral-200 dark:border-neutral-800 rounded-none bg-white dark:bg-neutral-950 overflow-hidden shadow-none">
                     
@@ -153,7 +154,7 @@ export const InventoryDepartmentsIndex: React.FC = () => {
                             </Button>
 
                             <Can permission="inventory.departments.create">
-                                <Link to="/inventory/departments/create">
+                                <Link to="/departments/create">
                                     <Button
                                         size="sm"
                                         className="bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 hover:bg-neutral-800 rounded-none h-8 px-3 text-xs font-semibold gap-1.5 shadow-none"
@@ -239,7 +240,7 @@ export const InventoryDepartmentsIndex: React.FC = () => {
                                     paginated.map((d, idx) => (
                                         <tr
                                             key={d.id}
-                                            onClick={() => navigate(`/inventory/departments/${d.id}`)}
+                                            onClick={() => navigate(`/departments/${d.id}`)}
                                             className="hover:bg-neutral-50/70 dark:hover:bg-neutral-900/50 cursor-pointer transition select-none"
                                         >
                                             <td className="py-2 px-3 text-center text-neutral-500 font-mono text-xs">
@@ -274,14 +275,7 @@ export const InventoryDepartmentsIndex: React.FC = () => {
                                                 })()}
                                             </td>
                                             <td className="py-2 px-3 text-center whitespace-nowrap">
-                                                <span className={cn(
-                                                    'inline-block px-2 py-0.5 text-[10px] font-mono font-semibold uppercase tracking-wider border rounded-none',
-                                                    d.is_active !== false
-                                                        ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400 border-emerald-300 dark:border-emerald-800'
-                                                        : 'bg-neutral-100 text-neutral-600 dark:bg-neutral-800 dark:text-neutral-400 border-neutral-300 dark:border-neutral-700'
-                                                )}>
-                                                    {d.is_active !== false ? 'Aktif' : 'Nonaktif'}
-                                                </span>
+                                                <StatusIcon status={d.is_active !== false} label={d.is_active !== false ? 'Aktif' : 'Nonaktif'} />
                                             </td>
                                             <td
                                                 className="py-2 px-3 text-right whitespace-nowrap"
@@ -292,7 +286,7 @@ export const InventoryDepartmentsIndex: React.FC = () => {
                                                         <Button
                                                             variant="outline"
                                                             size="icon"
-                                                            onClick={() => navigate(`/inventory/departments/${d.id}`)}
+                                                            onClick={() => navigate(`/departments/${d.id}`)}
                                                             className="size-7 rounded-none border border-blue-200 text-blue-500 bg-blue-50/20 hover:bg-blue-100/50 hover:text-blue-600 p-0 shadow-none"
                                                             title="Lihat Detail"
                                                         >
@@ -303,7 +297,7 @@ export const InventoryDepartmentsIndex: React.FC = () => {
                                                         <Button
                                                             variant="outline"
                                                             size="icon"
-                                                            onClick={() => navigate(`/inventory/departments/${d.id}/edit`)}
+                                                            onClick={() => navigate(`/departments/${d.id}/edit`)}
                                                             className="size-7 rounded-none border border-amber-200 text-amber-600 bg-amber-50/20 hover:bg-amber-100/50 hover:text-amber-700 p-0 shadow-none"
                                                             title="Edit Departemen"
                                                         >
@@ -314,7 +308,7 @@ export const InventoryDepartmentsIndex: React.FC = () => {
                                                         <Button
                                                             variant="outline"
                                                             size="icon"
-                                                            onClick={() => navigate(`/inventory/departments/${d.id}/users`)}
+                                                            onClick={() => navigate(`/departments/${d.id}/users`)}
                                                             className="size-7 rounded-none border border-emerald-200 text-emerald-600 bg-emerald-50/20 hover:bg-emerald-100/50 hover:text-emerald-700 p-0 shadow-none"
                                                             title="Kelola Users Departemen"
                                                         >

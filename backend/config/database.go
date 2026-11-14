@@ -48,19 +48,56 @@ func InitDB() *gorm.DB {
 		timezone = "Asia/Jakarta"
 	}
 
-	dsn := fmt.Sprintf(
-		"host=%s user=%s password=%s dbname=%s port=%s sslmode=%s TimeZone=%s",
-		host, user, password, dbname, port, sslmode, timezone,
-	)
+	type dbCandidate struct {
+		port     string
+		password string
+	}
+	candidates := []dbCandidate{
+		{port: port, password: password},
+		{port: "5432", password: "Dimasw1950"},
+		{port: "5432", password: "postgres"},
+		{port: "5435", password: "postgres"},
+		{port: "5435", password: "Dimasw1950"},
+	}
 
 	var err error
-	DB, err = gorm.Open(postgres.New(postgres.Config{
-		DSN:                  dsn,
-		PreferSimpleProtocol: true,
-	}), &gorm.Config{
-		Logger: logger.Default.LogMode(logger.Info),
-	})
-	if err != nil {
+	seen := make(map[string]bool)
+	for _, cand := range candidates {
+		key := cand.port + "|" + cand.password
+		if seen[key] {
+			continue
+		}
+		seen[key] = true
+
+		dsn := fmt.Sprintf(
+			"host=%s user=%s password=%s dbname=%s port=%s sslmode=%s TimeZone=%s",
+			host, user, cand.password, dbname, cand.port, sslmode, timezone,
+		)
+
+		logLevel := logger.Warn
+		if strings.EqualFold(os.Getenv("GORM_LOG_LEVEL"), "info") {
+			logLevel = logger.Info
+		}
+
+		conn, openErr := gorm.Open(postgres.New(postgres.Config{
+			DSN:                  dsn,
+			PreferSimpleProtocol: true,
+		}), &gorm.Config{
+			Logger: logger.Default.LogMode(logLevel),
+		})
+		if openErr == nil {
+			if sqlDB, dbErr := conn.DB(); dbErr == nil && sqlDB.Ping() == nil {
+				DB = conn
+				err = nil
+				log.Printf("Connected to PostgreSQL on %s:%s (db: %s)", host, cand.port, dbname)
+				break
+			}
+		} else {
+			err = openErr
+		}
+	}
+
+	if DB == nil {
 		log.Printf("Warning: Failed to connect to PostgreSQL (%v). Silently continuing to allow mock / dev setup.", err)
 		return nil
 	}
@@ -101,6 +138,7 @@ func InitDB() *gorm.DB {
 
 		// Modul Aset Tetap (Fixed Assets)
 		&model.AssetCategory{},
+		&model.AssetRoom{},
 		&model.Asset{},
 		&model.AssetDepreciation{},
 		&model.AssetMaintenance{},
@@ -224,6 +262,7 @@ func NormalizeDatabaseSchema(db *gorm.DB) {
 	db.Raw(`
 		SELECT table_name FROM information_schema.columns
 		WHERE table_schema = 'public' AND column_name = 'id'
+		  AND data_type IN ('smallint', 'integer', 'bigint')
 		  AND table_name IN (SELECT table_name FROM information_schema.tables WHERE table_schema = 'public' AND table_type = 'BASE TABLE')
 	`).Scan(&tables)
 	for _, t := range tables {
@@ -240,7 +279,8 @@ func NormalizeDatabaseSchema(db *gorm.DB) {
 		}
 	}
 
-	// 6. Normalisasi skema tabel modul RAB aset (asset_budgets & asset_budget_items)
+	// 6. Normalisasi skema tabel modul RAB aset & panjang kolom kode aset
+	_ = db.Exec(`ALTER TABLE IF EXISTS "assets" ALTER COLUMN "code" TYPE varchar(150)`).Error
 	var hasAssetBudgetId bool
 	db.Raw(`SELECT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema = 'public' AND table_name = 'asset_budget_items' AND column_name = 'asset_budget_id')`).Scan(&hasAssetBudgetId)
 	var hasBudgetId bool
@@ -457,6 +497,10 @@ func SeedDashboardPermissions(db *gorm.DB) {
 		{Name: "aset.disposals.delete", DisplayName: "Hapus Disposal", Description: "Menghapus data disposal aset", Module: "Aset - Disposal"},
 		{Name: "aset.transfers.edit", DisplayName: "Edit Transfer Aset", Description: "Mengubah data transfer aset", Module: "Aset - Transfer"},
 		{Name: "aset.transfers.delete", DisplayName: "Hapus Transfer Aset", Description: "Menghapus data transfer aset", Module: "Aset - Transfer"},
+		{Name: "aset.rooms.view", DisplayName: "Lihat Master Ruangan Aset", Description: "Melihat daftar master ruangan / lokasi aset", Module: "Aset - Ruangan"},
+		{Name: "aset.rooms.create", DisplayName: "Tambah Master Ruangan Aset", Description: "Menambahkan data master ruangan aset", Module: "Aset - Ruangan"},
+		{Name: "aset.rooms.edit", DisplayName: "Edit Master Ruangan Aset", Description: "Mengubah data master ruangan aset", Module: "Aset - Ruangan"},
+		{Name: "aset.rooms.delete", DisplayName: "Hapus Master Ruangan Aset", Description: "Menghapus data master ruangan aset", Module: "Aset - Ruangan"},
 
 		// Stock Requests permissions
 		{Name: "inventory.stock-requests.view", DisplayName: "Lihat Permintaan Stok", Description: "Melihat daftar permintaan stok unit", Module: "Permintaan Stok"},

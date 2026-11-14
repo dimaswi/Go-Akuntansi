@@ -207,7 +207,7 @@ export const DepartmentUsers: React.FC = () => {
         filteredAvailable.every((u) => selectedUsers.includes(u.id));
 
     return (
-        <AppLayout>
+        <AppLayout breadcrumbs={[{ title: 'Pengaturan', href: '/users' }, { title: 'Departemen', href: '/departments' }, { title: 'Kelola User Departemen' }]}>
             <div className="w-full max-w-full space-y-4">
                 <div className="w-full border border-neutral-200 dark:border-neutral-800 rounded-none bg-white dark:bg-neutral-950 overflow-hidden shadow-none">
                     {/* 1. Header Bar */}
@@ -217,7 +217,7 @@ export const DepartmentUsers: React.FC = () => {
                                 type="button"
                                 variant="outline"
                                 size="sm"
-                                onClick={() => navigate('/inventory/departments')}
+                                onClick={() => navigate('/departments')}
                                 className="h-8 w-8 p-0 rounded-none border border-neutral-200 dark:border-neutral-800 shadow-none text-neutral-700 dark:text-neutral-300"
                                 title="Kembali"
                             >

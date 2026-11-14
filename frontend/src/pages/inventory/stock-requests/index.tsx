@@ -1,6 +1,7 @@
 import NativeSearchableSelect from '@/components/ui/native-searchable-select';
 import React, { useEffect, useState } from 'react';
 import AppLayout from '@/layouts/app-layout';
+import { StatusIcon } from '@/components/status-icon';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Link, useNavigate } from 'react-router-dom';
@@ -272,7 +273,7 @@ export const StockRequestsIndex: React.FC = () => {
                                                 {r.purpose || r.notes || '-'}
                                             </td>
                                             <td className="py-2 px-3 text-center whitespace-nowrap">
-                                                {getStatusBadge(r.status)}
+                                                <StatusIcon status={r.status} />
                                             </td>
                                             <td
                                                 className="py-2 px-3 text-right whitespace-nowrap"

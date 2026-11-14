@@ -1978,7 +1978,7 @@ export default function AkuntansiIndex() {
                                         </Link>
 
                                         <Link
-                                            to="/aset/maintenances"
+                                            to="/aset/assets"
                                             className="group p-2.5 flex items-center justify-between hover:bg-neutral-50 dark:hover:bg-neutral-800/60 transition"
                                         >
                                             <div className="flex items-center gap-2.5">

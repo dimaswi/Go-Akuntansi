@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import AppLayout from '@/layouts/app-layout';
+import { StatusIcon } from '@/components/status-icon';
 import api from '@/api/client';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -134,11 +135,8 @@ export const UsersIndex: React.FC = () => {
                                             <td className="px-5 py-3.5 font-mono text-xs text-muted-foreground">
                                                 {u.department_id ? `Dept #${u.department_id}` : '-'}
                                             </td>
-                                            <td className="px-5 py-3.5">
-                                                <div className="flex items-center gap-1.5 text-xs text-emerald-600 font-medium">
-                                                    <CheckCircle2 className="w-3.5 h-3.5" />
-                                                    Aktif
-                                                </div>
+                                            <td className="px-5 py-3.5 text-center">
+                                                <StatusIcon status="active" label="Aktif" />
                                             </td>
                                         </tr>
                                     ))

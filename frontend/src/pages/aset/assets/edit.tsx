@@ -7,6 +7,7 @@ import { Input } from '@/components/ui/input';
 import { useNavigate, useParams, Link } from 'react-router-dom';
 import { toast } from 'sonner';
 import { SearchableSelect } from '@/components/ui/searchable-select';
+import { RoomSelect } from '@/components/aset/room-select';
 import { Can } from '@/components/can';
 import {
     Boxes,
@@ -86,8 +87,8 @@ export const AssetEdit: React.FC = () => {
                         useful_life_months: String(a.useful_life_months || 48),
                         depreciation_method: a.depreciation_method || 'straight_line',
                         depreciation_rate: String(a.depreciation_rate || 0),
-                        condition: a.condition || 'GOOD',
-                        status: a.status || 'ACTIVE',
+                        condition: (a.condition || 'GOOD').toUpperCase(),
+                        status: (a.status || 'ACTIVE').toUpperCase(),
                         department_id: a.department_id ? String(a.department_id) : '',
                         location: a.location || '',
                         assigned_to: a.assigned_to || '',
@@ -468,12 +469,22 @@ export const AssetEdit: React.FC = () => {
 
                                 <div>
                                     <label className="block text-neutral-700 dark:text-neutral-300 font-bold mb-1">
-                                        Lokasi Fisik
+                                        Lokasi Fisik / Ruangan
                                     </label>
-                                    <Input
+                                    <RoomSelect
                                         value={form.location}
-                                        onChange={(e) => setForm({ ...form, location: e.target.value })}
-                                        className="h-8 text-xs rounded-none"
+                                        defaultDepartmentId={form.department_id}
+                                        onChange={(val, room) =>
+                                            setForm((prev) => ({
+                                                ...prev,
+                                                location: val,
+                                                department_id:
+                                                    !prev.department_id && room?.department_id
+                                                        ? String(room.department_id)
+                                                        : prev.department_id,
+                                            }))
+                                        }
+                                        placeholder="Pilih ruangan dari Master Ruangan..."
                                     />
                                 </div>
 

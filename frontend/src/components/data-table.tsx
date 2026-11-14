@@ -77,6 +77,7 @@ export interface DataTableProps<T> {
     rowKey: (row: T) => string | number;
     onRowClick?: (row: T) => void;
     rowClassName?: (row: T) => string;
+    noCard?: boolean;
 }
 
 export function DataTable<T>({
@@ -102,6 +103,7 @@ export function DataTable<T>({
     rowKey,
     onRowClick,
     rowClassName,
+    noCard = false,
 }: DataTableProps<T>) {
     const isControlled = Boolean(controlledPagination && onPageChange);
 
@@ -233,7 +235,13 @@ export function DataTable<T>({
             )}
 
             {/* ─── Unified Card Container: KOTAK (rounded-none border border-neutral-200) ─── */}
-            <div className="w-full border border-neutral-200 dark:border-neutral-800 rounded-none bg-white dark:bg-neutral-950 shadow-none">
+            <div
+                className={cn(
+                    'w-full',
+                    !noCard &&
+                        'border border-neutral-200 dark:border-neutral-800 rounded-none bg-white dark:bg-neutral-950 shadow-none'
+                )}
+            >
                 
                 {/* ─── Card Header: Icon + Title (Left) & Search + Filters (Right) ──────── */}
                 <div className="px-4 py-3 flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950">
