@@ -4,13 +4,14 @@ import (
 	"bytes"
 	"fmt"
 	"net/http"
-	"os"
 	"strconv"
 	"strings"
 
 	"github.com/gin-gonic/gin"
 	"github.com/signintech/gopdf"
 	"github.com/skip2/go-qrcode"
+	"golang.org/x/image/font/gofont/gobold"
+	"golang.org/x/image/font/gofont/goregular"
 )
 
 type LabelItem struct {
@@ -35,41 +36,10 @@ func resolveFrontendOrigin(c *gin.Context) string {
 }
 
 func loadPDFFonts(pdf *gopdf.GoPdf) error {
-	regularCandidates := []string{
-		`C:\Windows\Fonts\arial.ttf`,
-		`C:\Windows\Fonts\segoeui.ttf`,
-		`/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf`,
-	}
-	boldCandidates := []string{
-		`C:\Windows\Fonts\arialbd.ttf`,
-		`C:\Windows\Fonts\segoeuib.ttf`,
-		`/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf`,
-	}
-
-	var regularPath, boldPath string
-	for _, p := range regularCandidates {
-		if _, err := os.Stat(p); err == nil {
-			regularPath = p
-			break
-		}
-	}
-	for _, p := range boldCandidates {
-		if _, err := os.Stat(p); err == nil {
-			boldPath = p
-			break
-		}
-	}
-	if regularPath == "" {
-		return fmt.Errorf("font TTF regular tidak ditemukan di sistem")
-	}
-	if boldPath == "" {
-		boldPath = regularPath
-	}
-
-	if err := pdf.AddTTFFont("regular", regularPath); err != nil {
+	if err := pdf.AddTTFFontData("regular", goregular.TTF); err != nil {
 		return err
 	}
-	if err := pdf.AddTTFFont("bold", boldPath); err != nil {
+	if err := pdf.AddTTFFontData("bold", gobold.TTF); err != nil {
 		return err
 	}
 	return nil
