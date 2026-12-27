@@ -146,21 +146,21 @@ export const InventoryPurchaseCreate: React.FC = () => {
     return (
         <AppLayout>
             <div className="w-full max-w-full space-y-4">
-                <div className="w-full border border-neutral-200 dark:border-neutral-800 rounded-none bg-white dark:bg-neutral-950 overflow-hidden shadow-none">
+                <div className="w-full border border-[var(--line)] rounded-[6px] bg-[var(--canvas)] overflow-hidden shadow-none">
                     
                     {/* 1. Header Bar: Title on Left, Action Buttons on Right */}
-                    <div className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950">
+                    <div className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--line)] bg-[var(--canvas)]">
                         <div className="flex items-center gap-2.5">
                             <Link to="/inventory/purchases">
-                                <Button variant="outline" size="sm" className="size-8 p-0 rounded-none border border-neutral-200 dark:border-neutral-800">
+                                <Button variant="outline" size="sm" className="size-8 p-0 rounded-[5px] border border-[var(--line)]">
                                     <ArrowLeft className="size-4" />
                                 </Button>
                             </Link>
-                            <div className="size-8 bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 flex items-center justify-center font-bold text-sm shrink-0">
+                            <div className="size-8 rounded-[6px] bg-[var(--wa-tint)] text-[var(--wa)] border border-[var(--wa)]/15 flex items-center justify-center font-bold text-sm shrink-0">
                                 <ShoppingCart className="size-4" />
                             </div>
                             <div>
-                                <h1 className="text-sm font-bold uppercase tracking-tight text-neutral-900 dark:text-white">
+                                <h1 className="text-sm font-bold uppercase tracking-tight text-[var(--ink)]">
                                     Buat Pengadaan Barang Baru (Purchase Order)
                                 </h1>
                                 <p className="text-xs text-neutral-500 font-mono flex items-center gap-1.5 mt-0.5">
@@ -170,7 +170,7 @@ export const InventoryPurchaseCreate: React.FC = () => {
                         </div>
                     </div>
 
-                    <form id="purchase-create-form" onSubmit={handleSubmit} className="w-full max-w-full divide-y divide-neutral-200 dark:divide-neutral-800">
+                    <form id="purchase-create-form" onSubmit={handleSubmit} className="w-full max-w-full divide-y divide-[var(--line)]">
                         
                         {/* Section 1: Info PO */}
                         <div className="grid grid-cols-1 md:grid-cols-4 gap-4 p-4 bg-neutral-50/30 dark:bg-neutral-900/20">
@@ -182,7 +182,7 @@ export const InventoryPurchaseCreate: React.FC = () => {
                                     required
                                     value={supplierId}
                                     onChange={(e) => setSupplierId(e.target.value)}
-                                    className="w-full h-8 px-2 text-xs bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-none focus:outline-none"
+                                    className="w-full h-8 px-2 text-xs bg-[var(--canvas)] border border-[var(--line)] rounded-[5px] focus:outline-none"
                                 >
                                     <option value="">Pilih Vendor...</option>
                                     {suppliers.map((s) => (
@@ -202,7 +202,7 @@ export const InventoryPurchaseCreate: React.FC = () => {
                                     required
                                     value={purchaseDate}
                                     onChange={(e) => setPurchaseDate(e.target.value)}
-                                    className="h-8 text-xs rounded-none font-mono"
+                                    className="h-8 text-xs rounded-[5px] font-mono"
                                 />
                             </div>
 
@@ -214,7 +214,7 @@ export const InventoryPurchaseCreate: React.FC = () => {
                                     type="date"
                                     value={expectedDeliveryDate}
                                     onChange={(e) => setExpectedDeliveryDate(e.target.value)}
-                                    className="h-8 text-xs rounded-none font-mono"
+                                    className="h-8 text-xs rounded-[5px] font-mono"
                                 />
                             </div>
 
@@ -226,15 +226,15 @@ export const InventoryPurchaseCreate: React.FC = () => {
                                     value={paymentTerms}
                                     onChange={(e) => setPaymentTerms(e.target.value)}
                                     placeholder="Contoh: Kredit 30 Hari / COD"
-                                    className="h-8 text-xs rounded-none"
+                                    className="h-8 text-xs rounded-[5px]"
                                 />
                             </div>
                         </div>
 
                         {/* Section 2: Line Items */}
                         <div className="w-full">
-                            <div className="px-4 py-2.5 bg-neutral-50 dark:bg-neutral-900/50 border-b border-neutral-200 dark:border-neutral-800 flex items-center justify-between">
-                                <h2 className="text-xs font-bold uppercase tracking-wider text-neutral-800 dark:text-neutral-200">
+                            <div className="px-4 py-2.5 bg-neutral-50 dark:bg-neutral-900/50 border-b border-[var(--line)] flex items-center justify-between">
+                                <h2 className="text-xs font-bold uppercase tracking-wider text-[var(--ink)]">
                                     Rincian Barang yang Dipesan
                                 </h2>
                                 <Button
@@ -242,7 +242,7 @@ export const InventoryPurchaseCreate: React.FC = () => {
                                     variant="outline"
                                     size="sm"
                                     onClick={addLine}
-                                    className="h-7 text-xs rounded-none border-neutral-200 dark:border-neutral-800"
+                                    className="h-7 text-xs rounded-[5px] border-[var(--line)]"
                                 >
                                     <Plus className="size-3.5 mr-1" />
                                     Tambah Baris
@@ -251,7 +251,7 @@ export const InventoryPurchaseCreate: React.FC = () => {
 
                             <div className="overflow-x-auto">
                                 <table className="w-full text-xs text-left">
-                                    <thead className="bg-neutral-50 dark:bg-neutral-900 text-neutral-600 dark:text-neutral-400 uppercase font-semibold border-b border-neutral-200 dark:border-neutral-800">
+                                    <thead className="bg-neutral-50 dark:bg-neutral-900 text-[var(--ink-2)] uppercase font-semibold border-b border-[var(--line)]">
                                         <tr>
                                             <th className="px-4 py-2 w-12 text-center">No</th>
                                             <th className="px-4 py-2">Barang (SKU)</th>
@@ -263,7 +263,7 @@ export const InventoryPurchaseCreate: React.FC = () => {
                                             <th className="px-4 py-2 w-12 text-center">Aksi</th>
                                         </tr>
                                     </thead>
-                                    <tbody className="divide-y divide-neutral-200 dark:divide-neutral-800">
+                                    <tbody className="divide-y divide-[var(--line)]">
                                         {lines.map((line, idx) => {
                                             const selItem = itemList.find((it) => String(it.id) === String(line.item_id));
                                             const stockVal = Number(selItem?.total_stock ?? 0);
@@ -279,7 +279,7 @@ export const InventoryPurchaseCreate: React.FC = () => {
                                                             required
                                                             value={line.item_id}
                                                             onChange={(e) => handleItemChange(idx, e.target.value)}
-                                                            className="w-full h-8 px-2 text-xs bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-none focus:outline-none"
+                                                            className="w-full h-8 px-2 text-xs bg-[var(--canvas)] border border-[var(--line)] rounded-[5px] focus:outline-none"
                                                         >
                                                             <option value="">Pilih Barang...</option>
                                                             {itemList.map((it) => (
@@ -291,7 +291,7 @@ export const InventoryPurchaseCreate: React.FC = () => {
                                                     </td>
                                                     <td className="px-4 py-2 text-right font-mono">
                                                         {selItem ? (
-                                                            <span className={`px-1.5 py-0.5 text-xs font-semibold ${isLow ? 'text-rose-600 bg-rose-50 dark:bg-rose-950/40 border border-rose-200' : 'text-neutral-700 dark:text-neutral-300'}`}>
+                                                            <span className={`px-1.5 py-0.5 text-xs font-semibold ${isLow ? 'text-rose-600 bg-rose-50 dark:bg-rose-950/40 border border-rose-200' : 'text-[var(--ink-2)]'}`}>
                                                                 {stockVal} {selItem.unit_of_measure}
                                                             </span>
                                                         ) : (
@@ -304,7 +304,7 @@ export const InventoryPurchaseCreate: React.FC = () => {
                                                             min={1}
                                                             value={line.quantity_ordered}
                                                         onChange={(e) => handleQtyChange(idx, Number(e.target.value))}
-                                                        className="h-8 text-xs rounded-none text-right font-mono"
+                                                        className="h-8 text-xs rounded-[5px] text-right font-mono"
                                                     />
                                                 </td>
                                                 <td className="px-4 py-2 text-right">
@@ -313,10 +313,10 @@ export const InventoryPurchaseCreate: React.FC = () => {
                                                         min={0}
                                                         value={line.unit_price}
                                                         onChange={(e) => handlePriceChange(idx, Number(e.target.value))}
-                                                        className="h-8 text-xs rounded-none text-right font-mono"
+                                                        className="h-8 text-xs rounded-[5px] text-right font-mono"
                                                     />
                                                 </td>
-                                                <td className="px-4 py-2 text-right font-mono font-bold text-neutral-900 dark:text-neutral-100">
+                                                <td className="px-4 py-2 text-right font-mono font-bold text-[var(--ink)]">
                                                     {formatCurrency(line.total_price)}
                                                 </td>
                                                 <td className="px-4 py-2">
@@ -328,7 +328,7 @@ export const InventoryPurchaseCreate: React.FC = () => {
                                                             setLines(newLines);
                                                         }}
                                                         placeholder="Catatan batch / spesifikasi..."
-                                                        className="h-8 text-xs rounded-none"
+                                                        className="h-8 text-xs rounded-[5px]"
                                                     />
                                                 </td>
                                                 <td className="px-4 py-2 text-center">
@@ -338,7 +338,7 @@ export const InventoryPurchaseCreate: React.FC = () => {
                                                         size="sm"
                                                         disabled={lines.length <= 1}
                                                         onClick={() => removeLine(idx)}
-                                                        className="size-7 p-0 rounded-none text-red-500 hover:text-red-700"
+                                                        className="size-7 p-0 rounded-[5px] text-red-500 hover:text-red-700"
                                                     >
                                                         <Trash2 className="size-3.5" />
                                                     </Button>
@@ -352,7 +352,7 @@ export const InventoryPurchaseCreate: React.FC = () => {
                         </div>
 
                         {/* Section 3: Summary & Total Calculation */}
-                        <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-neutral-200 dark:divide-neutral-800">
+                        <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[var(--line)]">
                             <div className="p-4">
                                 <label className="text-xs font-semibold uppercase text-neutral-500 block mb-1">
                                     Catatan Umum / Instruksi Pengiriman
@@ -362,43 +362,43 @@ export const InventoryPurchaseCreate: React.FC = () => {
                                     onChange={(e) => setNotes(e.target.value)}
                                     rows={4}
                                     placeholder="Instruksi pengiriman, lokasi serah terima gudang, dll..."
-                                    className="w-full p-2.5 text-xs border border-neutral-200 dark:border-neutral-800 rounded-none bg-white dark:bg-neutral-900"
+                                    className="w-full p-2.5 text-xs border border-[var(--line)] rounded-[5px] bg-[var(--canvas)]"
                                 />
                             </div>
 
                             <div className="p-4 bg-neutral-50/30 dark:bg-neutral-900/20 space-y-2">
-                                <div className="flex justify-between text-xs text-neutral-600 dark:text-neutral-400">
+                                <div className="flex justify-between text-xs text-[var(--ink-2)]">
                                     <span>Subtotal Item:</span>
-                                    <span className="font-mono font-semibold text-neutral-900 dark:text-neutral-100">{formatCurrency(subtotal)}</span>
+                                    <span className="font-mono font-semibold text-[var(--ink)]">{formatCurrency(subtotal)}</span>
                                 </div>
                                 <div className="flex items-center justify-between gap-3 text-xs">
-                                    <span className="text-neutral-600 dark:text-neutral-400">Pajak (PPN):</span>
+                                    <span className="text-[var(--ink-2)]">Pajak (PPN):</span>
                                     <Input
                                         type="number"
                                         value={taxAmount}
                                         onChange={(e) => setTaxAmount(Number(e.target.value))}
-                                        className="h-7 w-36 text-xs text-right font-mono rounded-none"
+                                        className="h-7 w-36 text-xs text-right font-mono rounded-[5px]"
                                     />
                                 </div>
                                 <div className="flex items-center justify-between gap-3 text-xs">
-                                    <span className="text-neutral-600 dark:text-neutral-400">Biaya Pengiriman:</span>
+                                    <span className="text-[var(--ink-2)]">Biaya Pengiriman:</span>
                                     <Input
                                         type="number"
                                         value={shippingCost}
                                         onChange={(e) => setShippingCost(Number(e.target.value))}
-                                        className="h-7 w-36 text-xs text-right font-mono rounded-none"
+                                        className="h-7 w-36 text-xs text-right font-mono rounded-[5px]"
                                     />
                                 </div>
                                 <div className="flex items-center justify-between gap-3 text-xs">
-                                    <span className="text-neutral-600 dark:text-neutral-400">Diskon Vendor:</span>
+                                    <span className="text-[var(--ink-2)]">Diskon Vendor:</span>
                                     <Input
                                         type="number"
                                         value={discountAmount}
                                         onChange={(e) => setDiscountAmount(Number(e.target.value))}
-                                        className="h-7 w-36 text-xs text-right font-mono rounded-none"
+                                        className="h-7 w-36 text-xs text-right font-mono rounded-[5px]"
                                     />
                                 </div>
-                                <div className="pt-2 border-t border-neutral-200 dark:border-neutral-800 flex justify-between items-center text-sm font-bold text-neutral-900 dark:text-neutral-100">
+                                <div className="pt-2 border-t border-[var(--line)] flex justify-between items-center text-sm font-bold text-[var(--ink)]">
                                     <span>Total Tagihan (PO):</span>
                                     <span className="font-mono text-base text-blue-600 dark:text-blue-400">{formatCurrency(grandTotal)}</span>
                                 </div>
@@ -406,13 +406,13 @@ export const InventoryPurchaseCreate: React.FC = () => {
                         </div>
 
                         {/* Card Footer: Actions */}
-                        <div className="px-4 py-3 bg-neutral-50/60 dark:bg-neutral-900/40 border-t border-neutral-200 dark:border-neutral-800 flex items-center justify-end gap-2">
+                        <div className="px-4 py-3 bg-[var(--rail)] border-t border-[var(--line)] flex items-center justify-end gap-2">
                             <Link to="/inventory/purchases">
                                 <Button
                                     type="button"
                                     variant="outline"
                                     size="sm"
-                                    className="h-8 rounded-none border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 text-xs px-3 shadow-none font-medium"
+                                    className="h-8 rounded-[5px] border border-[var(--line)] bg-[var(--canvas)] text-xs px-3 shadow-none font-medium"
                                 >
                                     Batal
                                 </Button>
@@ -422,7 +422,7 @@ export const InventoryPurchaseCreate: React.FC = () => {
                                     type="submit"
                                     disabled={submitting}
                                     size="sm"
-                                    className="bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 hover:bg-neutral-800 rounded-none h-8 px-4 text-xs font-semibold gap-1.5 shadow-none"
+                                    className="bg-[var(--wa)] text-white hover:bg-[var(--wa-hover)] rounded-[5px] h-8 px-4 text-xs font-semibold gap-1.5 shadow-none"
                                 >
                                     <Save className="size-3.5" />
                                     <span>{submitting ? 'Menyimpan...' : 'Simpan Draft PO'}</span>

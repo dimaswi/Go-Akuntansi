@@ -66,7 +66,7 @@ export const DepartmentShow: React.FC = () => {
     if (loading || !department) {
         return (
             <AppLayout breadcrumbs={[{ title: 'Pengaturan', href: '/users' }, { title: 'Departemen', href: '/departments' }, { title: 'Detail Departemen' }]}>
-                <div className="w-full border border-neutral-200 dark:border-neutral-800 rounded-none bg-white dark:bg-neutral-950 p-12 text-center text-xs text-neutral-500 font-mono">
+                <div className="w-full border border-[var(--line)] rounded-[6px] bg-[var(--canvas)] p-12 text-center text-xs text-neutral-500 font-mono">
                     Memuat data departemen...
                 </div>
             </AppLayout>
@@ -78,29 +78,29 @@ export const DepartmentShow: React.FC = () => {
     return (
         <AppLayout breadcrumbs={[{ title: 'Pengaturan', href: '/users' }, { title: 'Departemen', href: '/departments' }, { title: 'Detail Departemen' }]}>
             <div className="w-full max-w-full space-y-4">
-                <div className="w-full border border-neutral-200 dark:border-neutral-800 rounded-none bg-white dark:bg-neutral-950 overflow-hidden shadow-none">
+                <div className="w-full border border-[var(--line)] rounded-[6px] bg-[var(--canvas)] overflow-hidden shadow-none">
                     
                     {/* Header Bar */}
-                    <div className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950">
+                    <div className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--line)] bg-[var(--canvas)]">
                         <div className="flex items-center gap-3">
                             <Button
                                 type="button"
                                 variant="outline"
                                 size="sm"
                                 onClick={() => navigate('/departments')}
-                                className="h-8 w-8 p-0 rounded-none border border-neutral-200 dark:border-neutral-800 shadow-none text-neutral-700 dark:text-neutral-300"
+                                className="h-8 w-8 p-0 rounded-[5px] border border-[var(--line)] shadow-none text-[var(--ink-2)]"
                                 title="Kembali"
                             >
                                 <ArrowLeft className="size-4" />
                             </Button>
 
                             <div className="flex items-center gap-2.5">
-                                <div className="size-8 bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 flex items-center justify-center font-bold text-sm shrink-0">
+                                <div className="size-8 rounded-[6px] bg-[var(--wa-tint)] text-[var(--wa)] border border-[var(--wa)]/15 flex items-center justify-center font-bold text-sm shrink-0">
                                     <Building2 className="size-4" />
                                 </div>
                                 <div>
                                     <div className="flex items-center gap-2">
-                                        <h1 className="text-sm font-bold uppercase tracking-tight text-neutral-900 dark:text-white">
+                                        <h1 className="text-sm font-bold uppercase tracking-tight text-[var(--ink)]">
                                             {department.name}
                                         </h1>
                                         <span className={`px-2 py-0.5 text-xs font-semibold uppercase tracking-wider ${
@@ -130,7 +130,7 @@ export const DepartmentShow: React.FC = () => {
                                     <Button
                                         variant="outline"
                                         size="sm"
-                                        className="rounded-none h-8 px-3 text-xs font-semibold gap-1.5 border-neutral-200 dark:border-neutral-800 shadow-none"
+                                        className="rounded-[5px] h-8 px-3 text-xs font-semibold gap-1.5 border-[var(--line)] shadow-none"
                                     >
                                         <Users className="size-3.5" />
                                         <span>Kelola Users ({deptUsers.length})</span>
@@ -141,7 +141,7 @@ export const DepartmentShow: React.FC = () => {
                                 <Link to={`/departments/${department.id}/edit`}>
                                     <Button
                                         size="sm"
-                                        className="bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 hover:bg-neutral-800 rounded-none h-8 px-3 text-xs font-semibold gap-1.5 shadow-none"
+                                        className="bg-[var(--wa)] text-white hover:bg-[var(--wa-hover)] rounded-[5px] h-8 px-3 text-xs font-semibold gap-1.5 shadow-none"
                                     >
                                         <Edit2 className="size-3.5" />
                                         <span>Edit Departemen</span>
@@ -152,50 +152,50 @@ export const DepartmentShow: React.FC = () => {
                     </div>
 
                     {/* Content Details */}
-                    <div className="w-full max-w-full divide-y divide-neutral-200 dark:divide-neutral-800">
-                        <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-neutral-200 dark:divide-neutral-800">
+                    <div className="w-full max-w-full divide-y divide-[var(--line)]">
+                        <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[var(--line)]">
                             <div className="p-4 space-y-3 text-xs">
-                                <h3 className="font-bold uppercase tracking-wider text-neutral-800 dark:text-neutral-200 mb-3 flex items-center gap-1.5">
+                                <h3 className="font-bold uppercase tracking-wider text-[var(--ink)] mb-3 flex items-center gap-1.5">
                                     <Building2 className="size-3.5" /> Informasi Organisasi
                                 </h3>
-                                <div className="flex justify-between py-1 border-b border-neutral-100 dark:border-neutral-800">
+                                <div className="flex justify-between py-1 border-b border-[var(--line)]">
                                     <span className="text-neutral-500">Nama Lengkap:</span>
-                                    <span className="font-semibold text-neutral-900 dark:text-white">{department.name}</span>
+                                    <span className="font-semibold text-[var(--ink)]">{department.name}</span>
                                 </div>
-                                <div className="flex justify-between py-1 border-b border-neutral-100 dark:border-neutral-800">
+                                <div className="flex justify-between py-1 border-b border-[var(--line)]">
                                     <span className="text-neutral-500">Kode Singkatan:</span>
                                     <span className="font-mono font-bold">{department.code}</span>
                                 </div>
-                                <div className="flex justify-between py-1 border-b border-neutral-100 dark:border-neutral-800">
+                                <div className="flex justify-between py-1 border-b border-[var(--line)]">
                                     <span className="text-neutral-500">Tingkat / Level:</span>
                                     <span>Tingkat {department.level || 1}</span>
                                 </div>
                                 <div className="flex justify-between py-1">
                                     <span className="text-neutral-500">Induk Departemen:</span>
-                                    <span className="font-medium text-neutral-800 dark:text-neutral-200">
+                                    <span className="font-medium text-[var(--ink)]">
                                         {parentDept ? `${parentDept.name} (${parentDept.code})` : 'Unit Tingkat Utama (Root)'}
                                     </span>
                                 </div>
                             </div>
 
                             <div className="p-4 space-y-3 text-xs">
-                                <h3 className="font-bold uppercase tracking-wider text-neutral-800 dark:text-neutral-200 mb-3 flex items-center gap-1.5">
+                                <h3 className="font-bold uppercase tracking-wider text-[var(--ink)] mb-3 flex items-center gap-1.5">
                                     <Layers className="size-3.5" /> Ringkasan Persediaan Unit
                                 </h3>
-                                <div className="flex justify-between py-1 border-b border-neutral-100 dark:border-neutral-800">
+                                <div className="flex justify-between py-1 border-b border-[var(--line)]">
                                     <span className="text-neutral-500">Jumlah Jenis Barang (SKU):</span>
-                                    <span className="font-mono font-bold text-neutral-900 dark:text-white">{stocks.length} SKU</span>
+                                    <span className="font-mono font-bold text-[var(--ink)]">{stocks.length} SKU</span>
                                 </div>
-                                <div className="flex justify-between py-1 border-b border-neutral-100 dark:border-neutral-800">
+                                <div className="flex justify-between py-1 border-b border-[var(--line)]">
                                     <span className="text-neutral-500">Total Kuantitas Fisik:</span>
-                                    <span className="font-mono font-bold text-neutral-900 dark:text-white">{totalQty} Unit</span>
+                                    <span className="font-mono font-bold text-[var(--ink)]">{totalQty} Unit</span>
                                 </div>
                                 <div className="pt-2">
                                     <Link to={`/inventory/department-stocks/${department.id}`}>
                                         <Button
                                             variant="outline"
                                             size="sm"
-                                            className="w-full h-8 rounded-none border border-neutral-200 dark:border-neutral-800 text-xs shadow-none gap-1.5 font-medium"
+                                            className="w-full h-8 rounded-[5px] border border-[var(--line)] text-xs shadow-none gap-1.5 font-medium"
                                         >
                                             <Package className="size-3.5" />
                                             <span>Buka Kartu Persediaan Fisik Unit</span>
@@ -207,8 +207,8 @@ export const DepartmentShow: React.FC = () => {
 
                         {/* Users in Department Section */}
                         <div>
-                            <div className="px-4 py-2.5 bg-neutral-50/70 dark:bg-neutral-900/40 border-b border-neutral-200 dark:border-neutral-800 flex items-center justify-between">
-                                <h3 className="text-xs font-bold uppercase tracking-wider text-neutral-800 dark:text-neutral-200 flex items-center gap-1.5">
+                            <div className="px-4 py-2.5 bg-neutral-50/70 dark:bg-neutral-900/40 border-b border-[var(--line)] flex items-center justify-between">
+                                <h3 className="text-xs font-bold uppercase tracking-wider text-[var(--ink)] flex items-center gap-1.5">
                                     <Users className="size-3.5" />
                                     <span>Daftar User di Departemen ({deptUsers.length})</span>
                                 </h3>
@@ -216,7 +216,7 @@ export const DepartmentShow: React.FC = () => {
                                     <Button
                                         variant="outline"
                                         size="sm"
-                                        className="h-7 px-2.5 text-xs rounded-none border-neutral-200 dark:border-neutral-800 shadow-none gap-1"
+                                        className="h-7 px-2.5 text-xs rounded-[5px] border-[var(--line)] shadow-none gap-1"
                                     >
                                         <Users className="size-3" />
                                         <span>Assign / Kelola Users</span>
@@ -226,14 +226,14 @@ export const DepartmentShow: React.FC = () => {
                             <div className="overflow-x-auto">
                                 <table className="w-full text-left text-xs border-collapse">
                                     <thead>
-                                        <tr className="border-b border-neutral-200 dark:border-neutral-800 bg-neutral-100/75 dark:bg-neutral-900/75 text-xs font-bold text-neutral-700 dark:text-neutral-300 uppercase tracking-wider">
+                                        <tr className="border-b border-[var(--line)] bg-neutral-100/75 dark:bg-neutral-900/75 text-xs font-bold text-[var(--ink-2)] uppercase tracking-wider">
                                             <th className="py-2.5 px-3 w-12 text-center">No</th>
                                             <th className="py-2.5 px-3 w-36">NIP</th>
                                             <th className="py-2.5 px-3">Nama Pegawai</th>
                                             <th className="py-2.5 px-3 w-48">Role / Jabatan</th>
                                         </tr>
                                     </thead>
-                                    <tbody className="divide-y divide-neutral-100 dark:divide-neutral-900">
+                                    <tbody className="divide-y divide-[var(--line)]">
                                         {deptUsers.length === 0 ? (
                                             <tr>
                                                 <td colSpan={4} className="py-8 text-center text-neutral-400 text-xs italic font-mono">
@@ -247,15 +247,15 @@ export const DepartmentShow: React.FC = () => {
                                                         {idx + 1}
                                                     </td>
                                                     <td className="py-2 px-3">
-                                                        <span className="font-mono text-xs font-bold px-2 py-0.5 bg-neutral-100 text-neutral-800 dark:bg-neutral-800 dark:text-neutral-200 border border-neutral-300 dark:border-neutral-700 rounded-none inline-block">
+                                                        <span className="font-mono text-xs font-bold px-2 py-0.5 bg-neutral-100 text-neutral-800 dark:bg-neutral-800 dark:text-neutral-200 border border-neutral-300 dark:border-neutral-700 rounded-[5px] inline-block">
                                                             {u.nip}
                                                         </span>
                                                     </td>
-                                                    <td className="py-2 px-3 font-semibold text-neutral-900 dark:text-white">
+                                                    <td className="py-2 px-3 font-semibold text-[var(--ink)]">
                                                         {u.name}
                                                     </td>
                                                     <td className="py-2 px-3">
-                                                        <span className="px-2 py-0.5 text-[10px] font-mono font-semibold uppercase bg-neutral-100 dark:bg-neutral-800 border border-neutral-300 dark:border-neutral-700 text-neutral-700 dark:text-neutral-300">
+                                                        <span className="px-2 py-0.5 text-[10px] font-mono font-semibold uppercase bg-neutral-100 dark:bg-neutral-800 border border-neutral-300 dark:border-neutral-700 text-[var(--ink-2)]">
                                                             {u.role?.display_name || u.role?.name || '-'}
                                                         </span>
                                                     </td>

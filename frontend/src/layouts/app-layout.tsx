@@ -22,9 +22,9 @@ export default function AppLayout({ children, breadcrumbs = [] }: AppLayoutProps
     return (
         <SidebarProvider defaultOpen={true}>
             <AppSidebar />
-            <SidebarInset className="overflow-x-hidden flex flex-col min-h-screen bg-background">
+            <SidebarInset className="overflow-x-hidden flex flex-col min-h-screen bg-[var(--subtle)]">
                 <AppSidebarHeader breadcrumbs={breadcrumbs} />
-                <div className="flex-1 overflow-y-auto p-3 sm:p-4 bg-white dark:bg-neutral-950">
+                <div className="flex-1 overflow-y-auto p-3 sm:p-4 bg-[var(--subtle)]">
                     <div className="w-full max-w-full">
                         {children}
                     </div>

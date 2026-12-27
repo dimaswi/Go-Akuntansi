@@ -68,7 +68,7 @@ const DEFAULT_PARENT_NAMES: Record<string, string> = {
 // Helper warna angka: jika negatif/minus selalu merah
 const getAmountColor = (
     amount: number | string,
-    defaultColor: string = 'text-neutral-900 dark:text-neutral-100'
+    defaultColor: string = 'text-[var(--ink)]'
 ) => {
     const val = Number(amount || 0);
     if (val < 0) {
@@ -237,7 +237,7 @@ export default function LaporanNeraca() {
         <AppLayout breadcrumbs={breadcrumbs}>
             <div className="w-full max-w-full">
                 {/* ─── Satu Container Utuh ─────────────────────────────────────── */}
-                <div className="w-full border border-neutral-200 dark:border-neutral-800 rounded-none bg-white dark:bg-neutral-950 overflow-hidden shadow-none">
+                <div className="w-full border border-[var(--line)] rounded-[6px] bg-[var(--canvas)] overflow-hidden shadow-none">
 
                     {/* 1. Header Bar: Title, Back & Action Buttons (Clean & Spacious) */}
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4">
@@ -247,18 +247,18 @@ export default function LaporanNeraca() {
                                 variant="outline"
                                 size="sm"
                                 onClick={() => navigate('/akuntansi/laporan-keuangan')}
-                                className="h-8 w-8 p-0 rounded-none border border-neutral-200 dark:border-neutral-800 text-neutral-700 dark:text-neutral-300"
+                                className="h-8 w-8 p-0 rounded-[5px] border border-[var(--line)] text-[var(--ink-2)]"
                                 title="Kembali ke Daftar Laporan"
                             >
                                 <ArrowLeft className="size-4" />
                             </Button>
 
-                            <div className="size-8 bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 flex items-center justify-center font-bold text-sm shrink-0">
+                            <div className="size-8 rounded-[6px] bg-[var(--wa-tint)] text-[var(--wa)] border border-[var(--wa)]/15 flex items-center justify-center font-bold text-sm shrink-0">
                                 <Scale className="size-4" />
                             </div>
 
                             <div>
-                                <h1 className="text-sm font-bold tracking-tight text-neutral-900 dark:text-white uppercase">
+                                <h1 className="text-sm font-bold tracking-tight text-[var(--ink)] uppercase">
                                     Laporan Posisi Keuangan (Neraca)
                                 </h1>
                                 <p className="text-[11px] text-neutral-500">
@@ -278,7 +278,7 @@ export default function LaporanNeraca() {
                                 variant="outline"
                                 size="sm"
                                 onClick={() => toggleAll(allGroups)}
-                                className="h-8 rounded-none border border-neutral-200 dark:border-neutral-800 text-xs px-2.5 gap-1.5"
+                                className="h-8 rounded-[5px] border border-[var(--line)] text-xs px-2.5 gap-1.5"
                                 title={isAllCollapsed ? 'Buka Semua Hierarki' : 'Tutup Semua Hierarki'}
                             >
                                 <ChevronsUpDown className="size-3.5" />
@@ -291,7 +291,7 @@ export default function LaporanNeraca() {
                                 size="sm"
                                 onClick={fetchNeraca}
                                 disabled={loading}
-                                className="h-8 rounded-none border border-neutral-200 dark:border-neutral-800 text-xs px-2.5"
+                                className="h-8 rounded-[5px] border border-[var(--line)] text-xs px-2.5"
                                 title="Segarkan Data"
                             >
                                 <RefreshCw className={cn('size-3.5', loading && 'animate-spin')} />
@@ -300,7 +300,7 @@ export default function LaporanNeraca() {
                     </div>
 
                     {/* 2. Dedicated Filter / Parameter Strip (Terpisah dari Header Bar) */}
-                    <div className="border-t border-b border-neutral-200 dark:border-neutral-800 bg-neutral-50/70 dark:bg-neutral-900/40 px-4 py-2.5 flex flex-col md:flex-row md:items-center justify-between gap-3">
+                    <div className="border-t border-b border-[var(--line)] bg-neutral-50/70 dark:bg-neutral-900/40 px-4 py-2.5 flex flex-col md:flex-row md:items-center justify-between gap-3">
                         {/* Mode Selector & AJP Checkbox */}
                         <div className="flex flex-wrap items-center gap-3">
                             <span className="text-[11px] font-semibold text-neutral-500 uppercase tracking-wider">
@@ -308,7 +308,7 @@ export default function LaporanNeraca() {
                             </span>
 
                             {/* Mode Segmented Button */}
-                            <div className="inline-flex border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-0.5">
+                            <div className="inline-flex border border-[var(--line)] bg-[var(--canvas)] p-0.5">
                                 <button
                                     type="button"
                                     onClick={() => setMode('akumulasi')}
@@ -316,7 +316,7 @@ export default function LaporanNeraca() {
                                         "px-2.5 py-1 text-xs font-semibold transition-colors",
                                         mode === 'akumulasi'
                                             ? "bg-neutral-900 text-white dark:bg-white dark:text-neutral-900"
-                                            : "text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white"
+                                            : "text-[var(--ink-2)] hover:text-neutral-900 dark:hover:text-white"
                                     )}
                                     title="Posisi akumulasi kumulatif dari awal sampai tanggal akhir (Standar Akuntansi SAK)"
                                 >
@@ -329,7 +329,7 @@ export default function LaporanNeraca() {
                                         "px-2.5 py-1 text-xs font-semibold transition-colors",
                                         mode === 'periode'
                                             ? "bg-neutral-900 text-white dark:bg-white dark:text-neutral-900"
-                                            : "text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white"
+                                            : "text-[var(--ink-2)] hover:text-neutral-900 dark:hover:text-white"
                                     )}
                                     title="Mutasi pergerakan hanya di dalam rentang periode yang dipilih (Analisis)"
                                 >
@@ -338,14 +338,14 @@ export default function LaporanNeraca() {
                             </div>
 
                             {/* Checkbox AJP */}
-                            <label className="flex items-center gap-1.5 px-2.5 py-1 border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 text-xs cursor-pointer hover:bg-neutral-100/50 dark:hover:bg-neutral-800/60 select-none">
+                            <label className="flex items-center gap-1.5 px-2.5 py-1 border border-[var(--line)] bg-[var(--canvas)] text-xs cursor-pointer hover:bg-neutral-100/50 dark:hover:bg-neutral-800/60 select-none">
                                 <input
                                     type="checkbox"
                                     checked={includePenyesuaian}
                                     onChange={(e) => setIncludePenyesuaian(e.target.checked)}
-                                    className="size-3.5 rounded-none accent-neutral-900 dark:accent-neutral-100 cursor-pointer"
+                                    className="size-3.5 rounded-[5px] accent-neutral-900 dark:accent-neutral-100 cursor-pointer"
                                 />
-                                <span className="font-medium text-neutral-700 dark:text-neutral-300">
+                                <span className="font-medium text-[var(--ink-2)]">
                                     Sertakan AJP
                                 </span>
                             </label>
@@ -356,20 +356,20 @@ export default function LaporanNeraca() {
                             <span className="text-[11px] font-semibold text-neutral-500 uppercase tracking-wider">
                                 Rentang:
                             </span>
-                            <div className="flex items-center gap-1.5 border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 px-2.5 py-1 text-xs">
+                            <div className="flex items-center gap-1.5 border border-[var(--line)] bg-[var(--canvas)] px-2.5 py-1 text-xs">
                                 <Calendar className="size-3.5 text-neutral-400 mr-1" />
                                 <input
                                     type="date"
                                     value={startDate}
                                     onChange={(e) => setStartDate(e.target.value)}
-                                    className="bg-transparent text-xs outline-none font-mono text-neutral-800 dark:text-neutral-200"
+                                    className="bg-transparent text-xs outline-none font-mono text-[var(--ink)]"
                                 />
                                 <span className="text-xs text-neutral-400">s/d</span>
                                 <input
                                     type="date"
                                     value={endDate}
                                     onChange={(e) => setEndDate(e.target.value)}
-                                    className="bg-transparent text-xs outline-none font-mono text-neutral-800 dark:text-neutral-200"
+                                    className="bg-transparent text-xs outline-none font-mono text-[var(--ink)]"
                                 />
                             </div>
                         </div>
@@ -421,7 +421,7 @@ export default function LaporanNeraca() {
                     </div>
 
                     {/* 4. Metric Summary KPI Strip (3 Kolom Terintegrasi) */}
-                    <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-neutral-200 dark:divide-neutral-800 border-b border-neutral-200 dark:border-neutral-800 bg-neutral-50/40 dark:bg-neutral-900/20">
+                    <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[var(--line)] border-b border-[var(--line)] bg-[var(--subtle)]">
                         {/* 1. Total Aset */}
                         <div className="p-4">
                             <div className="flex items-center justify-between">
@@ -430,7 +430,7 @@ export default function LaporanNeraca() {
                                 </span>
                                 <Wallet className="size-4 text-neutral-400" />
                             </div>
-                            <div className="text-base sm:text-lg font-bold mt-1 text-neutral-900 dark:text-neutral-100 font-mono tabular-nums">
+                            <div className="text-base sm:text-lg font-bold mt-1 text-[var(--ink)] font-mono tabular-nums">
                                 {formatRupiah(neraca?.total_aset || 0)}
                             </div>
                             <div className="text-[11px] text-neutral-400 mt-0.5">
@@ -446,7 +446,7 @@ export default function LaporanNeraca() {
                                 </span>
                                 <Building2 className="size-4 text-neutral-400" />
                             </div>
-                            <div className="text-base sm:text-lg font-bold mt-1 text-neutral-900 dark:text-neutral-100 font-mono tabular-nums">
+                            <div className="text-base sm:text-lg font-bold mt-1 text-[var(--ink)] font-mono tabular-nums">
                                 {formatRupiah(neraca?.total_kewajiban || 0)}
                             </div>
                             <div className="text-[11px] text-neutral-400 mt-0.5">
@@ -462,7 +462,7 @@ export default function LaporanNeraca() {
                                 </span>
                                 <TrendingUp className="size-4 text-neutral-400" />
                             </div>
-                            <div className="text-base sm:text-lg font-bold mt-1 text-neutral-900 dark:text-neutral-100 font-mono tabular-nums">
+                            <div className="text-base sm:text-lg font-bold mt-1 text-[var(--ink)] font-mono tabular-nums">
                                 {formatRupiah(neraca?.total_ekuitas || 0)}
                             </div>
                             <div className="text-[11px] text-neutral-400 mt-0.5">
@@ -472,16 +472,16 @@ export default function LaporanNeraca() {
                     </div>
 
                     {/* 5. Two-Column Balance Sheet Table Section with 2-Digit Hierarchical Collapsible */}
-                    <div className="grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-neutral-200 dark:divide-neutral-800 items-start">
+                    <div className="grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-[var(--line)] items-start">
 
                         {/* ─── LEFT COLUMN: AKTIVA (ASET) ───────────────────────────── */}
                         <div className="w-full">
-                            <div className="px-4 py-2.5 bg-neutral-100/70 dark:bg-neutral-900/80 border-b border-neutral-200 dark:border-neutral-800 flex items-center justify-between">
-                                <h2 className="text-xs font-bold uppercase tracking-wider text-neutral-900 dark:text-white flex items-center gap-2">
+                            <div className="px-4 py-2.5 bg-neutral-100/70 dark:bg-neutral-900/80 border-b border-[var(--line)] flex items-center justify-between">
+                                <h2 className="text-xs font-bold uppercase tracking-wider text-[var(--ink)] flex items-center gap-2">
                                     <span className="size-2 bg-emerald-600 inline-block" />
                                     <span>Aktiva (Aset)</span>
                                 </h2>
-                                <span className="font-mono text-xs font-bold text-neutral-900 dark:text-white">
+                                <span className="font-mono text-xs font-bold text-[var(--ink)]">
                                     {formatRupiah(neraca?.total_aset || 0)}
                                 </span>
                             </div>
@@ -489,13 +489,13 @@ export default function LaporanNeraca() {
                             <div className="overflow-x-auto">
                                 <table className="w-full text-xs border-collapse">
                                     <thead>
-                                        <tr className="border-b border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900/50 text-[11px] font-bold text-neutral-500 uppercase tracking-wider">
+                                        <tr className="border-b border-[var(--line)] bg-neutral-50 dark:bg-neutral-900/50 text-[11px] font-bold text-neutral-500 uppercase tracking-wider">
                                             <th className="py-2 px-3 text-left w-24">Kode</th>
                                             <th className="py-2 px-3 text-left">Nama Akun</th>
                                             <th className="py-2 px-3 text-right w-36">Saldo (Rp)</th>
                                         </tr>
                                     </thead>
-                                    <tbody className="divide-y divide-neutral-200 dark:divide-neutral-800">
+                                    <tbody className="divide-y divide-[var(--line)]">
                                         {aktivaGroups.length === 0 ? (
                                             <tr>
                                                 <td colSpan={3} className="py-4 px-3 text-center text-neutral-400 italic">
@@ -510,7 +510,7 @@ export default function LaporanNeraca() {
                                                         {/* Induk Header 2 Digit (Collapsible Row) */}
                                                         <tr
                                                             onClick={() => toggleGroup(group.key)}
-                                                            className="bg-neutral-100/80 dark:bg-neutral-900 hover:bg-neutral-200/60 dark:hover:bg-neutral-800/80 cursor-pointer select-none transition-colors border-y border-neutral-200 dark:border-neutral-800 font-bold"
+                                                            className="bg-neutral-100/80 dark:bg-neutral-900 hover:bg-neutral-200/60 dark:hover:bg-neutral-800/80 cursor-pointer select-none transition-colors border-y border-[var(--line)] font-bold"
                                                         >
                                                             <td className="py-2 px-3">
                                                                 <div className="flex items-center gap-1.5">
@@ -519,14 +519,14 @@ export default function LaporanNeraca() {
                                                                     ) : (
                                                                         <ChevronDown className="size-3.5 text-neutral-500 shrink-0" />
                                                                     )}
-                                                                    <span className="font-mono text-[11px] bg-neutral-200 dark:bg-neutral-800 text-neutral-800 dark:text-neutral-200 px-1 py-0.5">
+                                                                    <span className="font-mono text-[11px] bg-neutral-200 dark:bg-neutral-800 text-[var(--ink)] px-1 py-0.5">
                                                                         {group.code}
                                                                     </span>
                                                                 </div>
                                                             </td>
                                                             <td className="py-2 px-3">
                                                                 <div className="flex items-center gap-2">
-                                                                    <span className="text-[11px] uppercase tracking-wide text-neutral-900 dark:text-neutral-100 font-bold">
+                                                                    <span className="text-[11px] uppercase tracking-wide text-[var(--ink)] font-bold">
                                                                         {group.name}
                                                                     </span>
                                                                     <span className="text-[11px] font-normal text-neutral-400 font-mono">
@@ -546,10 +546,10 @@ export default function LaporanNeraca() {
                                                                     key={idx}
                                                                     className="hover:bg-neutral-50 dark:hover:bg-neutral-900/40 transition-colors"
                                                                 >
-                                                                    <td className="py-1.5 px-3 pl-8 font-mono text-neutral-600 dark:text-neutral-400 text-[11px]">
+                                                                    <td className="py-1.5 px-3 pl-8 font-mono text-[var(--ink-2)] text-[11px]">
                                                                         {item.kode_akun}
                                                                     </td>
-                                                                    <td className="py-1.5 px-3 text-neutral-800 dark:text-neutral-200">
+                                                                    <td className="py-1.5 px-3 text-[var(--ink)]">
                                                                         {item.nama_akun}
                                                                     </td>
                                                                     <td className={cn("py-1.5 px-3 text-right font-mono tabular-nums", getAmountColor(item.saldo))}>
@@ -563,7 +563,7 @@ export default function LaporanNeraca() {
                                         )}
                                     </tbody>
                                     <tfoot>
-                                        <tr className="border-t-2 border-neutral-300 dark:border-neutral-700 bg-neutral-100/90 dark:bg-neutral-900 font-bold text-neutral-900 dark:text-white text-xs">
+                                        <tr className="border-t-2 border-neutral-300 dark:border-neutral-700 bg-neutral-100/90 dark:bg-neutral-900 font-bold text-[var(--ink)] text-xs">
                                             <td colSpan={2} className="py-3 px-3 uppercase tracking-wider text-[11px]">
                                                 Total Aktiva (Aset):
                                             </td>
@@ -578,12 +578,12 @@ export default function LaporanNeraca() {
 
                         {/* ─── RIGHT COLUMN: PASIVA (KEWAJIBAN & EKUITAS) ─────────── */}
                         <div className="w-full">
-                            <div className="px-4 py-2.5 bg-neutral-100/70 dark:bg-neutral-900/80 border-b border-neutral-200 dark:border-neutral-800 flex items-center justify-between">
-                                <h2 className="text-xs font-bold uppercase tracking-wider text-neutral-900 dark:text-white flex items-center gap-2">
+                            <div className="px-4 py-2.5 bg-neutral-100/70 dark:bg-neutral-900/80 border-b border-[var(--line)] flex items-center justify-between">
+                                <h2 className="text-xs font-bold uppercase tracking-wider text-[var(--ink)] flex items-center gap-2">
                                     <span className="size-2 bg-amber-500 inline-block" />
                                     <span>Pasiva (Kewajiban & Ekuitas)</span>
                                 </h2>
-                                <span className="font-mono text-xs font-bold text-neutral-900 dark:text-white">
+                                <span className="font-mono text-xs font-bold text-[var(--ink)]">
                                     {formatRupiah(neraca?.total_pasiva || 0)}
                                 </span>
                             </div>
@@ -591,13 +591,13 @@ export default function LaporanNeraca() {
                             <div className="overflow-x-auto">
                                 <table className="w-full text-xs border-collapse">
                                     <thead>
-                                        <tr className="border-b border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900/50 text-[11px] font-bold text-neutral-500 uppercase tracking-wider">
+                                        <tr className="border-b border-[var(--line)] bg-neutral-50 dark:bg-neutral-900/50 text-[11px] font-bold text-neutral-500 uppercase tracking-wider">
                                             <th className="py-2 px-3 text-left w-24">Kode</th>
                                             <th className="py-2 px-3 text-left">Nama Akun</th>
                                             <th className="py-2 px-3 text-right w-36">Saldo (Rp)</th>
                                         </tr>
                                     </thead>
-                                    <tbody className="divide-y divide-neutral-200 dark:divide-neutral-800">
+                                    <tbody className="divide-y divide-[var(--line)]">
                                         {pasivaGroups.length === 0 ? (
                                             <tr>
                                                 <td colSpan={3} className="py-4 px-3 text-center text-neutral-400 italic">
@@ -612,7 +612,7 @@ export default function LaporanNeraca() {
                                                         {/* Induk Header 2 Digit (Collapsible Row) */}
                                                         <tr
                                                             onClick={() => toggleGroup(group.key)}
-                                                            className="bg-neutral-100/80 dark:bg-neutral-900 hover:bg-neutral-200/60 dark:hover:bg-neutral-800/80 cursor-pointer select-none transition-colors border-y border-neutral-200 dark:border-neutral-800 font-bold"
+                                                            className="bg-neutral-100/80 dark:bg-neutral-900 hover:bg-neutral-200/60 dark:hover:bg-neutral-800/80 cursor-pointer select-none transition-colors border-y border-[var(--line)] font-bold"
                                                         >
                                                             <td className="py-2 px-3">
                                                                 <div className="flex items-center gap-1.5">
@@ -621,14 +621,14 @@ export default function LaporanNeraca() {
                                                                     ) : (
                                                                         <ChevronDown className="size-3.5 text-neutral-500 shrink-0" />
                                                                     )}
-                                                                    <span className="font-mono text-[11px] bg-neutral-200 dark:bg-neutral-800 text-neutral-800 dark:text-neutral-200 px-1 py-0.5">
+                                                                    <span className="font-mono text-[11px] bg-neutral-200 dark:bg-neutral-800 text-[var(--ink)] px-1 py-0.5">
                                                                         {group.code}
                                                                     </span>
                                                                 </div>
                                                             </td>
                                                             <td className="py-2 px-3">
                                                                 <div className="flex items-center gap-2">
-                                                                    <span className="text-[11px] uppercase tracking-wide text-neutral-900 dark:text-neutral-100 font-bold">
+                                                                    <span className="text-[11px] uppercase tracking-wide text-[var(--ink)] font-bold">
                                                                         {group.name}
                                                                     </span>
                                                                     <span className="text-[11px] font-normal text-neutral-400 font-mono">
@@ -656,10 +656,10 @@ export default function LaporanNeraca() {
                                                                             'bg-emerald-50/40 dark:bg-emerald-950/20 font-semibold'
                                                                         )}
                                                                     >
-                                                                        <td className="py-1.5 px-3 pl-8 font-mono text-neutral-600 dark:text-neutral-400 text-[11px]">
+                                                                        <td className="py-1.5 px-3 pl-8 font-mono text-[var(--ink-2)] text-[11px]">
                                                                             {item.kode_akun}
                                                                         </td>
-                                                                        <td className="py-1.5 px-3 text-neutral-800 dark:text-neutral-200">
+                                                                        <td className="py-1.5 px-3 text-[var(--ink)]">
                                                                             {item.nama_akun}
                                                                         </td>
                                                                         <td
@@ -681,7 +681,7 @@ export default function LaporanNeraca() {
                                         )}
                                     </tbody>
                                     <tfoot>
-                                        <tr className="border-t-2 border-neutral-300 dark:border-neutral-700 bg-neutral-100/90 dark:bg-neutral-900 font-bold text-neutral-900 dark:text-white text-xs">
+                                        <tr className="border-t-2 border-neutral-300 dark:border-neutral-700 bg-neutral-100/90 dark:bg-neutral-900 font-bold text-[var(--ink)] text-xs">
                                             <td colSpan={2} className="py-3 px-3 uppercase tracking-wider text-[11px]">
                                                 Total Pasiva (Kewajiban + Ekuitas):
                                             </td>
@@ -696,9 +696,9 @@ export default function LaporanNeraca() {
                     </div>
 
                     {/* 6. Bottom Footnote Strip */}
-                    <div className="p-3 bg-neutral-50 dark:bg-neutral-900/50 border-t border-neutral-200 dark:border-neutral-800 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-neutral-500">
+                    <div className="p-3 bg-neutral-50 dark:bg-neutral-900/50 border-t border-[var(--line)] flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-neutral-500">
                         <div>
-                            <span className="font-semibold text-neutral-700 dark:text-neutral-300">Mode {mode === 'akumulasi' ? 'Akumulasi' : 'Periode'}: </span>
+                            <span className="font-semibold text-[var(--ink-2)]">Mode {mode === 'akumulasi' ? 'Akumulasi' : 'Periode'}: </span>
                             {mode === 'akumulasi'
                                 ? 'Menampilkan posisi neraca akumulasi kumulatif dari awal sampai tanggal akhir periode (Standar Akuntansi SAK).'
                                 : 'Menampilkan pergerakan dan mutasi saldo hanya dalam rentang tanggal yang dipilih (Untuk Analisis Mutasi).'}

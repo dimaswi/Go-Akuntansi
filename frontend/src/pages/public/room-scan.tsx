@@ -69,9 +69,9 @@ export const PublicRoomScanPage: React.FC = () => {
     if (error || !room) {
         return (
             <div className="min-h-screen bg-neutral-100 dark:bg-neutral-950 flex items-center justify-center p-4">
-                <div className="max-w-md w-full bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 p-6 text-center space-y-2">
+                <div className="max-w-md w-full bg-[var(--canvas)] border border-[var(--line)] p-6 text-center space-y-2">
                     <AlertTriangle className="size-8 text-rose-500 mx-auto" />
-                    <h1 className="text-sm font-bold uppercase text-neutral-900 dark:text-white">
+                    <h1 className="text-sm font-bold uppercase text-[var(--ink)]">
                         Ruangan Tidak Ditemukan
                     </h1>
                     <p className="text-xs text-neutral-500 font-mono">
@@ -86,7 +86,7 @@ export const PublicRoomScanPage: React.FC = () => {
         <div className="min-h-screen bg-neutral-100 dark:bg-neutral-950 py-6 px-3 sm:px-6">
             <div className="max-w-3xl mx-auto space-y-4">
                 {/* Room Header Card */}
-                <div className="bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 overflow-hidden">
+                <div className="bg-[var(--canvas)] border border-[var(--line)] overflow-hidden">
                     <div className="px-4 py-3 bg-neutral-900 text-white dark:bg-neutral-800 flex items-center justify-between gap-2">
                         <div className="flex items-center gap-2">
                             <DoorOpen className="size-4" />
@@ -96,12 +96,12 @@ export const PublicRoomScanPage: React.FC = () => {
                         </div>
                     </div>
 
-                    <div className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-neutral-200 dark:border-neutral-800">
+                    <div className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--line)]">
                         <div>
                             <div className="text-xs font-mono font-bold text-neutral-500">
                                 {room.code}
                             </div>
-                            <h1 className="text-lg font-bold text-neutral-900 dark:text-white mt-0.5">
+                            <h1 className="text-lg font-bold text-[var(--ink)] mt-0.5">
                                 {room.name}
                             </h1>
                             <div className="flex flex-wrap items-center gap-2 text-xs text-neutral-500 mt-1">
@@ -118,7 +118,7 @@ export const PublicRoomScanPage: React.FC = () => {
                         </div>
 
                         <div className="px-3 py-2 bg-neutral-50 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 text-center shrink-0">
-                            <div className="text-lg font-mono font-bold text-neutral-900 dark:text-white">
+                            <div className="text-lg font-mono font-bold text-[var(--ink)]">
                                 {assets.length}
                             </div>
                             <div className="text-[10px] uppercase font-bold text-neutral-500">
@@ -128,20 +128,20 @@ export const PublicRoomScanPage: React.FC = () => {
                     </div>
 
                     {/* Search Bar */}
-                    <div className="p-3 bg-neutral-50/50 dark:bg-neutral-900/40 border-b border-neutral-200 dark:border-neutral-800">
+                    <div className="p-3 bg-neutral-50/50 dark:bg-neutral-900/40 border-b border-[var(--line)]">
                         <div className="relative">
                             <Search className="size-3.5 text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2" />
                             <Input
                                 value={search}
                                 onChange={(e) => setSearch(e.target.value)}
                                 placeholder="Cari kode, nama aset, merk, atau PIC..."
-                                className="h-8 pl-8 text-xs rounded-none bg-white dark:bg-neutral-950"
+                                className="h-8 pl-8 text-xs rounded-[5px] bg-[var(--canvas)]"
                             />
                         </div>
                     </div>
 
                     {/* Asset List */}
-                    <div className="divide-y divide-neutral-200 dark:divide-neutral-800">
+                    <div className="divide-y divide-[var(--line)]">
                         {filteredAssets.length === 0 ? (
                             <div className="p-8 text-center text-xs font-mono text-neutral-500">
                                 <Boxes className="size-6 mx-auto mb-2 text-neutral-400" />
@@ -155,7 +155,7 @@ export const PublicRoomScanPage: React.FC = () => {
                                     key={item.id}
                                     to={`/public/aset/assets/${item.id}?room_id=${room.id}`}
                                     state={{ roomId: room.id, roomName: room.name }}
-                                    className="p-3.5 flex items-center justify-between gap-3 hover:bg-neutral-50 dark:hover:bg-neutral-800/60 transition-colors"
+                                    className="p-3.5 flex items-center justify-between gap-3 hover:bg-[var(--hover)] transition-colors"
                                 >
                                     <div className="min-w-0 space-y-1">
                                         <div className="flex items-center gap-2">
@@ -164,7 +164,7 @@ export const PublicRoomScanPage: React.FC = () => {
                                                 {item.code}
                                             </span>
                                         </div>
-                                        <div className="text-xs font-bold text-neutral-900 dark:text-white truncate">
+                                        <div className="text-xs font-bold text-[var(--ink)] truncate">
                                             {item.name}
                                         </div>
                                         <div className="text-[11px] text-neutral-500 flex flex-wrap items-center gap-x-3 gap-y-0.5">

@@ -179,7 +179,7 @@ export const AssetEdit: React.FC = () => {
     if (loading) {
         return (
             <AppLayout breadcrumbs={breadcrumbs}>
-                <div className="w-full border border-neutral-200 dark:border-neutral-800 rounded-none bg-white dark:bg-neutral-950 p-12 text-center text-xs text-neutral-500 font-mono">
+                <div className="w-full border border-[var(--line)] rounded-[6px] bg-[var(--canvas)] p-12 text-center text-xs text-neutral-500 font-mono">
                     <RefreshCw className="size-4 animate-spin mx-auto mb-2" />
                     Memuat data aset tetap...
                 </div>
@@ -192,27 +192,27 @@ export const AssetEdit: React.FC = () => {
             <div className="w-full max-w-full space-y-4">
                 <form
                     onSubmit={handleSubmit}
-                    className="w-full border border-neutral-200 dark:border-neutral-800 rounded-none bg-white dark:bg-neutral-950 overflow-hidden shadow-none"
+                    className="w-full border border-[var(--line)] rounded-[6px] bg-[var(--canvas)] overflow-hidden shadow-none"
                 >
                     {/* Header Bar */}
-                    <div className="px-4 py-3 flex items-center justify-between border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950">
+                    <div className="px-4 py-3 flex items-center justify-between border-b border-[var(--line)] bg-[var(--canvas)]">
                         <div className="flex items-center gap-2.5">
                             <Link to={`/aset/assets/${id}`}>
                                 <Button
                                     type="button"
                                     variant="outline"
                                     size="sm"
-                                    className="h-8 w-8 p-0 rounded-none border border-neutral-200 dark:border-neutral-800 shadow-none text-neutral-700 dark:text-neutral-300"
+                                    className="h-8 w-8 p-0 rounded-[5px] border border-[var(--line)] shadow-none text-[var(--ink-2)]"
                                     title="Kembali"
                                 >
                                     <ArrowLeft className="size-4" />
                                 </Button>
                             </Link>
-                            <div className="size-8 bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 flex items-center justify-center font-bold text-sm shrink-0">
+                            <div className="size-8 rounded-[6px] bg-[var(--wa-tint)] text-[var(--wa)] border border-[var(--wa)]/15 flex items-center justify-center font-bold text-sm shrink-0">
                                 <Boxes className="size-4" />
                             </div>
                             <div>
-                                <h1 className="text-sm font-bold uppercase tracking-tight text-neutral-900 dark:text-white">
+                                <h1 className="text-sm font-bold uppercase tracking-tight text-[var(--ink)]">
                                     Edit Aset: {form.code || form.name}
                                 </h1>
                                 <p className="text-xs text-neutral-500 font-mono mt-0.5">
@@ -226,8 +226,8 @@ export const AssetEdit: React.FC = () => {
                     <div className="p-4 space-y-6 text-xs">
                         {/* Section 1: Identitas Pokok */}
                         <div>
-                            <div className="border-b border-neutral-200 dark:border-neutral-800 pb-2 mb-4">
-                                <h2 className="text-xs font-bold uppercase tracking-wider text-neutral-900 dark:text-white flex items-center gap-1.5">
+                            <div className="border-b border-[var(--line)] pb-2 mb-4">
+                                <h2 className="text-xs font-bold uppercase tracking-wider text-[var(--ink)] flex items-center gap-1.5">
                                     <Tag className="size-3.5 text-neutral-600" />
                                     <span>1. Identitas Pokok & Klasifikasi</span>
                                 </h2>
@@ -235,32 +235,32 @@ export const AssetEdit: React.FC = () => {
 
                             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
                                 <div>
-                                    <label className="block text-neutral-700 dark:text-neutral-300 font-bold mb-1">
+                                    <label className="block text-[var(--ink-2)] font-bold mb-1">
                                         Kode Aset
                                     </label>
                                     <Input
                                         value={form.code}
                                         onChange={(e) => setForm({ ...form, code: e.target.value })}
-                                        className="h-8 text-xs rounded-none font-mono"
+                                        className="h-8 text-xs rounded-[5px] font-mono"
                                     />
                                 </div>
 
                                 <div className="md:col-span-2">
-                                    <label className="block text-neutral-700 dark:text-neutral-300 font-bold mb-1">
+                                    <label className="block text-[var(--ink-2)] font-bold mb-1">
                                         Nama Aset <span className="text-rose-500">*</span>
                                     </label>
                                     <Input
                                         value={form.name}
                                         onChange={(e) => setForm({ ...form, name: e.target.value })}
                                         required
-                                        className="h-8 text-xs rounded-none font-medium"
+                                        className="h-8 text-xs rounded-[5px] font-medium"
                                     />
                                 </div>
                             </div>
 
                             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
                                 <div>
-                                    <label className="block text-neutral-700 dark:text-neutral-300 font-bold mb-1">
+                                    <label className="block text-[var(--ink-2)] font-bold mb-1">
                                         Kategori Aset <span className="text-rose-500">*</span>
                                     </label>
                                     <SearchableSelect
@@ -272,7 +272,7 @@ export const AssetEdit: React.FC = () => {
                                 </div>
 
                                 <div>
-                                    <label className="block text-neutral-700 dark:text-neutral-300 font-bold mb-1">
+                                    <label className="block text-[var(--ink-2)] font-bold mb-1">
                                         Kondisi Fisik
                                     </label>
                                     <SearchableSelect
@@ -289,7 +289,7 @@ export const AssetEdit: React.FC = () => {
                                 </div>
 
                                 <div>
-                                    <label className="block text-neutral-700 dark:text-neutral-300 font-bold mb-1">
+                                    <label className="block text-[var(--ink-2)] font-bold mb-1">
                                         Status Operasional
                                     </label>
                                     <SearchableSelect
@@ -307,43 +307,43 @@ export const AssetEdit: React.FC = () => {
 
                             <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
                                 <div>
-                                    <label className="block text-neutral-700 dark:text-neutral-300 font-bold mb-1">
+                                    <label className="block text-[var(--ink-2)] font-bold mb-1">
                                         Merk / Brand
                                     </label>
                                     <Input
                                         value={form.brand}
                                         onChange={(e) => setForm({ ...form, brand: e.target.value })}
-                                        className="h-8 text-xs rounded-none"
+                                        className="h-8 text-xs rounded-[5px]"
                                     />
                                 </div>
                                 <div>
-                                    <label className="block text-neutral-700 dark:text-neutral-300 font-bold mb-1">
+                                    <label className="block text-[var(--ink-2)] font-bold mb-1">
                                         Tipe / Model
                                     </label>
                                     <Input
                                         value={form.model}
                                         onChange={(e) => setForm({ ...form, model: e.target.value })}
-                                        className="h-8 text-xs rounded-none"
+                                        className="h-8 text-xs rounded-[5px]"
                                     />
                                 </div>
                                 <div>
-                                    <label className="block text-neutral-700 dark:text-neutral-300 font-bold mb-1">
+                                    <label className="block text-[var(--ink-2)] font-bold mb-1">
                                         Nomor Seri (SN)
                                     </label>
                                     <Input
                                         value={form.serial_number}
                                         onChange={(e) => setForm({ ...form, serial_number: e.target.value })}
-                                        className="h-8 text-xs rounded-none font-mono"
+                                        className="h-8 text-xs rounded-[5px] font-mono"
                                     />
                                 </div>
                                 <div>
-                                    <label className="block text-neutral-700 dark:text-neutral-300 font-bold mb-1">
+                                    <label className="block text-[var(--ink-2)] font-bold mb-1">
                                         Barcode / Label
                                     </label>
                                     <Input
                                         value={form.barcode}
                                         onChange={(e) => setForm({ ...form, barcode: e.target.value })}
-                                        className="h-8 text-xs rounded-none font-mono"
+                                        className="h-8 text-xs rounded-[5px] font-mono"
                                     />
                                 </div>
                             </div>
@@ -351,8 +351,8 @@ export const AssetEdit: React.FC = () => {
 
                         {/* Section 2: Nilai Perolehan & Parameter Depresiasi */}
                         <div>
-                            <div className="border-b border-neutral-200 dark:border-neutral-800 pb-2 mb-4">
-                                <h2 className="text-xs font-bold uppercase tracking-wider text-neutral-900 dark:text-white flex items-center gap-1.5">
+                            <div className="border-b border-[var(--line)] pb-2 mb-4">
+                                <h2 className="text-xs font-bold uppercase tracking-wider text-[var(--ink)] flex items-center gap-1.5">
                                     <Calculator className="size-3.5 text-neutral-600" />
                                     <span>2. Nilai Perolehan & Parameter Penyusutan</span>
                                 </h2>
@@ -360,19 +360,19 @@ export const AssetEdit: React.FC = () => {
 
                             <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4">
                                 <div>
-                                    <label className="block text-neutral-700 dark:text-neutral-300 font-bold mb-1">
+                                    <label className="block text-[var(--ink-2)] font-bold mb-1">
                                         Tanggal Perolehan
                                     </label>
                                     <Input
                                         type="date"
                                         value={form.purchase_date}
                                         onChange={(e) => setForm({ ...form, purchase_date: e.target.value })}
-                                        className="h-8 text-xs rounded-none font-mono"
+                                        className="h-8 text-xs rounded-[5px] font-mono"
                                     />
                                 </div>
 
                                 <div>
-                                    <label className="block text-neutral-700 dark:text-neutral-300 font-bold mb-1">
+                                    <label className="block text-[var(--ink-2)] font-bold mb-1">
                                         Harga Perolehan (Rp)
                                     </label>
                                     <Input
@@ -381,12 +381,12 @@ export const AssetEdit: React.FC = () => {
                                         step="any"
                                         value={form.purchase_cost}
                                         onChange={(e) => setForm({ ...form, purchase_cost: e.target.value })}
-                                        className="h-8 text-xs rounded-none font-mono font-semibold"
+                                        className="h-8 text-xs rounded-[5px] font-mono font-semibold"
                                     />
                                 </div>
 
                                 <div>
-                                    <label className="block text-neutral-700 dark:text-neutral-300 font-bold mb-1">
+                                    <label className="block text-[var(--ink-2)] font-bold mb-1">
                                         Nilai Sisa / Residu (Rp)
                                     </label>
                                     <Input
@@ -395,12 +395,12 @@ export const AssetEdit: React.FC = () => {
                                         step="any"
                                         value={form.residual_value}
                                         onChange={(e) => setForm({ ...form, residual_value: e.target.value })}
-                                        className="h-8 text-xs rounded-none font-mono"
+                                        className="h-8 text-xs rounded-[5px] font-mono"
                                     />
                                 </div>
 
                                 <div>
-                                    <label className="block text-neutral-700 dark:text-neutral-300 font-bold mb-1">
+                                    <label className="block text-[var(--ink-2)] font-bold mb-1">
                                         Metode Penyusutan
                                     </label>
                                     <SearchableSelect
@@ -418,7 +418,7 @@ export const AssetEdit: React.FC = () => {
 
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 <div>
-                                    <label className="block text-neutral-700 dark:text-neutral-300 font-bold mb-1">
+                                    <label className="block text-[var(--ink-2)] font-bold mb-1">
                                         Masa Manfaat (Bulan)
                                     </label>
                                     <Input
@@ -426,12 +426,12 @@ export const AssetEdit: React.FC = () => {
                                         min={1}
                                         value={form.useful_life_months}
                                         onChange={(e) => setForm({ ...form, useful_life_months: e.target.value })}
-                                        className="h-8 text-xs rounded-none font-mono"
+                                        className="h-8 text-xs rounded-[5px] font-mono"
                                     />
                                 </div>
 
                                 <div>
-                                    <label className="block text-neutral-700 dark:text-neutral-300 font-bold mb-1">
+                                    <label className="block text-[var(--ink-2)] font-bold mb-1">
                                         Tarif Penyusutan Tahunan (%)
                                     </label>
                                     <Input
@@ -439,7 +439,7 @@ export const AssetEdit: React.FC = () => {
                                         step="0.01"
                                         value={form.depreciation_rate}
                                         onChange={(e) => setForm({ ...form, depreciation_rate: e.target.value })}
-                                        className="h-8 text-xs rounded-none font-mono"
+                                        className="h-8 text-xs rounded-[5px] font-mono"
                                     />
                                 </div>
                             </div>
@@ -447,8 +447,8 @@ export const AssetEdit: React.FC = () => {
 
                         {/* Section 3: Penempatan */}
                         <div>
-                            <div className="border-b border-neutral-200 dark:border-neutral-800 pb-2 mb-4">
-                                <h2 className="text-xs font-bold uppercase tracking-wider text-neutral-900 dark:text-white flex items-center gap-1.5">
+                            <div className="border-b border-[var(--line)] pb-2 mb-4">
+                                <h2 className="text-xs font-bold uppercase tracking-wider text-[var(--ink)] flex items-center gap-1.5">
                                     <MapPin className="size-3.5 text-neutral-600" />
                                     <span>3. Penempatan Lokasi & Penanggung Jawab</span>
                                 </h2>
@@ -456,7 +456,7 @@ export const AssetEdit: React.FC = () => {
 
                             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                                 <div>
-                                    <label className="block text-neutral-700 dark:text-neutral-300 font-bold mb-1">
+                                    <label className="block text-[var(--ink-2)] font-bold mb-1">
                                         Departemen / Unit Pemilik
                                     </label>
                                     <SearchableSelect
@@ -468,7 +468,7 @@ export const AssetEdit: React.FC = () => {
                                 </div>
 
                                 <div>
-                                    <label className="block text-neutral-700 dark:text-neutral-300 font-bold mb-1">
+                                    <label className="block text-[var(--ink-2)] font-bold mb-1">
                                         Lokasi Fisik / Ruangan
                                     </label>
                                     <RoomSelect
@@ -489,13 +489,13 @@ export const AssetEdit: React.FC = () => {
                                 </div>
 
                                 <div>
-                                    <label className="block text-neutral-700 dark:text-neutral-300 font-bold mb-1">
+                                    <label className="block text-[var(--ink-2)] font-bold mb-1">
                                         Penanggung Jawab (PIC)
                                     </label>
                                     <Input
                                         value={form.assigned_to}
                                         onChange={(e) => setForm({ ...form, assigned_to: e.target.value })}
-                                        className="h-8 text-xs rounded-none"
+                                        className="h-8 text-xs rounded-[5px]"
                                     />
                                 </div>
                             </div>
@@ -503,8 +503,8 @@ export const AssetEdit: React.FC = () => {
 
                         {/* Section 4: Catatan & Supplier */}
                         <div>
-                            <div className="border-b border-neutral-200 dark:border-neutral-800 pb-2 mb-4">
-                                <h2 className="text-xs font-bold uppercase tracking-wider text-neutral-900 dark:text-white flex items-center gap-1.5">
+                            <div className="border-b border-[var(--line)] pb-2 mb-4">
+                                <h2 className="text-xs font-bold uppercase tracking-wider text-[var(--ink)] flex items-center gap-1.5">
                                     <FileText className="size-3.5 text-neutral-600" />
                                     <span>4. Informasi Pengadaan & Catatan</span>
                                 </h2>
@@ -512,50 +512,50 @@ export const AssetEdit: React.FC = () => {
 
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
                                 <div>
-                                    <label className="block text-neutral-700 dark:text-neutral-300 font-bold mb-1">
+                                    <label className="block text-[var(--ink-2)] font-bold mb-1">
                                         Vendor / Supplier
                                     </label>
                                     <Input
                                         value={form.vendor_supplier}
                                         onChange={(e) => setForm({ ...form, vendor_supplier: e.target.value })}
-                                        className="h-8 text-xs rounded-none"
+                                        className="h-8 text-xs rounded-[5px]"
                                     />
                                 </div>
 
                                 <div>
-                                    <label className="block text-neutral-700 dark:text-neutral-300 font-bold mb-1">
+                                    <label className="block text-[var(--ink-2)] font-bold mb-1">
                                         Nomor Faktur / Invoice
                                     </label>
                                     <Input
                                         value={form.invoice_number}
                                         onChange={(e) => setForm({ ...form, invoice_number: e.target.value })}
-                                        className="h-8 text-xs rounded-none font-mono"
+                                        className="h-8 text-xs rounded-[5px] font-mono"
                                     />
                                 </div>
                             </div>
 
                             <div>
-                                <label className="block text-neutral-700 dark:text-neutral-300 font-bold mb-1">
+                                <label className="block text-[var(--ink-2)] font-bold mb-1">
                                     Catatan Tambahan
                                 </label>
                                 <textarea
                                     value={form.notes}
                                     onChange={(e) => setForm({ ...form, notes: e.target.value })}
                                     rows={2}
-                                    className="w-full text-xs p-2 rounded-none border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 focus:outline-none"
+                                    className="w-full text-xs p-2 rounded-[5px] border border-[var(--line)] bg-[var(--canvas)] focus:outline-none"
                                 />
                             </div>
                         </div>
                     </div>
 
                     {/* Footer Actions */}
-                    <div className="p-4 border-t border-neutral-200 dark:border-neutral-800 bg-neutral-50/50 dark:bg-neutral-900/30 flex items-center justify-end gap-2">
+                    <div className="p-4 border-t border-[var(--line)] bg-[var(--subtle)] flex items-center justify-end gap-2">
                         <Link to={`/aset/assets/${id}`}>
                             <Button
                                 type="button"
                                 variant="outline"
                                 size="sm"
-                                className="rounded-none h-8 text-xs border border-neutral-200 dark:border-neutral-800"
+                                className="rounded-[5px] h-8 text-xs border border-[var(--line)]"
                             >
                                 Batal
                             </Button>
@@ -565,7 +565,7 @@ export const AssetEdit: React.FC = () => {
                                 type="submit"
                                 disabled={submitting}
                                 size="sm"
-                                className="bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 rounded-none h-8 px-4 text-xs font-semibold gap-1.5 shadow-none"
+                                className="bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 rounded-[5px] h-8 px-4 text-xs font-semibold gap-1.5 shadow-none"
                             >
                                 <Save className="size-3.5" />
                                 <span>{submitting ? 'Menyimpan...' : 'Simpan Perubahan'}</span>

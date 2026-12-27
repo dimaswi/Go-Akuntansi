@@ -45,7 +45,7 @@ export const AssetRoomShow: React.FC = () => {
     if (loading) {
         return (
             <AppLayout breadcrumbs={breadcrumbs}>
-                <div className="w-full border border-neutral-200 dark:border-neutral-800 rounded-none bg-white dark:bg-neutral-950 p-12 text-center text-xs text-neutral-500 font-mono">
+                <div className="w-full border border-[var(--line)] rounded-[6px] bg-[var(--canvas)] p-12 text-center text-xs text-neutral-500 font-mono">
                     <RefreshCw className="size-4 animate-spin mx-auto mb-2" />
                     Memuat detail ruangan...
                 </div>
@@ -66,29 +66,29 @@ export const AssetRoomShow: React.FC = () => {
     return (
         <AppLayout breadcrumbs={breadcrumbs}>
             <div className="w-full max-w-full space-y-4">
-                <div className="w-full border border-neutral-200 dark:border-neutral-800 rounded-none bg-white dark:bg-neutral-950 overflow-hidden shadow-none">
+                <div className="w-full border border-[var(--line)] rounded-[6px] bg-[var(--canvas)] overflow-hidden shadow-none">
                     {/* Header Bar */}
-                    <div className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950">
+                    <div className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--line)] bg-[var(--canvas)]">
                         <div className="flex items-center gap-2.5">
                             <Link to="/rooms">
                                 <Button
                                     variant="outline"
                                     size="sm"
-                                    className="h-8 w-8 p-0 rounded-none border border-neutral-200 dark:border-neutral-800 shadow-none"
+                                    className="h-8 w-8 p-0 rounded-[5px] border border-[var(--line)] shadow-none"
                                     title="Kembali"
                                 >
                                     <ArrowLeft className="size-4" />
                                 </Button>
                             </Link>
-                            <div className="size-8 bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 flex items-center justify-center shrink-0">
+                            <div className="size-8 rounded-[6px] bg-[var(--wa-tint)] text-[var(--wa)] border border-[var(--wa)]/15 flex items-center justify-center shrink-0">
                                 <DoorOpen className="size-4" />
                             </div>
                             <div>
                                 <div className="flex items-center gap-2">
-                                    <h1 className="text-sm font-bold uppercase tracking-tight text-neutral-900 dark:text-white">
+                                    <h1 className="text-sm font-bold uppercase tracking-tight text-[var(--ink)]">
                                         {room.name}
                                     </h1>
-                                    <span className="px-2 py-0.5 text-[10px] font-mono font-bold bg-neutral-100 dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-700">
+                                    <span className="px-2 py-0.5 text-[10px] font-mono font-bold bg-[var(--rail)] border border-neutral-300 dark:border-neutral-700">
                                         {room.code}
                                     </span>
                                 </div>
@@ -119,7 +119,7 @@ export const AssetRoomShow: React.FC = () => {
                                         setPrintingAll(false);
                                     }
                                 }}
-                                className="rounded-none h-8 px-3 text-xs font-semibold gap-1.5 shadow-none border-neutral-200 dark:border-neutral-800"
+                                className="rounded-[5px] h-8 px-3 text-xs font-semibold gap-1.5 shadow-none border-[var(--line)]"
                                 title={(room.assets_count || 0) === 0 ? 'Belum ada aset di ruangan ini' : 'Cetak semua label aset di ruangan ini (A4 4×6)'}
                             >
                                 <Printer className="size-3.5" />
@@ -133,7 +133,7 @@ export const AssetRoomShow: React.FC = () => {
                                 <Link to={`/rooms/${room.id}/edit`}>
                                     <Button
                                         size="sm"
-                                        className="bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 hover:bg-neutral-800 rounded-none h-8 px-3 text-xs font-semibold gap-1.5 shadow-none"
+                                        className="bg-[var(--wa)] text-white hover:bg-[var(--wa-hover)] rounded-[5px] h-8 px-3 text-xs font-semibold gap-1.5 shadow-none"
                                     >
                                         <Edit3 className="size-3.5" />
                                         <span>Edit Ruangan</span>
@@ -159,7 +159,7 @@ export const AssetRoomShow: React.FC = () => {
                             <span className="text-[10px] uppercase font-bold text-neutral-400 block mb-1">
                                 Unit / Departemen
                             </span>
-                            <div className="font-semibold text-neutral-900 dark:text-white">
+                            <div className="font-semibold text-[var(--ink)]">
                                 {room.department?.name || '-'}
                             </div>
                         </div>
@@ -168,7 +168,7 @@ export const AssetRoomShow: React.FC = () => {
                             <span className="text-[10px] uppercase font-bold text-neutral-400 block mb-1">
                                 Gedung / Area
                             </span>
-                            <div className="font-semibold text-neutral-900 dark:text-white">
+                            <div className="font-semibold text-[var(--ink)]">
                                 {room.building || '-'}
                             </div>
                         </div>
@@ -177,7 +177,7 @@ export const AssetRoomShow: React.FC = () => {
                             <span className="text-[10px] uppercase font-bold text-neutral-400 block mb-1">
                                 Lantai
                             </span>
-                            <div className="font-semibold text-neutral-900 dark:text-white">
+                            <div className="font-semibold text-[var(--ink)]">
                                 {room.floor || '-'}
                             </div>
                         </div>
@@ -186,17 +186,17 @@ export const AssetRoomShow: React.FC = () => {
                             <span className="text-[10px] uppercase font-bold text-neutral-400 block mb-1">
                                 Status & Jumlah Aset
                             </span>
-                            <div className="font-mono font-bold text-neutral-900 dark:text-white">
+                            <div className="font-mono font-bold text-[var(--ink)]">
                                 {room.is_active ? 'AKTIF' : 'NONAKTIF'} • {room.assets_count || 0} Aset
                             </div>
                         </div>
 
                         {room.description && (
-                            <div className="md:col-span-2 lg:col-span-4 border-t border-neutral-100 dark:border-neutral-900 pt-3">
+                            <div className="md:col-span-2 lg:col-span-4 border-t border-[var(--line)] pt-3">
                                 <span className="text-[10px] uppercase font-bold text-neutral-400 block mb-1">
                                     Keterangan
                                 </span>
-                                <p className="text-neutral-700 dark:text-neutral-300 whitespace-pre-wrap">
+                                <p className="text-[var(--ink-2)] whitespace-pre-wrap">
                                     {room.description}
                                 </p>
                             </div>

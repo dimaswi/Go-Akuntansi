@@ -102,28 +102,28 @@ export default function BankAccountCreate() {
         <AppLayout breadcrumbs={breadcrumbs}>
             <div className="w-full max-w-full">
                 {/* Satu Kontainer Card Utuh */}
-                <div className="w-full border border-neutral-200 dark:border-neutral-800 rounded-none bg-white dark:bg-neutral-950 overflow-hidden shadow-none">
+                <div className="w-full border border-[var(--line)] rounded-[6px] bg-[var(--canvas)] overflow-hidden shadow-none">
 
                     {/* 1. Header Bar: Icon-Only Back Button + Title on Left */}
-                    <div className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950">
+                    <div className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--line)] bg-[var(--canvas)]">
                         <div className="flex items-center gap-3">
                             <Button
                                 type="button"
                                 variant="outline"
                                 size="sm"
                                 onClick={() => navigate('/kas/bank-accounts')}
-                                className="h-8 w-8 p-0 rounded-none border border-neutral-200 dark:border-neutral-800 shadow-none text-neutral-700 dark:text-neutral-300"
+                                className="h-8 w-8 p-0 rounded-[5px] border border-[var(--line)] shadow-none text-[var(--ink-2)]"
                                 title="Kembali"
                             >
                                 <ArrowLeft className="size-4" />
                             </Button>
 
                             <div className="flex items-center gap-2.5">
-                                <div className="size-8 bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 flex items-center justify-center font-bold text-sm shrink-0">
+                                <div className="size-8 rounded-[6px] bg-[var(--wa-tint)] text-[var(--wa)] border border-[var(--wa)]/15 flex items-center justify-center font-bold text-sm shrink-0">
                                     <Building2 className="size-4" />
                                 </div>
                                 <div>
-                                    <h1 className="text-sm font-bold uppercase tracking-tight text-neutral-900 dark:text-white">
+                                    <h1 className="text-sm font-bold uppercase tracking-tight text-[var(--ink)]">
                                         Tambah Rekening Bank Baru
                                     </h1>
                                     <p className="text-[11px] text-neutral-500 font-mono">
@@ -136,11 +136,11 @@ export default function BankAccountCreate() {
 
                     {/* 2. Form Parameter Strip */}
                     <form onSubmit={handleSubmit}>
-                        <div className="p-4 border-b border-neutral-200 dark:border-neutral-800 bg-neutral-50/70 dark:bg-neutral-900/40">
+                        <div className="p-4 border-b border-[var(--line)] bg-neutral-50/70 dark:bg-neutral-900/40">
                             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                                 {/* Nama Bank */}
                                 <div>
-                                    <label className="text-[11px] font-semibold text-neutral-600 dark:text-neutral-400 uppercase tracking-wider block mb-1">
+                                    <label className="text-[11px] font-semibold text-[var(--ink-2)] uppercase tracking-wider block mb-1">
                                         Nama Bank <span className="text-rose-500">*</span>
                                     </label>
                                     <Input
@@ -148,13 +148,13 @@ export default function BankAccountCreate() {
                                         value={namaBank}
                                         onChange={(e) => setNamaBank(e.target.value)}
                                         required
-                                        className="h-8 text-xs rounded-none border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-none"
+                                        className="h-8 text-xs rounded-[5px] border-[var(--line)] bg-[var(--canvas)] shadow-none"
                                     />
                                 </div>
 
                                 {/* Nomor Rekening */}
                                 <div>
-                                    <label className="text-[11px] font-semibold text-neutral-600 dark:text-neutral-400 uppercase tracking-wider block mb-1">
+                                    <label className="text-[11px] font-semibold text-[var(--ink-2)] uppercase tracking-wider block mb-1">
                                         Nomor Rekening <span className="text-rose-500">*</span>
                                     </label>
                                     <Input
@@ -162,13 +162,13 @@ export default function BankAccountCreate() {
                                         value={nomorRekening}
                                         onChange={(e) => setNomorRekening(e.target.value)}
                                         required
-                                        className="h-8 text-xs rounded-none border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-none font-mono"
+                                        className="h-8 text-xs rounded-[5px] border-[var(--line)] bg-[var(--canvas)] shadow-none font-mono"
                                     />
                                 </div>
 
                                 {/* Nama Rekening */}
                                 <div>
-                                    <label className="text-[11px] font-semibold text-neutral-600 dark:text-neutral-400 uppercase tracking-wider block mb-1">
+                                    <label className="text-[11px] font-semibold text-[var(--ink-2)] uppercase tracking-wider block mb-1">
                                         Nama Pemilik (A/N) <span className="text-rose-500">*</span>
                                     </label>
                                     <Input
@@ -176,19 +176,19 @@ export default function BankAccountCreate() {
                                         value={namaRekening}
                                         onChange={(e) => setNamaRekening(e.target.value)}
                                         required
-                                        className="h-8 text-xs rounded-none border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-none"
+                                        className="h-8 text-xs rounded-[5px] border-[var(--line)] bg-[var(--canvas)] shadow-none"
                                     />
                                 </div>
 
                                 {/* Jenis Rekening (Sesuai Laravel: Tabungan, Giro, Deposito, Kredit) */}
                                 <div>
-                                    <label className="text-[11px] font-semibold text-neutral-600 dark:text-neutral-400 uppercase tracking-wider block mb-1">
+                                    <label className="text-[11px] font-semibold text-[var(--ink-2)] uppercase tracking-wider block mb-1">
                                         Jenis Rekening <span className="text-rose-500">*</span>
                                     </label>
                                     <NativeSearchableSelect
                                         value={jenisRekening}
                                         onChange={(e) => setJenisRekening(e.target.value as any)}
-                                        className="h-8 w-full border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 px-2.5 text-xs text-neutral-900 dark:text-neutral-100 rounded-none shadow-none font-medium cursor-pointer"
+                                        className="h-8 w-full border border-[var(--line)] bg-[var(--canvas)] px-2.5 text-xs text-[var(--ink)] rounded-[5px] shadow-none font-medium cursor-pointer"
                                     >
                                         <option value="tabungan">Tabungan</option>
                                         <option value="giro">Giro</option>
@@ -200,7 +200,7 @@ export default function BankAccountCreate() {
                         </div>
 
                         {/* 3. Account Linkage & Financial Strip (SearchableAccountSelect) */}
-                        <div className="p-4 border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950">
+                        <div className="p-4 border-b border-[var(--line)] bg-[var(--canvas)]">
                             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                                 {/* Akun Terkait (SearchableAccountSelect) */}
                                 <div>
@@ -215,7 +215,7 @@ export default function BankAccountCreate() {
 
                                 {/* Saldo Awal */}
                                 <div>
-                                    <label className="text-[11px] font-semibold text-neutral-600 dark:text-neutral-400 uppercase tracking-wider block mb-1">
+                                    <label className="text-[11px] font-semibold text-[var(--ink-2)] uppercase tracking-wider block mb-1">
                                         Saldo Awal (Rp) <span className="text-rose-500">*</span>
                                     </label>
                                     <div className="relative">
@@ -225,7 +225,7 @@ export default function BankAccountCreate() {
                                             value={saldoAwal}
                                             onChange={(e) => setSaldoAwal(e.target.value)}
                                             placeholder="0"
-                                            className="h-8 text-xs font-mono font-bold rounded-none border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-none"
+                                            className="h-8 text-xs font-mono font-bold rounded-[5px] border-[var(--line)] bg-[var(--canvas)] shadow-none"
                                         />
                                         {saldoAwal && Number(saldoAwal) > 0 && (
                                             <span className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[11px] font-mono font-bold text-neutral-500 pointer-events-none">
@@ -237,34 +237,34 @@ export default function BankAccountCreate() {
 
                                 {/* Cabang */}
                                 <div>
-                                    <label className="text-[11px] font-semibold text-neutral-600 dark:text-neutral-400 uppercase tracking-wider block mb-1">
+                                    <label className="text-[11px] font-semibold text-[var(--ink-2)] uppercase tracking-wider block mb-1">
                                         Kantor Cabang
                                     </label>
                                     <Input
                                         placeholder="Contoh: KCU Sudirman Jakarta"
                                         value={cabang}
                                         onChange={(e) => setCabang(e.target.value)}
-                                        className="h-8 text-xs rounded-none border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-none"
+                                        className="h-8 text-xs rounded-[5px] border-[var(--line)] bg-[var(--canvas)] shadow-none"
                                     />
                                 </div>
 
                                 {/* Kode Rekening Internal */}
                                 <div>
-                                    <label className="text-[11px] font-semibold text-neutral-600 dark:text-neutral-400 uppercase tracking-wider block mb-1">
+                                    <label className="text-[11px] font-semibold text-[var(--ink-2)] uppercase tracking-wider block mb-1">
                                         Kode Rekening (Opsional)
                                     </label>
                                     <Input
                                         placeholder="Contoh: BANK-BCA-01"
                                         value={kodeRekening}
                                         onChange={(e) => setKodeRekening(e.target.value)}
-                                        className="h-8 text-xs rounded-none border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-none font-mono"
+                                        className="h-8 text-xs rounded-[5px] border-[var(--line)] bg-[var(--canvas)] shadow-none font-mono"
                                     />
                                 </div>
                             </div>
 
                             {/* Keterangan */}
                             <div className="mt-4">
-                                <label className="text-[11px] font-semibold text-neutral-600 dark:text-neutral-400 uppercase tracking-wider block mb-1">
+                                <label className="text-[11px] font-semibold text-[var(--ink-2)] uppercase tracking-wider block mb-1">
                                     Catatan / Keterangan
                                 </label>
                                 <Textarea
@@ -272,19 +272,19 @@ export default function BankAccountCreate() {
                                     placeholder="Catatan tambahan mengenai rekening ini..."
                                     value={keterangan}
                                     onChange={(e) => setKeterangan(e.target.value)}
-                                    className="text-xs rounded-none border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-none font-sans"
+                                    className="text-xs rounded-[5px] border-[var(--line)] bg-[var(--canvas)] shadow-none font-sans"
                                 />
                             </div>
                         </div>
 
                         {/* 4. Action Footer */}
-                        <div className="px-4 py-3 border-t border-neutral-200 dark:border-neutral-800 bg-neutral-50/50 dark:bg-neutral-900/50 flex items-center justify-end gap-2">
+                        <div className="px-4 py-3 border-t border-[var(--line)] bg-neutral-50/50 dark:bg-neutral-900/50 flex items-center justify-end gap-2">
                             <Button
                                 type="button"
                                 variant="outline"
                                 size="sm"
                                 onClick={() => navigate('/kas/bank-accounts')}
-                                className="h-8 rounded-none border border-neutral-200 dark:border-neutral-800 text-xs px-3 shadow-none"
+                                className="h-8 rounded-[5px] border border-[var(--line)] text-xs px-3 shadow-none"
                             >
                                 Batal
                             </Button>
@@ -293,7 +293,7 @@ export default function BankAccountCreate() {
                                     type="submit"
                                     size="sm"
                                     disabled={loading}
-                                    className="bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 hover:bg-neutral-800 rounded-none h-8 px-4 text-xs font-semibold gap-1.5 shadow-none"
+                                    className="bg-[var(--wa)] text-white hover:bg-[var(--wa-hover)] rounded-[5px] h-8 px-4 text-xs font-semibold gap-1.5 shadow-none"
                                 >
                                     <Save className="size-3.5" />
                                     <span>Simpan Rekening</span>

@@ -71,9 +71,9 @@ export const PublicAssetScanPage: React.FC = () => {
     if (error || !asset) {
         return (
             <div className="min-h-screen bg-neutral-100 dark:bg-neutral-950 flex items-center justify-center p-4">
-                <div className="max-w-md w-full bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 p-6 text-center space-y-2">
+                <div className="max-w-md w-full bg-[var(--canvas)] border border-[var(--line)] p-6 text-center space-y-2">
                     <AlertTriangle className="size-8 text-rose-500 mx-auto" />
-                    <h1 className="text-sm font-bold uppercase text-neutral-900 dark:text-white">
+                    <h1 className="text-sm font-bold uppercase text-[var(--ink)]">
                         Aset Tidak Ditemukan
                     </h1>
                     <p className="text-xs text-neutral-500 font-mono">
@@ -88,7 +88,7 @@ export const PublicAssetScanPage: React.FC = () => {
         <div className="min-h-screen bg-neutral-100 dark:bg-neutral-950 py-6 px-3 sm:px-6">
             <div className="max-w-3xl mx-auto space-y-4">
                 {/* Top Banner */}
-                <div className="bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 overflow-hidden">
+                <div className="bg-[var(--canvas)] border border-[var(--line)] overflow-hidden">
                     <div className="px-4 py-3 bg-neutral-900 text-white dark:bg-neutral-800 flex items-center justify-between gap-2">
                         <div className="flex items-center gap-2">
                             {roomId && (
@@ -108,12 +108,12 @@ export const PublicAssetScanPage: React.FC = () => {
                     </div>
 
                     {/* Identity Header */}
-                    <div className="p-4 border-b border-neutral-200 dark:border-neutral-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div className="p-4 border-b border-[var(--line)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <div>
                             <div className="text-xs font-mono font-bold text-neutral-500">
                                 {asset.code}
                             </div>
-                            <h1 className="text-lg font-bold text-neutral-900 dark:text-white mt-0.5">
+                            <h1 className="text-lg font-bold text-[var(--ink)] mt-0.5">
                                 {asset.name}
                             </h1>
                         </div>
@@ -129,12 +129,12 @@ export const PublicAssetScanPage: React.FC = () => {
                     </div>
 
                     {/* Key Financials */}
-                    <div className="p-4 grid grid-cols-2 sm:grid-cols-4 gap-4 border-b border-neutral-200 dark:border-neutral-800 bg-neutral-50/50 dark:bg-neutral-900/30 text-xs">
+                    <div className="p-4 grid grid-cols-2 sm:grid-cols-4 gap-4 border-b border-[var(--line)] bg-[var(--subtle)] text-xs">
                         <div>
                             <span className="text-[10px] font-bold uppercase text-neutral-500 block">
                                 Harga Perolehan
                             </span>
-                            <div className="font-mono font-bold text-neutral-900 dark:text-white mt-0.5">
+                            <div className="font-mono font-bold text-[var(--ink)] mt-0.5">
                                 {formatCurrency(asset.purchase_cost)}
                             </div>
                             <div className="text-[10px] font-mono text-neutral-400 mt-0.5">
@@ -161,7 +161,7 @@ export const PublicAssetScanPage: React.FC = () => {
                             <span className="text-[10px] font-bold uppercase text-neutral-500 block">
                                 Masa Manfaat
                             </span>
-                            <div className="font-mono font-bold text-neutral-900 dark:text-white mt-0.5">
+                            <div className="font-mono font-bold text-[var(--ink)] mt-0.5">
                                 {asset.useful_life_months} Bulan
                             </div>
                         </div>
@@ -176,7 +176,7 @@ export const PublicAssetScanPage: React.FC = () => {
                                     <span className="text-[10px] font-bold uppercase text-neutral-400 block">
                                         Kategori Aset
                                     </span>
-                                    <span className="font-semibold text-neutral-900 dark:text-white">
+                                    <span className="font-semibold text-[var(--ink)]">
                                         {asset.category ? `${asset.category.code ? `[${asset.category.code}] ` : ''}${asset.category.name}` : '-'}
                                     </span>
                                 </div>
@@ -188,7 +188,7 @@ export const PublicAssetScanPage: React.FC = () => {
                                     <span className="text-[10px] font-bold uppercase text-neutral-400 block">
                                         Merk / Model / Nomor Seri
                                     </span>
-                                    <span className="font-semibold text-neutral-900 dark:text-white block">
+                                    <span className="font-semibold text-[var(--ink)] block">
                                         {[asset.brand, asset.model].filter(Boolean).join(' ') || '-'}
                                     </span>
                                     <span className="text-[11px] font-mono text-neutral-500">
@@ -205,7 +205,7 @@ export const PublicAssetScanPage: React.FC = () => {
                                     <span className="text-[10px] font-bold uppercase text-neutral-400 block">
                                         Unit & Ruangan / Lokasi
                                     </span>
-                                    <span className="font-semibold text-neutral-900 dark:text-white block">
+                                    <span className="font-semibold text-[var(--ink)] block">
                                         {asset.department?.name || 'Gudang Pusat / Bebas'}
                                     </span>
                                     <span className="text-[11px] text-neutral-500">
@@ -220,7 +220,7 @@ export const PublicAssetScanPage: React.FC = () => {
                                     <span className="text-[10px] font-bold uppercase text-neutral-400 block">
                                         Penanggung Jawab (PIC) & Vendor
                                     </span>
-                                    <span className="font-semibold text-neutral-900 dark:text-white block">
+                                    <span className="font-semibold text-[var(--ink)] block">
                                         PIC: {asset.assigned_to || '-'}
                                     </span>
                                     <span className="text-[11px] text-neutral-500">
@@ -231,11 +231,11 @@ export const PublicAssetScanPage: React.FC = () => {
                         </div>
 
                         {asset.notes && (
-                            <div className="sm:col-span-2 border-t border-neutral-100 dark:border-neutral-800 pt-3">
+                            <div className="sm:col-span-2 border-t border-[var(--line)] pt-3">
                                 <span className="text-[10px] font-bold uppercase text-neutral-400 block mb-1">
                                     Catatan Tambahan
                                 </span>
-                                <p className="text-neutral-700 dark:text-neutral-300 whitespace-pre-wrap">
+                                <p className="text-[var(--ink-2)] whitespace-pre-wrap">
                                     {asset.notes}
                                 </p>
                             </div>
@@ -244,8 +244,8 @@ export const PublicAssetScanPage: React.FC = () => {
                 </div>
 
                 {/* Maintenance History */}
-                <div className="bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 overflow-hidden text-xs">
-                    <div className="px-4 py-2.5 bg-neutral-50 dark:bg-neutral-800/60 border-b border-neutral-200 dark:border-neutral-800 flex items-center justify-between">
+                <div className="bg-[var(--canvas)] border border-[var(--line)] overflow-hidden text-xs">
+                    <div className="px-4 py-2.5 bg-neutral-50 dark:bg-neutral-800/60 border-b border-[var(--line)] flex items-center justify-between">
                         <div className="flex items-center gap-2 font-bold uppercase tracking-wider text-neutral-700 dark:text-neutral-200">
                             <Wrench className="size-3.5 text-blue-600" />
                             <span>Riwayat Pemeliharaan (Maintenance)</span>
@@ -259,25 +259,25 @@ export const PublicAssetScanPage: React.FC = () => {
                             Belum ada riwayat pemeliharaan.
                         </div>
                     ) : (
-                        <div className="divide-y divide-neutral-200 dark:divide-neutral-800">
+                        <div className="divide-y divide-[var(--line)]">
                             {asset.maintenances.map((m) => (
                                 <div key={m.id} className="p-3.5 space-y-1.5">
                                     <div className="flex flex-wrap items-center justify-between gap-2">
                                         <div className="flex items-center gap-2">
                                             <StatusIcon status={m.status} />
-                                            <span className="font-mono font-bold text-neutral-900 dark:text-white">
+                                            <span className="font-mono font-bold text-[var(--ink)]">
                                                 {m.maintenance_date?.slice(0, 10) || '-'}
                                             </span>
                                             <span className="px-1.5 py-0.5 text-[10px] font-mono uppercase bg-neutral-100 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700">
                                                 {m.type || m.service_type || 'Servis'}
                                             </span>
                                         </div>
-                                        <span className="font-mono font-bold text-neutral-900 dark:text-white">
+                                        <span className="font-mono font-bold text-[var(--ink)]">
                                             {formatCurrency(m.cost)}
                                         </span>
                                     </div>
                                     {m.description && (
-                                        <p className="text-neutral-700 dark:text-neutral-300">
+                                        <p className="text-[var(--ink-2)]">
                                             {m.description}
                                         </p>
                                     )}
@@ -295,8 +295,8 @@ export const PublicAssetScanPage: React.FC = () => {
                 </div>
 
                 {/* Transfer / Mutasi History */}
-                <div className="bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 overflow-hidden text-xs">
-                    <div className="px-4 py-2.5 bg-neutral-50 dark:bg-neutral-800/60 border-b border-neutral-200 dark:border-neutral-800 flex items-center justify-between">
+                <div className="bg-[var(--canvas)] border border-[var(--line)] overflow-hidden text-xs">
+                    <div className="px-4 py-2.5 bg-neutral-50 dark:bg-neutral-800/60 border-b border-[var(--line)] flex items-center justify-between">
                         <div className="flex items-center gap-2 font-bold uppercase tracking-wider text-neutral-700 dark:text-neutral-200">
                             <ArrowRightLeft className="size-3.5 text-indigo-600" />
                             <span>Riwayat Mutasi / Transfer</span>
@@ -310,13 +310,13 @@ export const PublicAssetScanPage: React.FC = () => {
                             Belum ada riwayat mutasi/transfer.
                         </div>
                     ) : (
-                        <div className="divide-y divide-neutral-200 dark:divide-neutral-800">
+                        <div className="divide-y divide-[var(--line)]">
                             {asset.transfers.map((t) => (
                                 <div key={t.id} className="p-3.5 space-y-1.5">
                                     <div className="flex flex-wrap items-center justify-between gap-2">
                                         <div className="flex items-center gap-2">
                                             <StatusIcon status={t.status} />
-                                            <span className="font-mono font-bold text-neutral-900 dark:text-white">
+                                            <span className="font-mono font-bold text-[var(--ink)]">
                                                 {t.transfer_date?.slice(0, 10) || '-'}
                                             </span>
                                             {t.transfer_number && (
@@ -329,7 +329,7 @@ export const PublicAssetScanPage: React.FC = () => {
                                             Penerima: {t.received_by || '-'}
                                         </span>
                                     </div>
-                                    <div className="text-neutral-800 dark:text-neutral-200 font-medium">
+                                    <div className="text-[var(--ink)] font-medium">
                                         <span>
                                             {[t.from_department?.name, t.from_location].filter(Boolean).join(' • ') || 'Asal -'}
                                         </span>
@@ -350,8 +350,8 @@ export const PublicAssetScanPage: React.FC = () => {
                 </div>
 
                 {/* Disposal History */}
-                <div className="bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 overflow-hidden text-xs">
-                    <div className="px-4 py-2.5 bg-neutral-50 dark:bg-neutral-800/60 border-b border-neutral-200 dark:border-neutral-800 flex items-center justify-between">
+                <div className="bg-[var(--canvas)] border border-[var(--line)] overflow-hidden text-xs">
+                    <div className="px-4 py-2.5 bg-neutral-50 dark:bg-neutral-800/60 border-b border-[var(--line)] flex items-center justify-between">
                         <div className="flex items-center gap-2 font-bold uppercase tracking-wider text-neutral-700 dark:text-neutral-200">
                             <ArchiveX className="size-3.5 text-rose-600" />
                             <span>Riwayat Pelepasan (Disposal)</span>
@@ -365,13 +365,13 @@ export const PublicAssetScanPage: React.FC = () => {
                             Belum ada riwayat disposal.
                         </div>
                     ) : (
-                        <div className="divide-y divide-neutral-200 dark:divide-neutral-800">
+                        <div className="divide-y divide-[var(--line)]">
                             {asset.disposals.map((d) => (
                                 <div key={d.id} className="p-3.5 space-y-1.5">
                                     <div className="flex flex-wrap items-center justify-between gap-2">
                                         <div className="flex items-center gap-2">
                                             <StatusIcon status={d.status} />
-                                            <span className="font-mono font-bold text-neutral-900 dark:text-white">
+                                            <span className="font-mono font-bold text-[var(--ink)]">
                                                 {d.disposal_date?.slice(0, 10) || '-'}
                                             </span>
                                             <span className="px-1.5 py-0.5 text-[10px] font-mono uppercase bg-neutral-100 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700">
@@ -383,12 +383,12 @@ export const PublicAssetScanPage: React.FC = () => {
                                                 </span>
                                             )}
                                         </div>
-                                        <span className="font-mono font-bold text-neutral-900 dark:text-white">
+                                        <span className="font-mono font-bold text-[var(--ink)]">
                                             Nilai Jual: {formatCurrency(d.sale_price ?? d.sale_proceeds)}
                                         </span>
                                     </div>
                                     {d.reason && (
-                                        <p className="text-neutral-700 dark:text-neutral-300">
+                                        <p className="text-[var(--ink-2)]">
                                             Alasan: {d.reason}
                                         </p>
                                     )}

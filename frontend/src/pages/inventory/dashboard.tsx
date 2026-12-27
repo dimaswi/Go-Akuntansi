@@ -59,16 +59,16 @@ export const InventoryDashboard: React.FC = () => {
         <AppLayout>
             <div className="w-full max-w-full space-y-4">
                 {/* Enterprise Unified Card Container */}
-                <div className="w-full border border-neutral-200 dark:border-neutral-800 rounded-none bg-white dark:bg-neutral-950 overflow-hidden shadow-none">
+                <div className="w-full border border-[var(--line)] rounded-[6px] bg-[var(--canvas)] overflow-hidden shadow-none">
                     
                     {/* 1. Header Bar: Title on Left, Action Buttons on Right */}
-                    <div className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950">
+                    <div className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--line)] bg-[var(--canvas)]">
                         <div className="flex items-center gap-2.5">
-                            <div className="size-8 bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 flex items-center justify-center font-bold text-sm shrink-0">
+                            <div className="size-8 rounded-[6px] bg-[var(--wa-tint)] text-[var(--wa)] border border-[var(--wa)]/15 flex items-center justify-center font-bold text-sm shrink-0">
                                 <Boxes className="size-4" />
                             </div>
                             <div>
-                                <h1 className="text-sm font-bold uppercase tracking-tight text-neutral-900 dark:text-white">
+                                <h1 className="text-sm font-bold uppercase tracking-tight text-[var(--ink)]">
                                     Dashboard Persediaan & Logistik
                                 </h1>
                                 <p className="text-xs text-neutral-500 font-mono flex items-center gap-1.5 mt-0.5">
@@ -87,7 +87,7 @@ export const InventoryDashboard: React.FC = () => {
                                 size="sm"
                                 onClick={fetchStats}
                                 disabled={loading}
-                                className="h-8 rounded-none border border-neutral-200 dark:border-neutral-800 text-xs px-2.5 shadow-none"
+                                className="h-8 rounded-[5px] border border-[var(--line)] text-xs px-2.5 shadow-none"
                                 title="Segarkan Data"
                             >
                                 <RefreshCw className={`size-3.5 ${loading ? 'animate-spin' : ''}`} />
@@ -96,7 +96,7 @@ export const InventoryDashboard: React.FC = () => {
                                 <Link to="/inventory/purchases/create">
                                     <Button
                                         size="sm"
-                                        className="bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 hover:bg-neutral-800 rounded-none h-8 px-3 text-xs font-semibold gap-1.5 shadow-none"
+                                        className="bg-[var(--wa)] text-white hover:bg-[var(--wa-hover)] rounded-[5px] h-8 px-3 text-xs font-semibold gap-1.5 shadow-none"
                                     >
                                         <Plus className="size-3.5" />
                                         <span>Buat Pengadaan (PO)</span>
@@ -107,7 +107,7 @@ export const InventoryDashboard: React.FC = () => {
                     </div>
 
                     {/* KPI Strip 1 - Posisi Utama Inventaris */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-b border-neutral-200 dark:border-neutral-800 divide-y sm:divide-y-0 sm:divide-x divide-neutral-200 dark:divide-neutral-800 bg-white dark:bg-neutral-950">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-b border-[var(--line)] divide-y sm:divide-y-0 sm:divide-x divide-[var(--line)] bg-[var(--canvas)]">
                         {/* KPI 1: Total SKU */}
                         <div className="p-4 sm:px-6">
                             <div className="flex items-center justify-between mb-1.5">
@@ -116,11 +116,11 @@ export const InventoryDashboard: React.FC = () => {
                                 </span>
                                 <Package className="size-4 text-neutral-400" />
                             </div>
-                            <div className="text-2xl font-bold font-mono tracking-tight text-neutral-900 dark:text-neutral-100">
+                            <div className="text-2xl font-bold font-mono tracking-tight text-[var(--ink)]">
                                 {loading ? '...' : (stats?.total_sku || 0)} <span className="text-xs font-normal text-neutral-500 font-sans">SKU</span>
                             </div>
                             <div className="text-[11px] text-neutral-500 mt-1 flex items-center gap-1">
-                                Tersebar di <span className="font-semibold text-neutral-700 dark:text-neutral-300">{stats?.total_categories || 0}</span> kategori
+                                Tersebar di <span className="font-semibold text-[var(--ink-2)]">{stats?.total_categories || 0}</span> kategori
                             </div>
                         </div>
 
@@ -132,7 +132,7 @@ export const InventoryDashboard: React.FC = () => {
                                 </span>
                                 <TrendingUp className="size-4 text-emerald-600 dark:text-emerald-400" />
                             </div>
-                            <div className="text-2xl font-bold font-mono tracking-tight text-neutral-900 dark:text-neutral-100">
+                            <div className="text-2xl font-bold font-mono tracking-tight text-[var(--ink)]">
                                 {loading ? '...' : formatCurrency(stats?.total_inventory_value)}
                             </div>
                             <div className="text-[11px] text-neutral-500 mt-1">
@@ -169,38 +169,38 @@ export const InventoryDashboard: React.FC = () => {
                                 </span>
                                 <ShoppingCart className="size-4 text-neutral-400" />
                             </div>
-                            <div className="text-2xl font-bold font-mono tracking-tight text-neutral-900 dark:text-neutral-100">
+                            <div className="text-2xl font-bold font-mono tracking-tight text-[var(--ink)]">
                                 {loading ? '...' : formatCurrency(stats?.nominal_po_bulan_ini)}
                             </div>
                             <div className="text-[11px] text-neutral-500 mt-1 flex items-center gap-1">
-                                <span className="font-semibold text-neutral-700 dark:text-neutral-300">{stats?.total_po_bulan_ini || 0}</span> berkas PO dibuat
+                                <span className="font-semibold text-[var(--ink-2)]">{stats?.total_po_bulan_ini || 0}</span> berkas PO dibuat
                             </div>
                         </div>
                     </div>
 
                     {/* Main Content Layout */}
-                    <div className="grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-neutral-200 dark:divide-neutral-800">
+                    <div className="grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-[var(--line)]">
                         
                         {/* Left Column (2 Cols): Peringatan Stok Menipis & PO Terkini */}
-                        <div className="lg:col-span-2 flex flex-col divide-y divide-neutral-200 dark:divide-neutral-800">
+                        <div className="lg:col-span-2 flex flex-col divide-y divide-[var(--line)]">
                             
                             {/* Critical Low Stock Alert Table */}
                             <div className="p-4 sm:p-5">
                                 <div className="flex items-center justify-between mb-3">
                                     <div className="flex items-center gap-2">
                                         <AlertTriangle className="size-4 text-amber-600 dark:text-amber-400" />
-                                        <h2 className="text-xs font-bold uppercase tracking-wider text-neutral-800 dark:text-neutral-200">
+                                        <h2 className="text-xs font-bold uppercase tracking-wider text-[var(--ink)]">
                                             Daftar Barang Memerlukan Pemesanan Ulang (Low Stock)
                                         </h2>
                                     </div>
-                                    <Link to="/inventory/items?low_stock=true" className="text-xs font-semibold text-neutral-900 dark:text-neutral-100 hover:underline flex items-center gap-1">
+                                    <Link to="/inventory/items?low_stock=true" className="text-xs font-semibold text-[var(--ink)] hover:underline flex items-center gap-1">
                                         Lihat Semua <ChevronRight className="size-3.5" />
                                     </Link>
                                 </div>
 
-                                <div className="border border-neutral-200 dark:border-neutral-800 overflow-x-auto">
+                                <div className="border border-[var(--line)] overflow-x-auto">
                                     <table className="w-full text-xs text-left">
-                                        <thead className="bg-neutral-50 dark:bg-neutral-900 text-neutral-600 dark:text-neutral-400 uppercase font-semibold border-b border-neutral-200 dark:border-neutral-800">
+                                        <thead className="bg-neutral-50 dark:bg-neutral-900 text-[var(--ink-2)] uppercase font-semibold border-b border-[var(--line)]">
                                             <tr>
                                                 <th className="px-3 py-2">Kode</th>
                                                 <th className="px-3 py-2">Nama Barang</th>
@@ -210,7 +210,7 @@ export const InventoryDashboard: React.FC = () => {
                                                 <th className="px-3 py-2 text-right">Aksi</th>
                                             </tr>
                                         </thead>
-                                        <tbody className="divide-y divide-neutral-200 dark:divide-neutral-800">
+                                        <tbody className="divide-y divide-[var(--line)]">
                                             {loading ? (
                                                 <tr>
                                                     <td colSpan={6} className="text-center py-4 text-neutral-500">Memuat data...</td>
@@ -218,10 +218,10 @@ export const InventoryDashboard: React.FC = () => {
                                             ) : (stats?.critical_items && stats.critical_items.length > 0) ? (
                                                 stats.critical_items.map((it) => (
                                                     <tr key={it.id} className="hover:bg-neutral-50/50 dark:hover:bg-neutral-900/50">
-                                                        <td className="px-3 py-2 font-mono font-medium text-neutral-700 dark:text-neutral-300">
+                                                        <td className="px-3 py-2 font-mono font-medium text-[var(--ink-2)]">
                                                             {it.code}
                                                         </td>
-                                                        <td className="px-3 py-2 font-medium text-neutral-900 dark:text-neutral-100">
+                                                        <td className="px-3 py-2 font-medium text-[var(--ink)]">
                                                             {it.name}
                                                         </td>
                                                         <td className="px-3 py-2 text-right font-mono font-bold text-amber-600 dark:text-amber-500">
@@ -238,7 +238,7 @@ export const InventoryDashboard: React.FC = () => {
                                                         <td className="px-3 py-2 text-right">
                                                             <Can permission="inventory.purchases.create">
                                                                 <Link to="/inventory/purchases/create">
-                                                                    <Button variant="outline" size="sm" className="h-6 px-2 text-[11px] rounded-none border-neutral-300">
+                                                                    <Button variant="outline" size="sm" className="h-6 px-2 text-[11px] rounded-[5px] border-neutral-300">
                                                                         + PO
                                                                     </Button>
                                                                 </Link>
@@ -263,19 +263,19 @@ export const InventoryDashboard: React.FC = () => {
                             <div className="p-4 sm:p-5">
                                 <div className="flex items-center justify-between mb-3">
                                     <div className="flex items-center gap-2">
-                                        <ShoppingCart className="size-4 text-neutral-600 dark:text-neutral-400" />
-                                        <h2 className="text-xs font-bold uppercase tracking-wider text-neutral-800 dark:text-neutral-200">
+                                        <ShoppingCart className="size-4 text-[var(--ink-2)]" />
+                                        <h2 className="text-xs font-bold uppercase tracking-wider text-[var(--ink)]">
                                             Pengadaan Barang (PO) Terkini
                                         </h2>
                                     </div>
-                                    <Link to="/inventory/purchases" className="text-xs font-semibold text-neutral-900 dark:text-neutral-100 hover:underline flex items-center gap-1">
+                                    <Link to="/inventory/purchases" className="text-xs font-semibold text-[var(--ink)] hover:underline flex items-center gap-1">
                                         Semua Pengadaan <ChevronRight className="size-3.5" />
                                     </Link>
                                 </div>
 
-                                <div className="border border-neutral-200 dark:border-neutral-800 overflow-x-auto">
+                                <div className="border border-[var(--line)] overflow-x-auto">
                                     <table className="w-full text-xs text-left">
-                                        <thead className="bg-neutral-50 dark:bg-neutral-900 text-neutral-600 dark:text-neutral-400 uppercase font-semibold border-b border-neutral-200 dark:border-neutral-800">
+                                        <thead className="bg-neutral-50 dark:bg-neutral-900 text-[var(--ink-2)] uppercase font-semibold border-b border-[var(--line)]">
                                             <tr>
                                                 <th className="px-3 py-2">No. PO</th>
                                                 <th className="px-3 py-2">Tanggal</th>
@@ -285,7 +285,7 @@ export const InventoryDashboard: React.FC = () => {
                                                 <th className="px-3 py-2 text-center">Jurnal</th>
                                             </tr>
                                         </thead>
-                                        <tbody className="divide-y divide-neutral-200 dark:divide-neutral-800">
+                                        <tbody className="divide-y divide-[var(--line)]">
                                             {loading ? (
                                                 <tr>
                                                     <td colSpan={6} className="text-center py-4 text-neutral-500">Memuat data...</td>
@@ -293,15 +293,15 @@ export const InventoryDashboard: React.FC = () => {
                                             ) : (stats?.recent_purchases && stats.recent_purchases.length > 0) ? (
                                                 stats.recent_purchases.map((p) => (
                                                     <tr key={p.id} className="hover:bg-neutral-50/50 dark:hover:bg-neutral-900/50">
-                                                        <td className="px-3 py-2 font-mono font-medium text-neutral-900 dark:text-neutral-100">
+                                                        <td className="px-3 py-2 font-mono font-medium text-[var(--ink)]">
                                                             <Link to={`/inventory/purchases/${p.id}`} className="hover:underline text-blue-600 dark:text-blue-400">
                                                                 {p.purchase_number}
                                                             </Link>
                                                         </td>
-                                                        <td className="px-3 py-2 text-neutral-600 dark:text-neutral-400 font-mono">
+                                                        <td className="px-3 py-2 text-[var(--ink-2)] font-mono">
                                                             {p.purchase_date}
                                                         </td>
-                                                        <td className="px-3 py-2 font-medium text-neutral-800 dark:text-neutral-200">
+                                                        <td className="px-3 py-2 font-medium text-[var(--ink)]">
                                                             {p.supplier?.name || '-'}
                                                         </td>
                                                         <td className="px-3 py-2 text-right font-mono font-semibold">
@@ -344,7 +344,7 @@ export const InventoryDashboard: React.FC = () => {
                         <div className="p-4 sm:p-5 flex flex-col justify-between bg-neutral-50/30 dark:bg-neutral-900/30">
                             <div className="space-y-4">
                                 <div>
-                                    <h2 className="text-xs font-bold uppercase tracking-wider text-neutral-700 dark:text-neutral-300 mb-1">
+                                    <h2 className="text-xs font-bold uppercase tracking-wider text-[var(--ink-2)] mb-1">
                                         Modul Inventaris & Logistik
                                     </h2>
                                     <p className="text-[11px] text-neutral-500">
@@ -356,12 +356,12 @@ export const InventoryDashboard: React.FC = () => {
                                     <Can permission="inventory.items.view">
                                         <Link
                                             to="/inventory/items"
-                                            className="flex items-center justify-between p-2.5 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 hover:border-neutral-400 transition-colors"
+                                            className="flex items-center justify-between p-2.5 bg-[var(--canvas)] border border-[var(--line)] hover:border-neutral-400 transition-colors"
                                         >
                                             <div className="flex items-center gap-2.5">
-                                                <Package className="size-4 text-neutral-600 dark:text-neutral-400" />
+                                                <Package className="size-4 text-[var(--ink-2)]" />
                                                 <div>
-                                                    <div className="text-xs font-semibold text-neutral-900 dark:text-neutral-100">Master Data Barang</div>
+                                                    <div className="text-xs font-semibold text-[var(--ink)]">Master Data Barang</div>
                                                     <div className="text-[10px] text-neutral-500">Katalog SKU, satuan, biaya standar</div>
                                                 </div>
                                             </div>
@@ -372,12 +372,12 @@ export const InventoryDashboard: React.FC = () => {
                                     <Can permission="inventory.purchases.view">
                                         <Link
                                             to="/inventory/purchases"
-                                            className="flex items-center justify-between p-2.5 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 hover:border-neutral-400 transition-colors"
+                                            className="flex items-center justify-between p-2.5 bg-[var(--canvas)] border border-[var(--line)] hover:border-neutral-400 transition-colors"
                                         >
                                             <div className="flex items-center gap-2.5">
-                                                <ShoppingCart className="size-4 text-neutral-600 dark:text-neutral-400" />
+                                                <ShoppingCart className="size-4 text-[var(--ink-2)]" />
                                                 <div>
-                                                    <div className="text-xs font-semibold text-neutral-900 dark:text-neutral-100">Pengadaan Barang (PO)</div>
+                                                    <div className="text-xs font-semibold text-[var(--ink)]">Pengadaan Barang (PO)</div>
                                                     <div className="text-[10px] text-neutral-500">Penerimaan barang & hutang dagang</div>
                                                 </div>
                                             </div>
@@ -388,12 +388,12 @@ export const InventoryDashboard: React.FC = () => {
                                     <Can permission="inventory.stock-transfers.view">
                                         <Link
                                             to="/inventory/stock-transfers"
-                                            className="flex items-center justify-between p-2.5 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 hover:border-neutral-400 transition-colors"
+                                            className="flex items-center justify-between p-2.5 bg-[var(--canvas)] border border-[var(--line)] hover:border-neutral-400 transition-colors"
                                         >
                                             <div className="flex items-center gap-2.5">
-                                                <ArrowRightLeft className="size-4 text-neutral-600 dark:text-neutral-400" />
+                                                <ArrowRightLeft className="size-4 text-[var(--ink-2)]" />
                                                 <div>
-                                                    <div className="text-xs font-semibold text-neutral-900 dark:text-neutral-100">Transfer Stok Antar Unit</div>
+                                                    <div className="text-xs font-semibold text-[var(--ink)]">Transfer Stok Antar Unit</div>
                                                     <div className="text-[10px] text-neutral-500">Distribusi dari gudang ke departemen</div>
                                                 </div>
                                             </div>
@@ -404,12 +404,12 @@ export const InventoryDashboard: React.FC = () => {
                                     <Can permission="inventory.stock-adjustments.view">
                                         <Link
                                             to="/inventory/stock-adjustments"
-                                            className="flex items-center justify-between p-2.5 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 hover:border-neutral-400 transition-colors"
+                                            className="flex items-center justify-between p-2.5 bg-[var(--canvas)] border border-[var(--line)] hover:border-neutral-400 transition-colors"
                                         >
                                             <div className="flex items-center gap-2.5">
-                                                <SlidersHorizontal className="size-4 text-neutral-600 dark:text-neutral-400" />
+                                                <SlidersHorizontal className="size-4 text-[var(--ink-2)]" />
                                                 <div>
-                                                    <div className="text-xs font-semibold text-neutral-900 dark:text-neutral-100">Penyesuaian Stok Fisik</div>
+                                                    <div className="text-xs font-semibold text-[var(--ink)]">Penyesuaian Stok Fisik</div>
                                                     <div className="text-[10px] text-neutral-500">Koreksi rusak, hilang, & posting selisih</div>
                                                 </div>
                                             </div>
@@ -420,12 +420,12 @@ export const InventoryDashboard: React.FC = () => {
                                     <Can permission="inventory.stock-opnames.view">
                                         <Link
                                             to="/inventory/stock-opnames"
-                                            className="flex items-center justify-between p-2.5 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 hover:border-neutral-400 transition-colors"
+                                            className="flex items-center justify-between p-2.5 bg-[var(--canvas)] border border-[var(--line)] hover:border-neutral-400 transition-colors"
                                         >
                                             <div className="flex items-center gap-2.5">
-                                                <CheckCircle2 className="size-4 text-neutral-600 dark:text-neutral-400" />
+                                                <CheckCircle2 className="size-4 text-[var(--ink-2)]" />
                                                 <div>
-                                                    <div className="text-xs font-semibold text-neutral-900 dark:text-neutral-100">Stock Opname Fisik</div>
+                                                    <div className="text-xs font-semibold text-[var(--ink)]">Stock Opname Fisik</div>
                                                     <div className="text-[10px] text-neutral-500">Pencocokan fisik berkala vs sistem</div>
                                                 </div>
                                             </div>
@@ -436,12 +436,12 @@ export const InventoryDashboard: React.FC = () => {
                                     <Can permission="inventory.reports.view">
                                         <Link
                                             to="/inventory/reports"
-                                            className="flex items-center justify-between p-2.5 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 hover:border-neutral-400 transition-colors"
+                                            className="flex items-center justify-between p-2.5 bg-[var(--canvas)] border border-[var(--line)] hover:border-neutral-400 transition-colors"
                                         >
                                             <div className="flex items-center gap-2.5">
-                                                <FileText className="size-4 text-neutral-600 dark:text-neutral-400" />
+                                                <FileText className="size-4 text-[var(--ink-2)]" />
                                                 <div>
-                                                    <div className="text-xs font-semibold text-neutral-900 dark:text-neutral-100">Laporan Posisi & Nilai Stok</div>
+                                                    <div className="text-xs font-semibold text-[var(--ink)]">Laporan Posisi & Nilai Stok</div>
                                                     <div className="text-[10px] text-neutral-500">Rekapitulasi persediaan per gudang</div>
                                                 </div>
                                             </div>
@@ -452,7 +452,7 @@ export const InventoryDashboard: React.FC = () => {
                             </div>
 
                             {/* Summary Box */}
-                            <div className="p-3 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 mt-4">
+                            <div className="p-3 bg-[var(--canvas)] border border-[var(--line)] mt-4">
                                 <div className="text-[11px] font-semibold text-neutral-500 uppercase tracking-wider mb-1">
                                     Total Kewajiban Hutang Pengadaan
                                 </div>
@@ -468,7 +468,7 @@ export const InventoryDashboard: React.FC = () => {
                     </div>
 
                     {/* Footer Status Bar */}
-                    <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between px-4 sm:px-6 py-2.5 bg-neutral-50 dark:bg-neutral-900 border-t border-neutral-200 dark:border-neutral-800 text-[11px] text-neutral-500">
+                    <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between px-4 sm:px-6 py-2.5 bg-neutral-50 dark:bg-neutral-900 border-t border-[var(--line)] text-[11px] text-neutral-500">
                         <div className="flex items-center gap-2">
                             <span className="size-2 rounded-full bg-emerald-500" />
                             <span>Integrasi Akuntansi: <strong>Aktif (Persediaan terhubung dengan Buku Besar)</strong></span>

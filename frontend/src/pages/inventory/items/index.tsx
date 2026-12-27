@@ -146,16 +146,16 @@ export const InventoryItemsIndex: React.FC = () => {
         <AppLayout>
             <div className="w-full max-w-full space-y-4">
                 {/* Enterprise Unified Single Card Container */}
-                <div className="w-full border border-neutral-200 dark:border-neutral-800 rounded-none bg-white dark:bg-neutral-950 overflow-hidden shadow-none">
+                <div className="w-full border border-[var(--line)] rounded-[6px] bg-[var(--canvas)] overflow-hidden shadow-none">
                     
                     {/* 1. Header Bar: Title on Left, Action Buttons on Right */}
-                    <div className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950">
+                    <div className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--line)] bg-[var(--canvas)]">
                         <div className="flex items-center gap-2.5">
-                            <div className="size-8 bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 flex items-center justify-center font-bold text-sm shrink-0">
+                            <div className="size-8 rounded-[6px] bg-[var(--wa-tint)] text-[var(--wa)] border border-[var(--wa)]/15 flex items-center justify-center font-bold text-sm shrink-0">
                                 <Package className="size-4" />
                             </div>
                             <div>
-                                <h1 className="text-sm font-bold uppercase tracking-tight text-neutral-900 dark:text-white">
+                                <h1 className="text-sm font-bold uppercase tracking-tight text-[var(--ink)]">
                                     Master Data Barang & Inventaris
                                 </h1>
                                 <p className="text-xs text-neutral-500 font-mono flex items-center gap-1.5 mt-0.5">
@@ -176,7 +176,7 @@ export const InventoryItemsIndex: React.FC = () => {
                                     variant="ghost"
                                     size="sm"
                                     onClick={handleReset}
-                                    className="h-8 text-xs text-neutral-500 hover:text-neutral-900 dark:hover:text-neutral-100 gap-1 px-2.5 rounded-none"
+                                    className="h-8 text-xs text-neutral-500 hover:text-neutral-900 dark:hover:text-neutral-100 gap-1 px-2.5 rounded-[5px]"
                                     title="Reset semua filter ke default"
                                 >
                                     <RotateCcw className="size-3.5" />
@@ -190,7 +190,7 @@ export const InventoryItemsIndex: React.FC = () => {
                                 size="sm"
                                 onClick={fetchItems}
                                 disabled={loading}
-                                className="h-8 rounded-none border border-neutral-200 dark:border-neutral-800 text-xs px-2.5 shadow-none"
+                                className="h-8 rounded-[5px] border border-[var(--line)] text-xs px-2.5 shadow-none"
                                 title="Segarkan Data"
                             >
                                 <RefreshCw className={cn('size-3.5', loading && 'animate-spin')} />
@@ -201,7 +201,7 @@ export const InventoryItemsIndex: React.FC = () => {
                                     <Button
                                         variant="outline"
                                         size="sm"
-                                        className="h-8 rounded-none border border-neutral-200 dark:border-neutral-800 text-xs px-2.5 shadow-none font-medium"
+                                        className="h-8 rounded-[5px] border border-[var(--line)] text-xs px-2.5 shadow-none font-medium"
                                     >
                                         <Tag className="size-3.5 mr-1.5" />
                                         Kategori
@@ -214,7 +214,7 @@ export const InventoryItemsIndex: React.FC = () => {
                                     <Button
                                         variant="outline"
                                         size="sm"
-                                        className="h-8 rounded-none border border-neutral-200 dark:border-neutral-800 text-xs px-2.5 shadow-none font-medium"
+                                        className="h-8 rounded-[5px] border border-[var(--line)] text-xs px-2.5 shadow-none font-medium"
                                     >
                                         <Truck className="size-3.5 mr-1.5" />
                                         Supplier
@@ -226,7 +226,7 @@ export const InventoryItemsIndex: React.FC = () => {
                                 <Link to="/inventory/items/create">
                                     <Button
                                         size="sm"
-                                        className="bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 hover:bg-neutral-800 rounded-none h-8 px-3 text-xs font-semibold gap-1.5 shadow-none"
+                                        className="bg-[var(--wa)] text-white hover:bg-[var(--wa-hover)] rounded-[5px] h-8 px-3 text-xs font-semibold gap-1.5 shadow-none"
                                     >
                                         <Plus className="size-3.5" />
                                         <span>Tambah Barang</span>
@@ -237,11 +237,11 @@ export const InventoryItemsIndex: React.FC = () => {
                     </div>
 
                     {/* 2. Shaded Filter Strip */}
-                    <div className="border-b border-neutral-200 dark:border-neutral-800 bg-neutral-50/70 dark:bg-neutral-900/40 px-4 py-2.5">
+                    <div className="border-b border-[var(--line)] bg-neutral-50/70 dark:bg-neutral-900/40 px-4 py-2.5">
                         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                             {/* Search */}
                             <div>
-                                <label className="text-[11px] font-semibold text-neutral-600 dark:text-neutral-400 uppercase tracking-wider block mb-1">
+                                <label className="text-[11px] font-semibold text-[var(--ink-2)] uppercase tracking-wider block mb-1">
                                     Cari Kode SKU / Nama Barang
                                 </label>
                                 <div className="relative">
@@ -254,14 +254,14 @@ export const InventoryItemsIndex: React.FC = () => {
                                             setSearch(e.target.value);
                                             setPage(1);
                                         }}
-                                        className="h-8 pl-8 text-xs rounded-none border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-none"
+                                        className="h-8 pl-8 text-xs rounded-[5px] border-[var(--line)] bg-[var(--canvas)] shadow-none"
                                     />
                                 </div>
                             </div>
 
                             {/* Kategori Filter */}
                             <div>
-                                <label className="text-[11px] font-semibold text-neutral-600 dark:text-neutral-400 uppercase tracking-wider block mb-1">
+                                <label className="text-[11px] font-semibold text-[var(--ink-2)] uppercase tracking-wider block mb-1">
                                     Kategori Barang
                                 </label>
                                 <NativeSearchableSelect
@@ -270,7 +270,7 @@ export const InventoryItemsIndex: React.FC = () => {
                                         setSelectedCategory(e.target.value);
                                         setPage(1);
                                     }}
-                                    className="h-8 w-full border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 px-2.5 text-xs text-neutral-900 dark:text-neutral-100 rounded-none shadow-none outline-none cursor-pointer font-medium"
+                                    className="h-8 w-full border border-[var(--line)] bg-[var(--canvas)] px-2.5 text-xs text-[var(--ink)] rounded-[5px] shadow-none outline-none cursor-pointer font-medium"
                                 >
                                     <option value="">Semua Kategori</option>
                                     {categories.map((c) => (
@@ -283,7 +283,7 @@ export const InventoryItemsIndex: React.FC = () => {
 
                             {/* Status Stok Filter */}
                             <div>
-                                <label className="text-[11px] font-semibold text-neutral-600 dark:text-neutral-400 uppercase tracking-wider block mb-1">
+                                <label className="text-[11px] font-semibold text-[var(--ink-2)] uppercase tracking-wider block mb-1">
                                     Status Ketersediaan Stok
                                 </label>
                                 <NativeSearchableSelect
@@ -292,7 +292,7 @@ export const InventoryItemsIndex: React.FC = () => {
                                         setStockFilter(e.target.value);
                                         setPage(1);
                                     }}
-                                    className="h-8 w-full border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 px-2.5 text-xs text-neutral-900 dark:text-neutral-100 rounded-none shadow-none outline-none cursor-pointer font-medium"
+                                    className="h-8 w-full border border-[var(--line)] bg-[var(--canvas)] px-2.5 text-xs text-[var(--ink)] rounded-[5px] shadow-none outline-none cursor-pointer font-medium"
                                 >
                                     <option value="all">Semua Status Stok</option>
                                     <option value="low">Stok Kritis / di Bawah Reorder</option>
@@ -305,7 +305,7 @@ export const InventoryItemsIndex: React.FC = () => {
                     <div className="overflow-x-auto">
                         <table className="w-full text-left text-xs border-collapse">
                             <thead>
-                                <tr className="border-b border-neutral-200 dark:border-neutral-800 bg-neutral-100/75 dark:bg-neutral-900/75 text-xs font-bold text-neutral-700 dark:text-neutral-300 uppercase tracking-wider">
+                                <tr className="border-b border-[var(--line)] bg-neutral-100/75 dark:bg-neutral-900/75 text-xs font-bold text-[var(--ink-2)] uppercase tracking-wider">
                                     <th className="py-2.5 px-3 w-12 text-center whitespace-nowrap">No</th>
                                     <th className="py-2.5 px-3 w-36 whitespace-nowrap">Kode SKU</th>
                                     <th className="py-2.5 px-3">Nama Barang</th>
@@ -319,7 +319,7 @@ export const InventoryItemsIndex: React.FC = () => {
                                     <th className="py-2.5 px-3 text-right w-32 whitespace-nowrap">Aksi</th>
                                 </tr>
                             </thead>
-                            <tbody className={cn("divide-y divide-neutral-100 dark:divide-neutral-900 transition-opacity duration-150", loading && "opacity-50 pointer-events-none")}>
+                            <tbody className={cn("divide-y divide-[var(--line)] transition-opacity duration-150", loading && "opacity-50 pointer-events-none")}>
                                 {loading && (!Array.isArray(items) || items.length === 0) ? (
                                     <tr>
                                         <td colSpan={11} className="py-12 text-center text-neutral-500 text-xs font-mono">
@@ -349,12 +349,12 @@ export const InventoryItemsIndex: React.FC = () => {
                                                     {(page - 1) * perPage + idx + 1}
                                                 </td>
                                                 <td className="py-2 px-3 whitespace-nowrap">
-                                                    <span className="font-mono text-xs font-bold px-2 py-0.5 bg-neutral-100 text-neutral-800 dark:bg-neutral-800 dark:text-neutral-200 border border-neutral-300 dark:border-neutral-700 rounded-none inline-block">
+                                                    <span className="font-mono text-xs font-bold px-2 py-0.5 bg-neutral-100 text-neutral-800 dark:bg-neutral-800 dark:text-neutral-200 border border-neutral-300 dark:border-neutral-700 rounded-[5px] inline-block">
                                                         {it.code}
                                                     </span>
                                                 </td>
                                                 <td className="py-2 px-3">
-                                                    <div className="font-semibold text-neutral-900 dark:text-neutral-100 text-xs leading-snug">
+                                                    <div className="font-semibold text-[var(--ink)] text-xs leading-snug">
                                                         {it.name}
                                                     </div>
                                                     {it.description && (
@@ -363,24 +363,24 @@ export const InventoryItemsIndex: React.FC = () => {
                                                         </div>
                                                     )}
                                                 </td>
-                                                <td className="py-2 px-3 text-neutral-600 dark:text-neutral-400 font-medium">
+                                                <td className="py-2 px-3 text-[var(--ink-2)] font-medium">
                                                     {it.category?.name || '-'}
                                                 </td>
-                                                <td className="py-2 px-3 text-center font-mono uppercase text-neutral-700 dark:text-neutral-300 font-semibold">
+                                                <td className="py-2 px-3 text-center font-mono uppercase text-[var(--ink-2)] font-semibold">
                                                     {it.unit_of_measure}
                                                 </td>
                                                 <td className="py-2 px-3 text-right font-mono font-bold tabular-nums whitespace-nowrap">
-                                                    <span className={isLow ? 'text-amber-600 dark:text-amber-500' : 'text-neutral-900 dark:text-neutral-100'}>
+                                                    <span className={isLow ? 'text-amber-600 dark:text-amber-500' : 'text-[var(--ink)]'}>
                                                         {stockQty.toLocaleString('id-ID')}
                                                     </span>
                                                 </td>
                                                 <td className="py-2 px-3 text-right font-mono text-neutral-500 tabular-nums whitespace-nowrap">
                                                     {reorder.toLocaleString('id-ID')}
                                                 </td>
-                                                <td className="py-2 px-3 text-right font-mono text-neutral-700 dark:text-neutral-300 tabular-nums whitespace-nowrap">
+                                                <td className="py-2 px-3 text-right font-mono text-[var(--ink-2)] tabular-nums whitespace-nowrap">
                                                     {formatCurrency(it.standard_cost || it.last_purchase_cost)}
                                                 </td>
-                                                <td className="py-2 px-3 text-right font-mono font-bold text-neutral-900 dark:text-neutral-100 tabular-nums whitespace-nowrap">
+                                                <td className="py-2 px-3 text-right font-mono font-bold text-[var(--ink)] tabular-nums whitespace-nowrap">
                                                     {formatCurrency(it.stock_value)}
                                                 </td>
                                                 <td className="py-2 px-3 text-center whitespace-nowrap">
@@ -395,7 +395,7 @@ export const InventoryItemsIndex: React.FC = () => {
                                                             <Button
                                                                 variant="outline"
                                                                 size="icon"
-                                                                className="size-7 rounded-none border border-blue-200 text-blue-500 bg-blue-50/20 hover:bg-blue-100/50 hover:text-blue-600 p-0 shadow-none"
+                                                                className="size-7 rounded-[5px] border border-blue-200 text-blue-500 bg-blue-50/20 hover:bg-blue-100/50 hover:text-blue-600 p-0 shadow-none"
                                                                 title="Lihat Detail"
                                                                 onClick={() => navigate(`/inventory/items/${it.id}`)}
                                                             >
@@ -406,7 +406,7 @@ export const InventoryItemsIndex: React.FC = () => {
                                                             <Button
                                                                 variant="outline"
                                                                 size="icon"
-                                                                className="size-7 rounded-none border border-amber-200 text-amber-600 bg-amber-50/20 hover:bg-amber-100/50 hover:text-amber-700 p-0 shadow-none"
+                                                                className="size-7 rounded-[5px] border border-amber-200 text-amber-600 bg-amber-50/20 hover:bg-amber-100/50 hover:text-amber-700 p-0 shadow-none"
                                                                 title="Edit Barang"
                                                                 onClick={() => navigate(`/inventory/items/${it.id}/edit`)}
                                                             >
@@ -417,7 +417,7 @@ export const InventoryItemsIndex: React.FC = () => {
                                                             <Button
                                                                 variant="outline"
                                                                 size="icon"
-                                                                className="size-7 rounded-none border border-rose-200 text-rose-500 bg-rose-50/20 hover:bg-rose-100/50 hover:text-rose-600 p-0 shadow-none"
+                                                                className="size-7 rounded-[5px] border border-rose-200 text-rose-500 bg-rose-50/20 hover:bg-rose-100/50 hover:text-rose-600 p-0 shadow-none"
                                                                 title="Hapus Barang"
                                                                 onClick={() => setDeleteTarget({ id: it.id, name: it.name })}
                                                             >
@@ -435,7 +435,7 @@ export const InventoryItemsIndex: React.FC = () => {
                     </div>
 
                     {/* 5. Pagination Footer Bar */}
-                    <div className="p-3 border-t border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-neutral-600 dark:text-neutral-400">
+                    <div className="p-3 border-t border-[var(--line)] bg-[var(--canvas)] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-[var(--ink-2)]">
                         <div className="flex items-center gap-2">
                             <span>Baris per halaman:</span>
                             <NativeSearchableSelect
@@ -444,7 +444,7 @@ export const InventoryItemsIndex: React.FC = () => {
                                     setPerPage(Number(e.target.value));
                                     setPage(1);
                                 }}
-                                className="h-7 border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 px-2 text-xs rounded-none shadow-none cursor-pointer"
+                                className="h-7 border border-[var(--line)] bg-[var(--canvas)] px-2 text-xs rounded-[5px] shadow-none cursor-pointer"
                             >
                                 <option value={10}>10</option>
                                 <option value={20}>20</option>
@@ -464,7 +464,7 @@ export const InventoryItemsIndex: React.FC = () => {
                                 size="sm"
                                 onClick={() => setPage(1)}
                                 disabled={page <= 1 || loading}
-                                className="h-7 w-7 p-0 rounded-none border-neutral-200 dark:border-neutral-800 shadow-none disabled:opacity-40"
+                                className="h-7 w-7 p-0 rounded-[5px] border-[var(--line)] shadow-none disabled:opacity-40"
                                 title="Halaman Pertama"
                             >
                                 <ChevronsLeft className="size-3.5" />
@@ -475,13 +475,13 @@ export const InventoryItemsIndex: React.FC = () => {
                                 size="sm"
                                 onClick={() => setPage((p) => Math.max(1, p - 1))}
                                 disabled={page <= 1 || loading}
-                                className="h-7 w-7 p-0 rounded-none border-neutral-200 dark:border-neutral-800 shadow-none disabled:opacity-40"
+                                className="h-7 w-7 p-0 rounded-[5px] border-[var(--line)] shadow-none disabled:opacity-40"
                                 title="Halaman Sebelumnya"
                             >
                                 <ChevronLeft className="size-3.5" />
                             </Button>
 
-                            <span className="px-2 text-xs font-semibold text-neutral-900 dark:text-neutral-100">
+                            <span className="px-2 text-xs font-semibold text-[var(--ink)]">
                                 Hal {page} dari {totalPages}
                             </span>
 
@@ -491,7 +491,7 @@ export const InventoryItemsIndex: React.FC = () => {
                                 size="sm"
                                 onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
                                 disabled={page >= totalPages || loading}
-                                className="h-7 w-7 p-0 rounded-none border-neutral-200 dark:border-neutral-800 shadow-none disabled:opacity-40"
+                                className="h-7 w-7 p-0 rounded-[5px] border-[var(--line)] shadow-none disabled:opacity-40"
                                 title="Halaman Selanjutnya"
                             >
                                 <ChevronRight className="size-3.5" />
@@ -502,7 +502,7 @@ export const InventoryItemsIndex: React.FC = () => {
                                 size="sm"
                                 onClick={() => setPage(totalPages)}
                                 disabled={page >= totalPages || loading}
-                                className="h-7 w-7 p-0 rounded-none border-neutral-200 dark:border-neutral-800 shadow-none disabled:opacity-40"
+                                className="h-7 w-7 p-0 rounded-[5px] border-[var(--line)] shadow-none disabled:opacity-40"
                                 title="Halaman Terakhir"
                             >
                                 <ChevronsRight className="size-3.5" />

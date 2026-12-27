@@ -111,7 +111,7 @@ export const AssetShow: React.FC = () => {
     if (loading) {
         return (
             <AppLayout breadcrumbs={breadcrumbs}>
-                <div className="w-full border border-neutral-200 dark:border-neutral-800 rounded-none bg-white dark:bg-neutral-950 p-12 text-center text-xs text-neutral-500 font-mono">
+                <div className="w-full border border-[var(--line)] rounded-[6px] bg-[var(--canvas)] p-12 text-center text-xs text-neutral-500 font-mono">
                     <RefreshCw className="size-4 animate-spin mx-auto mb-2" />
                     Memuat data aset tetap...
                 </div>
@@ -132,31 +132,31 @@ export const AssetShow: React.FC = () => {
     return (
         <AppLayout breadcrumbs={breadcrumbs}>
             <div className="w-full max-w-full space-y-4">
-                <div className="w-full border border-neutral-200 dark:border-neutral-800 rounded-none bg-white dark:bg-neutral-950 overflow-hidden shadow-none">
+                <div className="w-full border border-[var(--line)] rounded-[6px] bg-[var(--canvas)] overflow-hidden shadow-none">
                     {/* Header Bar */}
-                    <div className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950">
+                    <div className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--line)] bg-[var(--canvas)]">
                         <div className="flex items-center gap-2.5">
                             <Link to="/aset/assets">
                                 <Button
                                     variant="outline"
                                     size="sm"
-                                    className="h-8 w-8 p-0 rounded-none border border-neutral-200 dark:border-neutral-800"
+                                    className="h-8 w-8 p-0 rounded-[5px] border border-[var(--line)]"
                                     title="Kembali"
                                 >
                                     <ArrowLeft className="size-4" />
                                 </Button>
                             </Link>
-                            <div className="size-8 bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 flex items-center justify-center font-bold text-sm shrink-0">
+                            <div className="size-8 rounded-[6px] bg-[var(--wa-tint)] text-[var(--wa)] border border-[var(--wa)]/15 flex items-center justify-center font-bold text-sm shrink-0">
                                 <Boxes className="size-4" />
                             </div>
                             <div>
                                 <div className="flex items-center gap-2">
-                                    <h1 className="text-sm font-bold uppercase tracking-tight text-neutral-900 dark:text-white">
+                                    <h1 className="text-sm font-bold uppercase tracking-tight text-[var(--ink)]">
                                         {asset.code}
                                     </h1>
                                     <span
                                         className={cn(
-                                            'px-2 py-0.5 text-[10px] font-mono font-semibold uppercase tracking-wider rounded-none border',
+                                            'px-2 py-0.5 text-[10px] font-mono font-semibold uppercase tracking-wider rounded-[5px] border',
                                             asset.status?.toUpperCase() === 'ACTIVE'
                                                 ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400 border-emerald-300 dark:border-emerald-800'
                                                 : asset.status?.toUpperCase() === 'MAINTENANCE'
@@ -186,7 +186,7 @@ export const AssetShow: React.FC = () => {
                                             <Button
                                                 variant="outline"
                                                 size="sm"
-                                                className="h-8 rounded-none border border-blue-200 text-blue-700 bg-blue-50/40 hover:bg-blue-100/60 dark:border-blue-800 dark:text-blue-400 text-xs px-2.5 gap-1.5 shadow-none"
+                                                className="h-8 rounded-[5px] border border-blue-200 text-blue-700 bg-blue-50/40 hover:bg-blue-100/60 dark:border-blue-800 dark:text-blue-400 text-xs px-2.5 gap-1.5 shadow-none"
                                             >
                                                 <Wrench className="size-3.5" />
                                                 <span>Maintenance</span>
@@ -198,7 +198,7 @@ export const AssetShow: React.FC = () => {
                                             <Button
                                                 variant="outline"
                                                 size="sm"
-                                                className="h-8 rounded-none border border-indigo-200 text-indigo-700 bg-indigo-50/40 hover:bg-indigo-100/60 dark:border-indigo-800 dark:text-indigo-400 text-xs px-2.5 gap-1.5 shadow-none"
+                                                className="h-8 rounded-[5px] border border-indigo-200 text-indigo-700 bg-indigo-50/40 hover:bg-indigo-100/60 dark:border-indigo-800 dark:text-indigo-400 text-xs px-2.5 gap-1.5 shadow-none"
                                             >
                                                 <ArrowRightLeft className="size-3.5" />
                                                 <span>Transfer</span>
@@ -210,7 +210,7 @@ export const AssetShow: React.FC = () => {
                                             <Button
                                                 variant="outline"
                                                 size="sm"
-                                                className="h-8 rounded-none border border-orange-200 text-orange-700 bg-orange-50/40 hover:bg-orange-100/60 dark:border-orange-800 dark:text-orange-400 text-xs px-2.5 gap-1.5 shadow-none"
+                                                className="h-8 rounded-[5px] border border-orange-200 text-orange-700 bg-orange-50/40 hover:bg-orange-100/60 dark:border-orange-800 dark:text-orange-400 text-xs px-2.5 gap-1.5 shadow-none"
                                             >
                                                 <ArchiveX className="size-3.5" />
                                                 <span>Disposal</span>
@@ -224,7 +224,7 @@ export const AssetShow: React.FC = () => {
                                     <Button
                                         variant="outline"
                                         size="sm"
-                                        className="h-8 rounded-none border border-neutral-200 dark:border-neutral-800 text-xs px-2.5 gap-1.5 shadow-none"
+                                        className="h-8 rounded-[5px] border border-[var(--line)] text-xs px-2.5 gap-1.5 shadow-none"
                                     >
                                         <Edit className="size-3.5" />
                                         <span>Ubah Data</span>
@@ -245,12 +245,12 @@ export const AssetShow: React.FC = () => {
                     />
 
                     {/* Metadata Strip (Clean, Flat, No nested border cards) */}
-                    <div className="p-4 grid grid-cols-2 sm:grid-cols-4 gap-4 border-b border-neutral-200 dark:border-neutral-800 bg-neutral-50/50 dark:bg-neutral-900/20 text-xs">
+                    <div className="p-4 grid grid-cols-2 sm:grid-cols-4 gap-4 border-b border-[var(--line)] bg-[var(--subtle)] text-xs">
                         <div>
                             <span className="text-[10px] font-bold uppercase tracking-wider text-neutral-500 block mb-0.5">
                                 Harga Perolehan
                             </span>
-                            <div className="text-sm font-bold font-mono text-neutral-900 dark:text-white">
+                            <div className="text-sm font-bold font-mono text-[var(--ink)]">
                                 {formatCurrency(asset.purchase_cost)}
                             </div>
                             <div className="text-[10px] text-neutral-400 font-mono mt-0.5">
@@ -286,7 +286,7 @@ export const AssetShow: React.FC = () => {
                             <span className="text-[10px] font-bold uppercase tracking-wider text-neutral-500 block mb-0.5">
                                 Umur & Tarif
                             </span>
-                            <div className="text-sm font-bold font-mono text-neutral-900 dark:text-white">
+                            <div className="text-sm font-bold font-mono text-[var(--ink)]">
                                 {asset.useful_life_months} Bulan
                             </div>
                             <div className="text-[10px] text-neutral-400 font-mono mt-0.5">
@@ -296,12 +296,12 @@ export const AssetShow: React.FC = () => {
                     </div>
 
                     {/* Metadata & Specs Grid */}
-                    <div className="p-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 border-b border-neutral-200 dark:border-neutral-800 text-xs">
+                    <div className="p-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 border-b border-[var(--line)] text-xs">
                         <div>
                             <span className="text-[10px] uppercase font-bold text-neutral-400 block mb-1">
                                 Klasifikasi & Kategori
                             </span>
-                            <div className="font-semibold text-neutral-900 dark:text-white">
+                            <div className="font-semibold text-[var(--ink)]">
                                 {asset.category?.name || '-'}
                             </div>
                             <div className="text-neutral-500 font-mono text-[11px]">
@@ -313,7 +313,7 @@ export const AssetShow: React.FC = () => {
                             <span className="text-[10px] uppercase font-bold text-neutral-400 block mb-1">
                                 Merk / Model / Seri
                             </span>
-                            <div className="font-semibold text-neutral-900 dark:text-white">
+                            <div className="font-semibold text-[var(--ink)]">
                                 {[asset.brand, asset.model].filter(Boolean).join(' ') || '-'}
                             </div>
                             <div className="text-neutral-500 font-mono text-[11px]">
@@ -325,7 +325,7 @@ export const AssetShow: React.FC = () => {
                             <span className="text-[10px] uppercase font-bold text-neutral-400 block mb-1">
                                 Penempatan & Lokasi
                             </span>
-                            <div className="font-semibold text-neutral-900 dark:text-white">
+                            <div className="font-semibold text-[var(--ink)]">
                                 {asset.department?.name || 'Gudang Pusat / Bebas'}
                             </div>
                             <div className="text-neutral-500 text-[11px]">
@@ -337,7 +337,7 @@ export const AssetShow: React.FC = () => {
                             <span className="text-[10px] uppercase font-bold text-neutral-400 block mb-1">
                                 Pengadaan & PIC
                             </span>
-                            <div className="font-semibold text-neutral-900 dark:text-white">
+                            <div className="font-semibold text-[var(--ink)]">
                                 PIC: {asset.assigned_to || '-'}
                             </div>
                             <div className="text-neutral-500 text-[11px]">
@@ -347,14 +347,14 @@ export const AssetShow: React.FC = () => {
                     </div>
 
                     {/* Tab Navigation */}
-                    <div className="border-b border-neutral-200 dark:border-neutral-800 bg-neutral-50/50 dark:bg-neutral-900/30 px-4 flex items-center gap-4 text-xs font-semibold">
+                    <div className="border-b border-[var(--line)] bg-[var(--subtle)] px-4 flex items-center gap-4 text-xs font-semibold">
                         <button
                             type="button"
                             onClick={() => setActiveTab('depreciation')}
                             className={cn(
                                 'py-3 border-b-2 font-mono flex items-center gap-1.5 transition-colors',
                                 activeTab === 'depreciation'
-                                    ? 'border-neutral-900 dark:border-white text-neutral-900 dark:text-white font-bold'
+                                    ? 'border-neutral-900 dark:border-white text-[var(--ink)] font-bold'
                                     : 'border-transparent text-neutral-500 hover:text-neutral-900'
                             )}
                         >
@@ -368,7 +368,7 @@ export const AssetShow: React.FC = () => {
                             className={cn(
                                 'py-3 border-b-2 font-mono flex items-center gap-1.5 transition-colors',
                                 activeTab === 'maintenance'
-                                    ? 'border-neutral-900 dark:border-white text-neutral-900 dark:text-white font-bold'
+                                    ? 'border-neutral-900 dark:border-white text-[var(--ink)] font-bold'
                                     : 'border-transparent text-neutral-500 hover:text-neutral-900'
                             )}
                         >
@@ -382,7 +382,7 @@ export const AssetShow: React.FC = () => {
                             className={cn(
                                 'py-3 border-b-2 font-mono flex items-center gap-1.5 transition-colors',
                                 activeTab === 'transfers'
-                                    ? 'border-neutral-900 dark:border-white text-neutral-900 dark:text-white font-bold'
+                                    ? 'border-neutral-900 dark:border-white text-[var(--ink)] font-bold'
                                     : 'border-transparent text-neutral-500 hover:text-neutral-900'
                             )}
                         >
@@ -396,7 +396,7 @@ export const AssetShow: React.FC = () => {
                             className={cn(
                                 'py-3 border-b-2 font-mono flex items-center gap-1.5 transition-colors',
                                 activeTab === 'disposals'
-                                    ? 'border-neutral-900 dark:border-white text-neutral-900 dark:text-white font-bold'
+                                    ? 'border-neutral-900 dark:border-white text-[var(--ink)] font-bold'
                                     : 'border-transparent text-neutral-500 hover:text-neutral-900'
                             )}
                         >
@@ -431,13 +431,13 @@ export const AssetShow: React.FC = () => {
                                     {
                                         key: 'accumulated_depreciation',
                                         label: 'Akumulasi Penyusutan',
-                                        className: 'text-right font-mono text-xs text-neutral-600 dark:text-neutral-400',
+                                        className: 'text-right font-mono text-xs text-[var(--ink-2)]',
                                         render: (d) => formatCurrency(d.accumulated_depreciation),
                                     },
                                     {
                                         key: 'book_value',
                                         label: 'Nilai Buku Akhir',
-                                        className: 'text-right font-mono text-xs font-bold text-neutral-900 dark:text-white',
+                                        className: 'text-right font-mono text-xs font-bold text-[var(--ink)]',
                                         render: (d) => formatCurrency(d.book_value),
                                     },
                                     {
@@ -503,7 +503,7 @@ export const AssetShow: React.FC = () => {
                                                     <Button
                                                         variant="outline"
                                                         size="icon"
-                                                        className="size-7 rounded-none border border-neutral-200 dark:border-neutral-800 p-0 shadow-none"
+                                                        className="size-7 rounded-[5px] border border-[var(--line)] p-0 shadow-none"
                                                         title="Lihat Detail"
                                                     >
                                                         <Eye className="size-3.5" />
@@ -514,7 +514,7 @@ export const AssetShow: React.FC = () => {
                                                         <Button
                                                             variant="outline"
                                                             size="icon"
-                                                            className="size-7 rounded-none border border-neutral-200 dark:border-neutral-800 p-0 shadow-none"
+                                                            className="size-7 rounded-[5px] border border-[var(--line)] p-0 shadow-none"
                                                             title="Edit"
                                                         >
                                                             <Edit className="size-3.5" />
@@ -589,7 +589,7 @@ export const AssetShow: React.FC = () => {
                                                             variant="outline"
                                                             size="icon"
                                                             onClick={() => handleApproveTransfer(t.id)}
-                                                            className="size-7 rounded-none border border-emerald-300 text-emerald-700 hover:bg-emerald-50 dark:border-emerald-800 dark:text-emerald-400 dark:hover:bg-emerald-950/40 p-0 shadow-none"
+                                                            className="size-7 rounded-[5px] border border-emerald-300 text-emerald-700 hover:bg-emerald-50 dark:border-emerald-800 dark:text-emerald-400 dark:hover:bg-emerald-950/40 p-0 shadow-none"
                                                             title="Setujui Mutasi"
                                                         >
                                                             <CheckCircle className="size-3.5" />
@@ -599,7 +599,7 @@ export const AssetShow: React.FC = () => {
                                                             variant="outline"
                                                             size="icon"
                                                             onClick={() => handleRejectTransfer(t.id)}
-                                                            className="size-7 rounded-none border border-rose-300 text-rose-700 hover:bg-rose-50 dark:border-rose-800 dark:text-rose-400 dark:hover:bg-rose-950/40 p-0 shadow-none"
+                                                            className="size-7 rounded-[5px] border border-rose-300 text-rose-700 hover:bg-rose-50 dark:border-rose-800 dark:text-rose-400 dark:hover:bg-rose-950/40 p-0 shadow-none"
                                                             title="Tolak Mutasi"
                                                         >
                                                             <XCircle className="size-3.5" />
@@ -610,7 +610,7 @@ export const AssetShow: React.FC = () => {
                                                     <Button
                                                         variant="outline"
                                                         size="icon"
-                                                        className="size-7 rounded-none border border-neutral-200 dark:border-neutral-800 p-0 shadow-none"
+                                                        className="size-7 rounded-[5px] border border-[var(--line)] p-0 shadow-none"
                                                         title="Lihat Detail"
                                                     >
                                                         <Eye className="size-3.5" />
@@ -622,7 +622,7 @@ export const AssetShow: React.FC = () => {
                                                             <Button
                                                                 variant="outline"
                                                                 size="icon"
-                                                                className="size-7 rounded-none border border-neutral-200 dark:border-neutral-800 p-0 shadow-none"
+                                                                className="size-7 rounded-[5px] border border-[var(--line)] p-0 shadow-none"
                                                                 title="Edit"
                                                             >
                                                                 <Edit className="size-3.5" />
@@ -700,7 +700,7 @@ export const AssetShow: React.FC = () => {
                                                             variant="outline"
                                                             size="icon"
                                                             onClick={() => handleApproveDisposal(d.id)}
-                                                            className="size-7 rounded-none border border-emerald-300 text-emerald-700 hover:bg-emerald-50 dark:border-emerald-800 dark:text-emerald-400 dark:hover:bg-emerald-950/40 p-0 shadow-none"
+                                                            className="size-7 rounded-[5px] border border-emerald-300 text-emerald-700 hover:bg-emerald-50 dark:border-emerald-800 dark:text-emerald-400 dark:hover:bg-emerald-950/40 p-0 shadow-none"
                                                             title="Setujui Disposal"
                                                         >
                                                             <CheckCircle className="size-3.5" />
@@ -710,7 +710,7 @@ export const AssetShow: React.FC = () => {
                                                             variant="outline"
                                                             size="icon"
                                                             onClick={() => handleRejectDisposal(d.id)}
-                                                            className="size-7 rounded-none border border-rose-300 text-rose-700 hover:bg-rose-50 dark:border-rose-800 dark:text-rose-400 dark:hover:bg-rose-950/40 p-0 shadow-none"
+                                                            className="size-7 rounded-[5px] border border-rose-300 text-rose-700 hover:bg-rose-50 dark:border-rose-800 dark:text-rose-400 dark:hover:bg-rose-950/40 p-0 shadow-none"
                                                             title="Tolak Disposal"
                                                         >
                                                             <XCircle className="size-3.5" />
@@ -721,7 +721,7 @@ export const AssetShow: React.FC = () => {
                                                     <Button
                                                         variant="outline"
                                                         size="icon"
-                                                        className="size-7 rounded-none border border-neutral-200 dark:border-neutral-800 p-0 shadow-none"
+                                                        className="size-7 rounded-[5px] border border-[var(--line)] p-0 shadow-none"
                                                         title="Lihat Detail"
                                                     >
                                                         <Eye className="size-3.5" />

@@ -152,7 +152,7 @@ export function SearchableAccountSelect({
     return (
         <div ref={containerRef} className={cn("relative w-full", className)}>
             {label && (
-                <label className="text-[11px] font-semibold text-neutral-600 dark:text-neutral-400 uppercase tracking-wider block mb-1">
+                <label className="text-[11px] font-semibold text-[var(--ink-2)] uppercase tracking-wider block mb-1">
                     {label}
                 </label>
             )}
@@ -177,7 +177,7 @@ export function SearchableAccountSelect({
                     placeholder={placeholder}
                     disabled={disabled}
                     className={cn(
-                        "h-8 text-xs rounded-none border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-none font-mono pr-14",
+                        "h-8 text-xs rounded-[5px] border-[var(--line)] bg-[var(--canvas)] shadow-none font-mono pr-14",
                         error ? "border-rose-500" : "",
                         inputClassName
                     )}
@@ -210,7 +210,7 @@ export function SearchableAccountSelect({
             {open && !disabled && (
                 <div
                     ref={listRef}
-                    className="absolute z-50 left-0 top-full mt-1 w-full max-h-56 overflow-auto bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-none shadow-lg text-xs"
+                    className="absolute z-50 left-0 top-full mt-1 w-full max-h-56 overflow-auto bg-[var(--canvas)] border border-[var(--line)] rounded-[5px] shadow-lg text-xs"
                 >
                     {filteredAccounts.length === 0 ? (
                         <div className="px-3 py-2 text-neutral-400 font-mono text-center">
@@ -227,14 +227,14 @@ export function SearchableAccountSelect({
                                         handleSelect(account);
                                     }}
                                     className={cn(
-                                        "px-3 py-1.5 cursor-pointer border-b border-neutral-100 dark:border-neutral-900 last:border-b-0 flex items-center justify-between transition-colors",
-                                        "hover:bg-neutral-100/70 dark:hover:bg-neutral-900",
-                                        index === highlightedIndex && "bg-neutral-100 dark:bg-neutral-900",
+                                        "px-3 py-1.5 cursor-pointer border-b border-[var(--line)] last:border-b-0 flex items-center justify-between transition-colors",
+                                        "hover:bg-[var(--hover)]",
+                                        index === highlightedIndex && "bg-[var(--rail)]",
                                         isSelected && "bg-neutral-200/50 dark:bg-neutral-800/60 font-semibold"
                                     )}
                                 >
                                     <div>
-                                        <div className="font-mono text-neutral-900 dark:text-neutral-100">
+                                        <div className="font-mono text-[var(--ink)]">
                                             {account.kode_akun} - {account.nama_akun}
                                         </div>
                                         {account.jenis_akun && (
@@ -243,7 +243,7 @@ export function SearchableAccountSelect({
                                             </div>
                                         )}
                                     </div>
-                                    {isSelected && <Check className="size-3.5 text-neutral-900 dark:text-white shrink-0 ml-2" />}
+                                    {isSelected && <Check className="size-3.5 text-[var(--ink)] shrink-0 ml-2" />}
                                 </div>
                             );
                         })

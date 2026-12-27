@@ -147,17 +147,17 @@ export const LaporanAnalisisRasio: React.FC = () => {
         <AppLayout breadcrumbs={breadcrumbs}>
             <div className="w-full max-w-full space-y-4">
                 {/* Unified Single Container (Tanpa card di dalam card) */}
-                <div className="w-full border border-neutral-200 dark:border-neutral-800 rounded-none bg-white dark:bg-neutral-950 overflow-hidden shadow-none">
+                <div className="w-full border border-[var(--line)] rounded-[6px] bg-[var(--canvas)] overflow-hidden shadow-none">
 
                     {/* 1. Header Bar: Title & Back Button */}
-                    <div className="p-4 border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950">
+                    <div className="p-4 border-b border-[var(--line)] bg-[var(--canvas)]">
                         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                             <div className="flex items-center gap-3">
                                 <Button
                                     variant="outline"
                                     size="sm"
                                     onClick={() => navigate('/akuntansi/laporan-keuangan')}
-                                    className="h-8 w-8 p-0 rounded-none border border-neutral-300 dark:border-neutral-700 hover:bg-neutral-100 dark:hover:bg-neutral-800"
+                                    className="h-8 w-8 p-0 rounded-[5px] border border-neutral-300 dark:border-neutral-700 hover:bg-neutral-100 dark:hover:bg-neutral-800"
                                     title="Kembali ke Daftar Laporan"
                                 >
                                     <ArrowLeft className="size-4" />
@@ -168,7 +168,7 @@ export const LaporanAnalisisRasio: React.FC = () => {
                                 </div>
 
                                 <div>
-                                    <h1 className="text-sm font-bold tracking-tight text-neutral-900 dark:text-white uppercase font-mono">
+                                    <h1 className="text-sm font-bold tracking-tight text-[var(--ink)] uppercase font-mono">
                                         ANALISIS RASIO KEUANGAN (FINANCIAL RATIOS)
                                     </h1>
                                     <p className="text-[11px] text-neutral-500 font-mono">
@@ -178,7 +178,7 @@ export const LaporanAnalisisRasio: React.FC = () => {
                             </div>
 
                             <div className="flex items-center gap-2">
-                                <span className="text-[11px] font-mono px-2 py-0.5 border border-neutral-300 dark:border-neutral-700 bg-neutral-100 dark:bg-neutral-900 text-neutral-700 dark:text-neutral-300 uppercase">
+                                <span className="text-[11px] font-mono px-2 py-0.5 border border-neutral-300 dark:border-neutral-700 bg-[var(--rail)] text-[var(--ink-2)] uppercase">
                                     METRIK MANAJERIAL & AUDIT
                                 </span>
                             </div>
@@ -186,11 +186,11 @@ export const LaporanAnalisisRasio: React.FC = () => {
                     </div>
 
                     {/* 2. Shaded Parameter Filter Strip */}
-                    <div className="bg-neutral-50/70 dark:bg-neutral-900/40 px-4 py-2.5 border-b border-neutral-200 dark:border-neutral-800 flex flex-wrap items-center justify-between gap-4">
+                    <div className="bg-neutral-50/70 dark:bg-neutral-900/40 px-4 py-2.5 border-b border-[var(--line)] flex flex-wrap items-center justify-between gap-4">
                         <div className="flex flex-wrap items-center gap-4">
                             {/* Rentang Tanggal */}
                             <div className="flex items-center gap-2">
-                                <span className="text-xs font-semibold text-neutral-700 dark:text-neutral-300 font-mono whitespace-nowrap">
+                                <span className="text-xs font-semibold text-[var(--ink-2)] font-mono whitespace-nowrap">
                                     <Calendar className="size-3.5 inline mr-1 text-neutral-400" />
                                     Rentang:
                                 </span>
@@ -198,26 +198,26 @@ export const LaporanAnalisisRasio: React.FC = () => {
                                     type="date"
                                     value={startDate}
                                     onChange={(e) => setStartDate(e.target.value)}
-                                    className="h-8 w-36 text-xs rounded-none border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-950 font-mono"
+                                    className="h-8 w-36 text-xs rounded-[5px] border-neutral-300 dark:border-neutral-700 bg-[var(--canvas)] font-mono"
                                 />
                                 <span className="text-[11px] font-mono text-neutral-400">s/d</span>
                                 <Input
                                     type="date"
                                     value={endDate}
                                     onChange={(e) => setEndDate(e.target.value)}
-                                    className="h-8 w-36 text-xs rounded-none border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-950 font-mono"
+                                    className="h-8 w-36 text-xs rounded-[5px] border-neutral-300 dark:border-neutral-700 bg-[var(--canvas)] font-mono"
                                 />
                             </div>
 
                             {/* Toggle Jurnal Penyesuaian */}
                             <div className="flex items-center gap-2 pl-3 border-l border-neutral-300 dark:border-neutral-700">
-                                <label className="flex items-center gap-2 text-xs text-neutral-700 dark:text-neutral-300 font-medium cursor-pointer select-none">
+                                <label className="flex items-center gap-2 text-xs text-[var(--ink-2)] font-medium cursor-pointer select-none">
                                     <input
                                         type="checkbox"
                                         id="ajp-toggle"
                                         checked={includePenyesuaian}
                                         onChange={(e) => setIncludePenyesuaian(e.target.checked)}
-                                        className="rounded-none border-neutral-300 dark:border-neutral-700 text-neutral-900 focus:ring-0 size-3.5"
+                                        className="rounded-[5px] border-neutral-300 dark:border-neutral-700 text-neutral-900 focus:ring-0 size-3.5"
                                     />
                                     <span>Sertakan Penyesuaian (AJP)</span>
                                 </label>
@@ -230,7 +230,7 @@ export const LaporanAnalisisRasio: React.FC = () => {
                                 size="sm"
                                 onClick={fetchData}
                                 disabled={loading}
-                                className="h-8 text-xs font-semibold rounded-none bg-neutral-900 hover:bg-neutral-800 text-white dark:bg-neutral-100 dark:hover:bg-neutral-200 dark:text-neutral-900 gap-1.5 px-3"
+                                className="h-8 text-xs font-semibold rounded-[5px] bg-neutral-900 hover:bg-neutral-800 text-white dark:bg-neutral-100 dark:hover:bg-neutral-200 dark:text-neutral-900 gap-1.5 px-3"
                             >
                                 <RefreshCw className={cn('size-3.5', loading && 'animate-spin')} />
                                 <span>Segarkan</span>
@@ -239,13 +239,13 @@ export const LaporanAnalisisRasio: React.FC = () => {
                     </div>
 
                     {/* 3. Strip Ringkasan Saldo Pokok (KPI Strip Terintegrasi) */}
-                    <div className="p-4 border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950">
+                    <div className="p-4 border-b border-[var(--line)] bg-[var(--canvas)]">
                         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-                            <div className="p-3 border border-neutral-200 dark:border-neutral-800 bg-neutral-50/50 dark:bg-neutral-900/40">
+                            <div className="p-3 border border-[var(--line)] bg-neutral-50/50 dark:bg-neutral-900/40">
                                 <div className="text-[11px] font-semibold uppercase tracking-wider text-neutral-500 font-mono mb-1">
                                     Total Aset Lancar
                                 </div>
-                                <div className="text-sm font-bold font-mono text-neutral-900 dark:text-white">
+                                <div className="text-sm font-bold font-mono text-[var(--ink)]">
                                     {formatRupiah(data?.total_aset_lancar)}
                                 </div>
                                 <div className="text-[11px] text-neutral-400 font-mono mt-0.5">
@@ -253,11 +253,11 @@ export const LaporanAnalisisRasio: React.FC = () => {
                                 </div>
                             </div>
 
-                            <div className="p-3 border border-neutral-200 dark:border-neutral-800 bg-neutral-50/50 dark:bg-neutral-900/40">
+                            <div className="p-3 border border-[var(--line)] bg-neutral-50/50 dark:bg-neutral-900/40">
                                 <div className="text-[11px] font-semibold uppercase tracking-wider text-neutral-500 font-mono mb-1">
                                     Kewajiban Lancar
                                 </div>
-                                <div className="text-sm font-bold font-mono text-neutral-900 dark:text-white">
+                                <div className="text-sm font-bold font-mono text-[var(--ink)]">
                                     {formatRupiah(data?.total_kewajiban_lancar)}
                                 </div>
                                 <div className="text-[11px] text-neutral-400 font-mono mt-0.5">
@@ -265,7 +265,7 @@ export const LaporanAnalisisRasio: React.FC = () => {
                                 </div>
                             </div>
 
-                            <div className="p-3 border border-neutral-200 dark:border-neutral-800 bg-neutral-50/50 dark:bg-neutral-900/40">
+                            <div className="p-3 border border-[var(--line)] bg-neutral-50/50 dark:bg-neutral-900/40">
                                 <div className="text-[11px] font-semibold uppercase tracking-wider text-neutral-500 font-mono mb-1">
                                     Modal Kerja (NWC)
                                 </div>
@@ -280,11 +280,11 @@ export const LaporanAnalisisRasio: React.FC = () => {
                                 </div>
                             </div>
 
-                            <div className="p-3 border border-neutral-200 dark:border-neutral-800 bg-neutral-50/50 dark:bg-neutral-900/40">
+                            <div className="p-3 border border-[var(--line)] bg-neutral-50/50 dark:bg-neutral-900/40">
                                 <div className="text-[11px] font-semibold uppercase tracking-wider text-neutral-500 font-mono mb-1">
                                     Total Kewajiban
                                 </div>
-                                <div className="text-sm font-bold font-mono text-neutral-900 dark:text-white">
+                                <div className="text-sm font-bold font-mono text-[var(--ink)]">
                                     {formatRupiah(data?.total_kewajiban)}
                                 </div>
                                 <div className="text-[11px] text-neutral-400 font-mono mt-0.5">
@@ -292,11 +292,11 @@ export const LaporanAnalisisRasio: React.FC = () => {
                                 </div>
                             </div>
 
-                            <div className="p-3 border border-neutral-200 dark:border-neutral-800 bg-neutral-50/50 dark:bg-neutral-900/40">
+                            <div className="p-3 border border-[var(--line)] bg-neutral-50/50 dark:bg-neutral-900/40">
                                 <div className="text-[11px] font-semibold uppercase tracking-wider text-neutral-500 font-mono mb-1">
                                     Total Ekuitas
                                 </div>
-                                <div className="text-sm font-bold font-mono text-neutral-900 dark:text-white">
+                                <div className="text-sm font-bold font-mono text-[var(--ink)]">
                                     {formatRupiah(data?.total_ekuitas)}
                                 </div>
                                 <div className="text-[11px] text-neutral-400 font-mono mt-0.5">
@@ -310,7 +310,7 @@ export const LaporanAnalisisRasio: React.FC = () => {
                     <div className="overflow-x-auto">
                         <table className="w-full text-left text-sm border-collapse">
                             <thead>
-                                <tr className="border-b border-neutral-200 dark:border-neutral-800 bg-neutral-100/75 dark:bg-neutral-900/75 text-[11px] font-bold text-neutral-600 dark:text-neutral-400 uppercase tracking-wider">
+                                <tr className="border-b border-[var(--line)] bg-neutral-100/75 dark:bg-neutral-900/75 text-[11px] font-bold text-[var(--ink-2)] uppercase tracking-wider">
                                     <th className="py-3 px-4 w-60">Indikator Rasio</th>
                                     <th className="py-3 px-4 w-80">Rumus / Formula</th>
                                     <th className="py-3 px-4 text-center w-40">Nilai Rasio</th>
@@ -318,10 +318,10 @@ export const LaporanAnalisisRasio: React.FC = () => {
                                     <th className="py-3 px-4">Skala Acuan & Benchmark Standar</th>
                                 </tr>
                             </thead>
-                            <tbody className="divide-y divide-neutral-100 dark:divide-neutral-900">
+                            <tbody className="divide-y divide-[var(--line)]">
                                 {/* SECTION 1: LIKUIDITAS */}
-                                <tr className="bg-neutral-50/80 dark:bg-neutral-900/50 font-bold border-y border-neutral-200 dark:border-neutral-800">
-                                    <td colSpan={5} className="py-2.5 px-4 text-xs tracking-wider uppercase font-mono text-neutral-900 dark:text-neutral-100">
+                                <tr className="bg-neutral-50/80 dark:bg-neutral-900/50 font-bold border-y border-[var(--line)]">
+                                    <td colSpan={5} className="py-2.5 px-4 text-xs tracking-wider uppercase font-mono text-[var(--ink)]">
                                         <div className="flex items-center gap-2">
                                             <DollarSign className="size-4 text-emerald-600 dark:text-emerald-400" />
                                             <span>1. Rasio Likuiditas (Liquidity Ratios)</span>
@@ -335,21 +335,21 @@ export const LaporanAnalisisRasio: React.FC = () => {
                                 {/* Current Ratio */}
                                 <tr className="hover:bg-neutral-50/60 dark:hover:bg-neutral-900/40 transition">
                                     <td className="py-3 px-4">
-                                        <div className="font-semibold text-neutral-900 dark:text-neutral-100">Current Ratio</div>
+                                        <div className="font-semibold text-[var(--ink)]">Current Ratio</div>
                                         <div className="text-[11px] text-neutral-400 font-mono">Rasio Lancar</div>
                                     </td>
-                                    <td className="py-3 px-4 font-mono text-xs text-neutral-700 dark:text-neutral-300">
+                                    <td className="py-3 px-4 font-mono text-xs text-[var(--ink-2)]">
                                         Total Aset Lancar / Total Kewajiban Lancar
                                     </td>
-                                    <td className="py-3 px-4 text-center font-mono font-extrabold text-base text-neutral-900 dark:text-neutral-100">
+                                    <td className="py-3 px-4 text-center font-mono font-extrabold text-base text-[var(--ink)]">
                                         {formatRatio(currentRatio)}x
                                     </td>
                                     <td className="py-3 px-4 text-center">
-                                        <Badge variant="outline" className={cn('text-[11px] font-mono rounded-none', curStatus.color)}>
+                                        <Badge variant="outline" className={cn('text-[11px] font-mono rounded-[5px]', curStatus.color)}>
                                             {curStatus.label}
                                         </Badge>
                                     </td>
-                                    <td className="py-3 px-4 font-mono text-xs text-neutral-600 dark:text-neutral-400">
+                                    <td className="py-3 px-4 font-mono text-xs text-[var(--ink-2)]">
                                         <span className="text-emerald-700 dark:text-emerald-400 font-semibold">≥ 2.0x (Sangat Baik)</span>
                                         {'  |  '}
                                         <span className="text-blue-700 dark:text-blue-400">1.0x - 2.0x (Baik)</span>
@@ -361,21 +361,21 @@ export const LaporanAnalisisRasio: React.FC = () => {
                                 {/* Quick Ratio */}
                                 <tr className="hover:bg-neutral-50/60 dark:hover:bg-neutral-900/40 transition">
                                     <td className="py-3 px-4">
-                                        <div className="font-semibold text-neutral-900 dark:text-neutral-100">Quick Ratio</div>
+                                        <div className="font-semibold text-[var(--ink)]">Quick Ratio</div>
                                         <div className="text-[11px] text-neutral-400 font-mono">Acid-Test Ratio (Rasio Cepat)</div>
                                     </td>
-                                    <td className="py-3 px-4 font-mono text-xs text-neutral-700 dark:text-neutral-300">
+                                    <td className="py-3 px-4 font-mono text-xs text-[var(--ink-2)]">
                                         (Aset Lancar - Persediaan) / Kewajiban Lancar
                                     </td>
-                                    <td className="py-3 px-4 text-center font-mono font-extrabold text-base text-neutral-900 dark:text-neutral-100">
+                                    <td className="py-3 px-4 text-center font-mono font-extrabold text-base text-[var(--ink)]">
                                         {formatRatio(quickRatio)}x
                                     </td>
                                     <td className="py-3 px-4 text-center">
-                                        <Badge variant="outline" className={cn('text-[11px] font-mono rounded-none', qStatus.color)}>
+                                        <Badge variant="outline" className={cn('text-[11px] font-mono rounded-[5px]', qStatus.color)}>
                                             {qStatus.label}
                                         </Badge>
                                     </td>
-                                    <td className="py-3 px-4 font-mono text-xs text-neutral-600 dark:text-neutral-400">
+                                    <td className="py-3 px-4 font-mono text-xs text-[var(--ink-2)]">
                                         <span className="text-emerald-700 dark:text-emerald-400 font-semibold">≥ 1.0x (Baik)</span>
                                         {'  |  '}
                                         <span className="text-blue-700 dark:text-blue-400">0.5x - 1.0x (Cukup)</span>
@@ -387,21 +387,21 @@ export const LaporanAnalisisRasio: React.FC = () => {
                                 {/* Cash Ratio */}
                                 <tr className="hover:bg-neutral-50/60 dark:hover:bg-neutral-900/40 transition">
                                     <td className="py-3 px-4">
-                                        <div className="font-semibold text-neutral-900 dark:text-neutral-100">Cash Ratio</div>
+                                        <div className="font-semibold text-[var(--ink)]">Cash Ratio</div>
                                         <div className="text-[11px] text-neutral-400 font-mono">Rasio Kas & Setara Kas</div>
                                     </td>
-                                    <td className="py-3 px-4 font-mono text-xs text-neutral-700 dark:text-neutral-300">
+                                    <td className="py-3 px-4 font-mono text-xs text-[var(--ink-2)]">
                                         Total Saldo Kas & Bank / Kewajiban Lancar
                                     </td>
-                                    <td className="py-3 px-4 text-center font-mono font-extrabold text-base text-neutral-900 dark:text-neutral-100">
+                                    <td className="py-3 px-4 text-center font-mono font-extrabold text-base text-[var(--ink)]">
                                         {formatRatio(cashRatio)}x
                                     </td>
                                     <td className="py-3 px-4 text-center">
-                                        <Badge variant="outline" className={cn('text-[11px] font-mono rounded-none', cStatus.color)}>
+                                        <Badge variant="outline" className={cn('text-[11px] font-mono rounded-[5px]', cStatus.color)}>
                                             {cStatus.label}
                                         </Badge>
                                     </td>
-                                    <td className="py-3 px-4 font-mono text-xs text-neutral-600 dark:text-neutral-400">
+                                    <td className="py-3 px-4 font-mono text-xs text-[var(--ink-2)]">
                                         <span className="text-emerald-700 dark:text-emerald-400 font-semibold">≥ 0.5x (Sangat Likuid)</span>
                                         {'  |  '}
                                         <span className="text-blue-700 dark:text-blue-400">0.2x - 0.5x (Memadai)</span>
@@ -411,8 +411,8 @@ export const LaporanAnalisisRasio: React.FC = () => {
                                 </tr>
 
                                 {/* SECTION 2: SOLVABILITAS */}
-                                <tr className="bg-neutral-50/80 dark:bg-neutral-900/50 font-bold border-y border-neutral-200 dark:border-neutral-800">
-                                    <td colSpan={5} className="py-2.5 px-4 text-xs tracking-wider uppercase font-mono text-neutral-900 dark:text-neutral-100">
+                                <tr className="bg-neutral-50/80 dark:bg-neutral-900/50 font-bold border-y border-[var(--line)]">
+                                    <td colSpan={5} className="py-2.5 px-4 text-xs tracking-wider uppercase font-mono text-[var(--ink)]">
                                         <div className="flex items-center gap-2">
                                             <Activity className="size-4 text-purple-600 dark:text-purple-400" />
                                             <span>2. Rasio Solvabilitas & Struktur Permodalan (Solvency / Leverage)</span>
@@ -426,21 +426,21 @@ export const LaporanAnalisisRasio: React.FC = () => {
                                 {/* Debt to Asset Ratio (DAR) */}
                                 <tr className="hover:bg-neutral-50/60 dark:hover:bg-neutral-900/40 transition">
                                     <td className="py-3 px-4">
-                                        <div className="font-semibold text-neutral-900 dark:text-neutral-100">Debt to Asset Ratio (DAR)</div>
+                                        <div className="font-semibold text-[var(--ink)]">Debt to Asset Ratio (DAR)</div>
                                         <div className="text-[11px] text-neutral-400 font-mono">Rasio Utang Terhadap Aset</div>
                                     </td>
-                                    <td className="py-3 px-4 font-mono text-xs text-neutral-700 dark:text-neutral-300">
+                                    <td className="py-3 px-4 font-mono text-xs text-[var(--ink-2)]">
                                         Total Seluruh Kewajiban / Total Seluruh Aset
                                     </td>
                                     <td className="py-3 px-4 text-center font-mono font-extrabold text-base text-purple-700 dark:text-purple-400">
                                         {formatPercent(debtToAsset)}
                                     </td>
                                     <td className="py-3 px-4 text-center">
-                                        <Badge variant="outline" className={cn('text-[11px] font-mono rounded-none', dtaStatus.color)}>
+                                        <Badge variant="outline" className={cn('text-[11px] font-mono rounded-[5px]', dtaStatus.color)}>
                                             {dtaStatus.label}
                                         </Badge>
                                     </td>
-                                    <td className="py-3 px-4 font-mono text-xs text-neutral-600 dark:text-neutral-400">
+                                    <td className="py-3 px-4 font-mono text-xs text-[var(--ink-2)]">
                                         <span className="text-emerald-700 dark:text-emerald-400 font-semibold">&lt; 50% (Aman / Konservatif)</span>
                                         {'  |  '}
                                         <span className="text-blue-700 dark:text-blue-400">50% - 70% (Moderat)</span>
@@ -452,21 +452,21 @@ export const LaporanAnalisisRasio: React.FC = () => {
                                 {/* Debt to Equity Ratio (DER) */}
                                 <tr className="hover:bg-neutral-50/60 dark:hover:bg-neutral-900/40 transition">
                                     <td className="py-3 px-4">
-                                        <div className="font-semibold text-neutral-900 dark:text-neutral-100">Debt to Equity Ratio (DER)</div>
+                                        <div className="font-semibold text-[var(--ink)]">Debt to Equity Ratio (DER)</div>
                                         <div className="text-[11px] text-neutral-400 font-mono">Rasio Utang Terhadap Modal</div>
                                     </td>
-                                    <td className="py-3 px-4 font-mono text-xs text-neutral-700 dark:text-neutral-300">
+                                    <td className="py-3 px-4 font-mono text-xs text-[var(--ink-2)]">
                                         Total Seluruh Kewajiban / Total Ekuitas Modal
                                     </td>
                                     <td className="py-3 px-4 text-center font-mono font-extrabold text-base text-purple-700 dark:text-purple-400">
                                         {formatPercent(debtToEquity)}
                                     </td>
                                     <td className="py-3 px-4 text-center">
-                                        <Badge variant="outline" className={cn('text-[11px] font-mono rounded-none', dteStatus.color)}>
+                                        <Badge variant="outline" className={cn('text-[11px] font-mono rounded-[5px]', dteStatus.color)}>
                                             {dteStatus.label}
                                         </Badge>
                                     </td>
-                                    <td className="py-3 px-4 font-mono text-xs text-neutral-600 dark:text-neutral-400">
+                                    <td className="py-3 px-4 font-mono text-xs text-[var(--ink-2)]">
                                         <span className="text-emerald-700 dark:text-emerald-400 font-semibold">&lt; 100% (Sehat / Rendah Risiko)</span>
                                         {'  |  '}
                                         <span className="text-blue-700 dark:text-blue-400">100% - 200% (Terkendali)</span>
@@ -479,10 +479,10 @@ export const LaporanAnalisisRasio: React.FC = () => {
                     </div>
 
                     {/* 5. Catatan Kaki Analisis Manajerial & Audit */}
-                    <div className="p-3.5 border-t border-neutral-200 dark:border-neutral-800 bg-neutral-50/50 dark:bg-neutral-900/30 flex items-start gap-2.5">
+                    <div className="p-3.5 border-t border-[var(--line)] bg-[var(--subtle)] flex items-start gap-2.5">
                         <Info className="size-4 text-neutral-500 shrink-0 mt-0.5" />
-                        <div className="text-[11px] text-neutral-600 dark:text-neutral-400 leading-relaxed font-sans">
-                            <span className="font-semibold text-neutral-900 dark:text-neutral-100">Catatan Interpretasi:</span>{' '}
+                        <div className="text-[11px] text-[var(--ink-2)] leading-relaxed font-sans">
+                            <span className="font-semibold text-[var(--ink)]">Catatan Interpretasi:</span>{' '}
                             Seluruh angka rasio keuangan dikalkulasikan secara otomatis dari buku besar akun riil dan laba berjalan hingga tanggal posisi yang dipilih.
                             Angka benchmark di atas mengacu pada standar umum akuntansi manajemen dan dapat disesuaikan dengan regulasi sektor industri entitas.
                         </div>

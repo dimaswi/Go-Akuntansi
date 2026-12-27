@@ -117,15 +117,15 @@ export default function BankAccountIndex() {
         <AppLayout breadcrumbs={breadcrumbs}>
             <div className="w-full max-w-full">
                 {/* Satu Kontainer Card Utuh (Single Unified Card Container) */}
-                <div className="w-full border border-neutral-200 dark:border-neutral-800 rounded-none bg-white dark:bg-neutral-950 overflow-hidden shadow-none">
+                <div className="w-full border border-[var(--line)] rounded-[6px] bg-[var(--canvas)] overflow-hidden shadow-none">
                     {/* 1. Header Bar: Title on Left, Action Buttons on Right */}
-                    <div className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950">
+                    <div className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--line)] bg-[var(--canvas)]">
                         <div className="flex items-center gap-2.5">
-                            <div className="size-8 bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 flex items-center justify-center font-bold text-sm shrink-0">
+                            <div className="size-8 rounded-[6px] bg-[var(--wa-tint)] text-[var(--wa)] border border-[var(--wa)]/15 flex items-center justify-center font-bold text-sm shrink-0">
                                 <Building2 className="size-4" />
                             </div>
                             <div>
-                                <h1 className="text-sm font-bold uppercase tracking-tight text-neutral-900 dark:text-white">
+                                <h1 className="text-sm font-bold uppercase tracking-tight text-[var(--ink)]">
                                     Rekening Bank (Bank Accounts)
                                 </h1>
                                 <p className="text-[11px] text-neutral-500 font-mono flex items-center gap-1.5">
@@ -147,7 +147,7 @@ export default function BankAccountIndex() {
                                     variant="ghost"
                                     size="sm"
                                     onClick={handleReset}
-                                    className="h-8 text-xs text-neutral-500 hover:text-neutral-900 dark:hover:text-neutral-100 gap-1 px-2.5 rounded-none"
+                                    className="h-8 text-xs text-neutral-500 hover:text-neutral-900 dark:hover:text-neutral-100 gap-1 px-2.5 rounded-[5px]"
                                     title="Reset semua filter ke default"
                                 >
                                     <RotateCcw className="size-3.5" />
@@ -161,7 +161,7 @@ export default function BankAccountIndex() {
                                 size="sm"
                                 onClick={() => fetchAccounts()}
                                 disabled={loading}
-                                className="h-8 rounded-none border border-neutral-200 dark:border-neutral-800 text-xs px-2.5 shadow-none"
+                                className="h-8 rounded-[5px] border border-[var(--line)] text-xs px-2.5 shadow-none"
                                 title="Segarkan Data"
                             >
                                 <RefreshCw className={cn('size-3.5', loading && 'animate-spin')} />
@@ -170,7 +170,7 @@ export default function BankAccountIndex() {
                             <Can permission="kas.bank-account.create">
                                 <Button
                                     size="sm"
-                                    className="bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 hover:bg-neutral-800 rounded-none h-8 px-3 text-xs font-semibold gap-1.5 shadow-none"
+                                    className="bg-[var(--wa)] text-white hover:bg-[var(--wa-hover)] rounded-[5px] h-8 px-3 text-xs font-semibold gap-1.5 shadow-none"
                                     onClick={() => navigate('/kas/bank-accounts/create')}
                                 >
                                     <Plus className="size-3.5" />
@@ -181,11 +181,11 @@ export default function BankAccountIndex() {
                     </div>
 
                     {/* 2. Shaded Filter Strip */}
-                    <div className="border-b border-neutral-200 dark:border-neutral-800 bg-neutral-50/70 dark:bg-neutral-900/40 px-4 py-2.5">
+                    <div className="border-b border-[var(--line)] bg-neutral-50/70 dark:bg-neutral-900/40 px-4 py-2.5">
                         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                             {/* Search */}
                             <div>
-                                <label className="text-xs font-semibold text-neutral-700 dark:text-neutral-300 uppercase tracking-wider block mb-1">
+                                <label className="text-xs font-semibold text-[var(--ink-2)] uppercase tracking-wider block mb-1">
                                     Cari Bank / No. Rekening / Nama
                                 </label>
                                 <div className="relative">
@@ -195,20 +195,20 @@ export default function BankAccountIndex() {
                                         placeholder="Cari nama bank, no rekening..."
                                         value={searchTerm}
                                         onChange={(e) => setSearchTerm(e.target.value)}
-                                        className="h-8 pl-8 text-xs rounded-none border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-none font-mono"
+                                        className="h-8 pl-8 text-xs rounded-[5px] border-[var(--line)] bg-[var(--canvas)] shadow-none font-mono"
                                     />
                                 </div>
                             </div>
 
                             {/* Jenis Rekening */}
                             <div>
-                                <label className="text-xs font-semibold text-neutral-700 dark:text-neutral-300 uppercase tracking-wider block mb-1">
+                                <label className="text-xs font-semibold text-[var(--ink-2)] uppercase tracking-wider block mb-1">
                                     Jenis Rekening
                                 </label>
                                 <NativeSearchableSelect
                                     value={jenisFilter}
                                     onChange={(e) => setJenisFilter(e.target.value)}
-                                    className="h-8 w-full border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 px-2.5 text-xs text-neutral-900 dark:text-neutral-100 rounded-none shadow-none outline-none cursor-pointer font-medium"
+                                    className="h-8 w-full border border-[var(--line)] bg-[var(--canvas)] px-2.5 text-xs text-[var(--ink)] rounded-[5px] shadow-none outline-none cursor-pointer font-medium"
                                 >
                                     <option value="all">Semua Jenis</option>
                                     <option value="tabungan">Tabungan (Savings)</option>
@@ -220,13 +220,13 @@ export default function BankAccountIndex() {
 
                             {/* Status */}
                             <div>
-                                <label className="text-xs font-semibold text-neutral-700 dark:text-neutral-300 uppercase tracking-wider block mb-1">
+                                <label className="text-xs font-semibold text-[var(--ink-2)] uppercase tracking-wider block mb-1">
                                     Status Rekening
                                 </label>
                                 <NativeSearchableSelect
                                     value={statusFilter}
                                     onChange={(e) => setStatusFilter(e.target.value)}
-                                    className="h-8 w-full border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 px-2.5 text-xs text-neutral-900 dark:text-neutral-100 rounded-none shadow-none outline-none cursor-pointer font-medium"
+                                    className="h-8 w-full border border-[var(--line)] bg-[var(--canvas)] px-2.5 text-xs text-[var(--ink)] rounded-[5px] shadow-none outline-none cursor-pointer font-medium"
                                 >
                                     <option value="all">Semua Status</option>
                                     <option value="aktif">Aktif</option>
@@ -237,28 +237,28 @@ export default function BankAccountIndex() {
                     </div>
 
                     {/* 3. Strip Ringkasan Rekening Bank (Flat Divided Strip like Buku Besar - No Floating Nested Cards) */}
-                    <div className="grid grid-cols-2 md:grid-cols-4 border-b border-neutral-200 dark:border-neutral-800 divide-x divide-neutral-200 dark:divide-neutral-800 bg-neutral-50/40 dark:bg-neutral-900/30 text-xs font-mono">
+                    <div className="grid grid-cols-2 md:grid-cols-4 border-b border-[var(--line)] divide-x divide-[var(--line)] bg-[var(--subtle)] text-xs font-mono">
                         <div className="px-4 py-2.5">
-                            <span className="text-xs uppercase font-semibold text-neutral-500 dark:text-neutral-400 block">Total Saldo Bank</span>
-                            <span className="text-sm font-bold text-neutral-900 dark:text-neutral-100 block mt-0.5">
+                            <span className="text-xs uppercase font-semibold text-[var(--ink-3)] block">Total Saldo Bank</span>
+                            <span className="text-sm font-bold text-[var(--ink)] block mt-0.5">
                                 {formatRupiah(totalSaldoBerjalan)}
                             </span>
                         </div>
                         <div className="px-4 py-2.5">
-                            <span className="text-xs uppercase font-semibold text-neutral-500 dark:text-neutral-400 block">Rekening Aktif</span>
+                            <span className="text-xs uppercase font-semibold text-[var(--ink-3)] block">Rekening Aktif</span>
                             <span className="text-sm font-bold text-emerald-700 dark:text-emerald-400 block mt-0.5">
                                 {totalAktif} Rekening
                             </span>
                         </div>
                         <div className="px-4 py-2.5">
-                            <span className="text-xs uppercase font-semibold text-neutral-500 dark:text-neutral-400 block">Rekening Non-Aktif</span>
+                            <span className="text-xs uppercase font-semibold text-[var(--ink-3)] block">Rekening Non-Aktif</span>
                             <span className="text-sm font-bold text-neutral-500 block mt-0.5">
                                 {accounts.length - totalAktif} Rekening
                             </span>
                         </div>
                         <div className="px-4 py-2.5">
-                            <span className="text-xs uppercase font-semibold text-neutral-500 dark:text-neutral-400 block">Total Rekening</span>
-                            <span className="text-sm font-bold text-neutral-900 dark:text-neutral-100 block mt-0.5">
+                            <span className="text-xs uppercase font-semibold text-[var(--ink-3)] block">Total Rekening</span>
+                            <span className="text-sm font-bold text-[var(--ink)] block mt-0.5">
                                 {accounts.length} Akun Bank
                             </span>
                         </div>
@@ -268,7 +268,7 @@ export default function BankAccountIndex() {
                     <div className="overflow-x-auto">
                         <table className="w-full text-xs border-collapse">
                             <thead>
-                                <tr className="border-b border-neutral-200 dark:border-neutral-800 bg-neutral-100/70 dark:bg-neutral-900/80 text-xs font-bold text-neutral-700 dark:text-neutral-300 uppercase tracking-wider">
+                                <tr className="border-b border-[var(--line)] bg-neutral-100/70 dark:bg-neutral-900/80 text-xs font-bold text-[var(--ink-2)] uppercase tracking-wider">
                                     <th className="py-2.5 px-3 text-left w-10 whitespace-nowrap">No</th>
                                     <th className="py-2.5 px-3 text-left w-36 whitespace-nowrap">Kode Rekening</th>
                                     <th className="py-2.5 px-3 text-left w-44">Bank & Cabang</th>
@@ -281,7 +281,7 @@ export default function BankAccountIndex() {
                                     <th className="py-2.5 px-3 text-right w-32 whitespace-nowrap">Aksi</th>
                                 </tr>
                             </thead>
-                            <tbody className={cn("divide-y divide-neutral-100 dark:divide-neutral-900 transition-opacity duration-150", loading && "opacity-50 pointer-events-none")}>
+                            <tbody className={cn("divide-y divide-[var(--line)] transition-opacity duration-150", loading && "opacity-50 pointer-events-none")}>
                                 {loading && accounts.length === 0 ? (
                                     <tr>
                                         <td colSpan={10} className="py-8 text-center text-neutral-500 text-xs">
@@ -306,12 +306,12 @@ export default function BankAccountIndex() {
                                                 {(currentPage - 1) * perPage + idx + 1}
                                             </td>
                                             <td className="py-1.5 px-3 whitespace-nowrap">
-                                                <span className="font-mono text-xs font-bold px-1.5 py-0.5 bg-neutral-100 text-neutral-800 dark:bg-neutral-800 dark:text-neutral-200 border border-neutral-300 dark:border-neutral-700 rounded-none inline-block">
+                                                <span className="font-mono text-xs font-bold px-1.5 py-0.5 bg-neutral-100 text-neutral-800 dark:bg-neutral-800 dark:text-neutral-200 border border-neutral-300 dark:border-neutral-700 rounded-[5px] inline-block">
                                                     {acc.kode_rekening || '-'}
                                                 </span>
                                             </td>
                                             <td className="py-1.5 px-3 max-w-[180px]">
-                                                <div className="font-semibold text-neutral-900 dark:text-neutral-100 text-xs truncate">
+                                                <div className="font-semibold text-[var(--ink)] text-xs truncate">
                                                     {acc.nama_bank}
                                                 </div>
                                                 <div className="text-[11px] text-neutral-500 leading-none truncate">
@@ -319,7 +319,7 @@ export default function BankAccountIndex() {
                                                 </div>
                                             </td>
                                             <td className="py-1.5 px-3 max-w-[180px]">
-                                                <div className="font-medium text-neutral-900 dark:text-neutral-100 text-xs truncate">
+                                                <div className="font-medium text-[var(--ink)] text-xs truncate">
                                                     {acc.nama_rekening}
                                                 </div>
                                                 <div className="text-[11px] text-neutral-500 font-mono leading-none truncate">
@@ -329,7 +329,7 @@ export default function BankAccountIndex() {
                                             <td className="py-1.5 px-3 text-center whitespace-nowrap">
                                                 <span
                                                     className={cn(
-                                                        'inline-block px-1.5 py-0.5 rounded-none text-[11px] font-semibold uppercase tracking-wider border whitespace-nowrap',
+                                                        'inline-block px-1.5 py-0.5 rounded-[5px] text-[11px] font-semibold uppercase tracking-wider border whitespace-nowrap',
                                                         acc.jenis_rekening === 'giro'
                                                             ? 'bg-blue-50 text-blue-700 border-blue-300 dark:bg-blue-950/40 dark:text-blue-300 dark:border-blue-800'
                                                             : acc.jenis_rekening === 'deposito'
@@ -340,14 +340,14 @@ export default function BankAccountIndex() {
                                                     {acc.jenis_rekening}
                                                 </span>
                                             </td>
-                                            <td className="py-1.5 px-3 text-xs font-mono text-neutral-600 dark:text-neutral-400 max-w-xs truncate">
+                                            <td className="py-1.5 px-3 text-xs font-mono text-[var(--ink-2)] max-w-xs truncate">
                                                 {acc.daftar_akun ? (
                                                     <span title={`${acc.daftar_akun.kode_akun} - ${acc.daftar_akun.nama_akun}`}>{acc.daftar_akun.kode_akun} - {acc.daftar_akun.nama_akun}</span>
                                                 ) : (
                                                     <span className="italic text-neutral-400">-</span>
                                                 )}
                                             </td>
-                                            <td className="py-1.5 px-3 text-right font-mono text-xs tabular-nums text-neutral-600 dark:text-neutral-400 whitespace-nowrap">
+                                            <td className="py-1.5 px-3 text-right font-mono text-xs tabular-nums text-[var(--ink-2)] whitespace-nowrap">
                                                 {formatRupiah(Number(acc.saldo_awal) || 0)}
                                             </td>
                                             <td className="py-1.5 px-3 text-right font-mono font-bold text-xs tabular-nums text-emerald-700 dark:text-emerald-400 whitespace-nowrap">
@@ -365,7 +365,7 @@ export default function BankAccountIndex() {
                                                         <Button
                                                             variant="ghost"
                                                             size="sm"
-                                                            className="h-6 w-6 p-0 rounded-none text-neutral-600 hover:text-neutral-900"
+                                                            className="h-6 w-6 p-0 rounded-[5px] text-neutral-600 hover:text-neutral-900"
                                                             onClick={() => navigate(`/kas/bank-accounts/${acc.id}`)}
                                                             title="Lihat Detail"
                                                         >
@@ -376,7 +376,7 @@ export default function BankAccountIndex() {
                                                         <Button
                                                             variant="ghost"
                                                             size="sm"
-                                                            className="h-6 w-6 p-0 rounded-none text-neutral-600 hover:text-neutral-900"
+                                                            className="h-6 w-6 p-0 rounded-[5px] text-neutral-600 hover:text-neutral-900"
                                                             onClick={() => navigate(`/kas/bank-accounts/${acc.id}/edit`)}
                                                             title="Edit"
                                                         >
@@ -385,7 +385,7 @@ export default function BankAccountIndex() {
                                                         <Button
                                                             variant="ghost"
                                                             size="sm"
-                                                            className="h-6 w-6 p-0 rounded-none text-blue-600 hover:text-blue-800 hover:bg-blue-50"
+                                                            className="h-6 w-6 p-0 rounded-[5px] text-blue-600 hover:text-blue-800 hover:bg-blue-50"
                                                             onClick={() => handleUpdateSaldo(acc)}
                                                             title="Hitung Ulang Saldo dari Mutasi"
                                                         >
@@ -396,7 +396,7 @@ export default function BankAccountIndex() {
                                                         <Button
                                                             variant="ghost"
                                                             size="sm"
-                                                            className="h-6 w-6 p-0 rounded-none text-rose-600 hover:text-rose-700 hover:bg-rose-50"
+                                                            className="h-6 w-6 p-0 rounded-[5px] text-rose-600 hover:text-rose-700 hover:bg-rose-50"
                                                             onClick={() => {
                                                                 setDeleteId(acc.id);
                                                                 setDeleteAcc(acc);
@@ -416,17 +416,17 @@ export default function BankAccountIndex() {
                     </div>
 
                     {/* 4. Footer Section */}
-                    <div className="px-4 py-2.5 border-t border-neutral-200 dark:border-neutral-800 bg-neutral-50/60 dark:bg-neutral-900/40 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-neutral-600 dark:text-neutral-400 font-mono">
+                    <div className="px-4 py-2.5 border-t border-[var(--line)] bg-[var(--rail)] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[var(--ink-2)] font-mono">
                         <div>
                             Menampilkan{' '}
-                            <strong className="text-neutral-900 dark:text-neutral-100">
+                            <strong className="text-[var(--ink)]">
                                 {total > 0 ? (currentPage - 1) * perPage + 1 : 0}
                             </strong>
                             –
-                            <strong className="text-neutral-900 dark:text-neutral-100">
+                            <strong className="text-[var(--ink)]">
                                 {Math.min(currentPage * perPage, total)}
                             </strong>{' '}
-                            dari <strong className="text-neutral-900 dark:text-neutral-100">{total}</strong> rekening bank
+                            dari <strong className="text-[var(--ink)]">{total}</strong> rekening bank
                         </div>
 
                         <div className="flex flex-wrap items-center gap-3">
@@ -438,7 +438,7 @@ export default function BankAccountIndex() {
                                         setPerPage(Number(e.target.value));
                                         setPage(1);
                                     }}
-                                    className="h-7 border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 px-2 text-xs text-neutral-900 dark:text-neutral-100 rounded-none shadow-none outline-none cursor-pointer font-mono"
+                                    className="h-7 border border-[var(--line)] bg-[var(--canvas)] px-2 text-xs text-[var(--ink)] rounded-[5px] shadow-none outline-none cursor-pointer font-mono"
                                 >
                                     {[10, 20, 50, 100].map((size) => (
                                         <option key={size} value={size}>
@@ -452,7 +452,7 @@ export default function BankAccountIndex() {
                                 <Button
                                     variant="outline"
                                     size="sm"
-                                    className="h-7 w-7 p-0 rounded-none border-neutral-200 dark:border-neutral-800"
+                                    className="h-7 w-7 p-0 rounded-[5px] border-[var(--line)]"
                                     disabled={currentPage <= 1 || loading}
                                     onClick={() => setPage(1)}
                                     title="Halaman Pertama"
@@ -462,7 +462,7 @@ export default function BankAccountIndex() {
                                 <Button
                                     variant="outline"
                                     size="sm"
-                                    className="h-7 px-2 rounded-none border-neutral-200 dark:border-neutral-800 text-xs"
+                                    className="h-7 px-2 rounded-[5px] border-[var(--line)] text-xs"
                                     disabled={currentPage <= 1 || loading}
                                     onClick={() => setPage((p) => Math.max(1, p - 1))}
                                 >
@@ -470,14 +470,14 @@ export default function BankAccountIndex() {
                                     Sebelumnya
                                 </Button>
 
-                                <span className="px-2 text-xs font-semibold text-neutral-900 dark:text-neutral-100">
+                                <span className="px-2 text-xs font-semibold text-[var(--ink)]">
                                     Hal {currentPage} / {totalPages}
                                 </span>
 
                                 <Button
                                     variant="outline"
                                     size="sm"
-                                    className="h-7 px-2 rounded-none border-neutral-200 dark:border-neutral-800 text-xs"
+                                    className="h-7 px-2 rounded-[5px] border-[var(--line)] text-xs"
                                     disabled={currentPage >= totalPages || loading}
                                     onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
                                 >
@@ -487,7 +487,7 @@ export default function BankAccountIndex() {
                                 <Button
                                     variant="outline"
                                     size="sm"
-                                    className="h-7 w-7 p-0 rounded-none border-neutral-200 dark:border-neutral-800"
+                                    className="h-7 w-7 p-0 rounded-[5px] border-[var(--line)]"
                                     disabled={currentPage >= totalPages || loading}
                                     onClick={() => setPage(totalPages)}
                                     title="Halaman Terakhir"

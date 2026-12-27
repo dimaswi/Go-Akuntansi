@@ -472,8 +472,9 @@ func NormalizeDatabaseSchema(db *gorm.DB) {
 // Hanya membuat permission yang belum ada; tidak mengubah role manapun.
 func SeedDashboardPermissions(db *gorm.DB) {
 	perms := []model.Permission{
-		// Card dashboard lain memakai permission yang sudah ada:
-		// akuntansi.view, kas.view, inventory.dashboard.view, aset.dashboard.view, penggajian.view
+		// Card dashboard lain memakai permission masing-masing:
+		// akuntansi.view, kas.view, inventory.dashboard.view, aset.dashboard.view
+		{Name: "penggajian.dashboard.view", DisplayName: "Penggajian - Dashboard Penggajian", Description: "Melihat card Dashboard Penggajian & Remunerasi Karyawan pada dashboard utama", Module: "Penggajian"},
 		{Name: "penggajian.slip-saya.view", DisplayName: "Penggajian - Slip Gaji Saya", Description: "Melihat slip gaji pribadi (juga card Slip Gaji Saya pada dashboard)", Module: "Penggajian"},
 
 		// Kas & Bank granular permissions

@@ -239,7 +239,7 @@ export const SalaryPostToJournal: React.FC = () => {
     if (loading && !batch) {
         return (
             <AppLayout breadcrumbs={breadcrumbs}>
-                <div className="w-full border border-neutral-200 dark:border-neutral-800 rounded-none bg-white dark:bg-neutral-950 p-12 text-center text-xs text-neutral-500 font-mono">
+                <div className="w-full border border-[var(--line)] rounded-[6px] bg-[var(--canvas)] p-12 text-center text-xs text-neutral-500 font-mono">
                     <RefreshCw className="size-4 animate-spin mx-auto mb-2" />
                     Menyiapkan integrasi jurnal gaji...
                 </div>
@@ -262,27 +262,27 @@ export const SalaryPostToJournal: React.FC = () => {
             <div className="w-full max-w-full space-y-4">
                 <form
                     onSubmit={handleSubmit}
-                    className="w-full border border-neutral-200 dark:border-neutral-800 rounded-none bg-white dark:bg-neutral-950 overflow-hidden shadow-none"
+                    className="w-full border border-[var(--line)] rounded-[6px] bg-[var(--canvas)] overflow-hidden shadow-none"
                 >
                     {/* Header Bar */}
-                    <div className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950">
+                    <div className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--line)] bg-[var(--canvas)]">
                         <div className="flex items-center gap-2.5">
                             <Link to="/penggajian">
                                 <Button
                                     type="button"
                                     variant="outline"
                                     size="sm"
-                                    className="h-8 w-8 p-0 rounded-none border border-neutral-200 dark:border-neutral-800 shadow-none text-neutral-700 dark:text-neutral-300"
+                                    className="h-8 w-8 p-0 rounded-[5px] border border-[var(--line)] shadow-none text-[var(--ink-2)]"
                                     title="Kembali"
                                 >
                                     <ArrowLeft className="size-4" />
                                 </Button>
                             </Link>
-                            <div className="size-8 bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 flex items-center justify-center font-bold text-sm shrink-0">
+                            <div className="size-8 rounded-[6px] bg-[var(--wa-tint)] text-[var(--wa)] border border-[var(--wa)]/15 flex items-center justify-center font-bold text-sm shrink-0">
                                 <Send className="size-4" />
                             </div>
                             <div>
-                                <h1 className="text-sm font-bold uppercase tracking-tight text-neutral-900 dark:text-white">
+                                <h1 className="text-sm font-bold uppercase tracking-tight text-[var(--ink)]">
                                     Posting Batch Gaji ke Jurnal Akuntansi
                                 </h1>
                                 <p className="text-xs text-neutral-500 font-mono mt-0.5">
@@ -296,7 +296,7 @@ export const SalaryPostToJournal: React.FC = () => {
                             variant="outline"
                             size="sm"
                             onClick={handleAddRow}
-                            className="h-8 text-xs border border-neutral-200 dark:border-neutral-800 gap-1 rounded-none shadow-none"
+                            className="h-8 text-xs border border-[var(--line)] gap-1 rounded-[5px] shadow-none"
                         >
                             <Plus className="size-3.5" />
                             <span>Tambah Baris Jurnal</span>
@@ -344,7 +344,7 @@ export const SalaryPostToJournal: React.FC = () => {
                     <div className="overflow-x-auto">
                         <table className="w-full text-left border-collapse text-xs">
                             <thead>
-                                <tr className="border-b border-neutral-200 dark:border-neutral-800 bg-neutral-50/50 dark:bg-neutral-900/30 text-[11px] font-bold uppercase tracking-wider text-neutral-600 dark:text-neutral-400 font-sans">
+                                <tr className="border-b border-[var(--line)] bg-[var(--subtle)] text-[11px] font-bold uppercase tracking-wider text-[var(--ink-2)] font-sans">
                                     <th className="py-2.5 px-3 w-10 text-center">No</th>
                                     <th className="py-2.5 px-3 w-80">Akun Buku Besar (COA)</th>
                                     <th className="py-2.5 px-3">Keterangan Baris</th>
@@ -353,7 +353,7 @@ export const SalaryPostToJournal: React.FC = () => {
                                     <th className="py-2.5 px-2 w-12 text-center">Aksi</th>
                                 </tr>
                             </thead>
-                            <tbody className="divide-y divide-neutral-100 dark:divide-neutral-900 font-mono">
+                            <tbody className="divide-y divide-[var(--line)] font-mono">
                                 {details.map((row, idx) => (
                                     <tr key={row.id} className="hover:bg-neutral-50/70 dark:hover:bg-neutral-900/50">
                                         <td className="py-2 px-3 text-center text-neutral-400">
@@ -365,7 +365,7 @@ export const SalaryPostToJournal: React.FC = () => {
                                                 onChange={(val) => handleRowChange(idx, 'daftar_akun_id', val)}
                                                 options={accountOptions}
                                                 placeholder="-- Pilih Akun COA --"
-                                                className="h-8 text-xs rounded-none w-full font-mono"
+                                                className="h-8 text-xs rounded-[5px] w-full font-mono"
                                             />
                                         </td>
                                         <td className="py-1.5 px-3">
@@ -373,7 +373,7 @@ export const SalaryPostToJournal: React.FC = () => {
                                                 type="text"
                                                 value={row.keterangan}
                                                 onChange={(e) => handleRowChange(idx, 'keterangan', e.target.value)}
-                                                className="h-8 text-xs font-sans rounded-none"
+                                                className="h-8 text-xs font-sans rounded-[5px]"
                                                 required
                                             />
                                         </td>
@@ -384,7 +384,7 @@ export const SalaryPostToJournal: React.FC = () => {
                                                 onChange={(e) =>
                                                     handleRowChange(idx, 'jumlah_debit', parseFloat(e.target.value) || 0)
                                                 }
-                                                className="h-8 text-xs text-right font-mono rounded-none"
+                                                className="h-8 text-xs text-right font-mono rounded-[5px]"
                                             />
                                         </td>
                                         <td className="py-1.5 px-3 text-right">
@@ -394,7 +394,7 @@ export const SalaryPostToJournal: React.FC = () => {
                                                 onChange={(e) =>
                                                     handleRowChange(idx, 'jumlah_kredit', parseFloat(e.target.value) || 0)
                                                 }
-                                                className="h-8 text-xs text-right font-mono rounded-none"
+                                                className="h-8 text-xs text-right font-mono rounded-[5px]"
                                             />
                                         </td>
                                         <td className="py-1.5 px-2 text-center">
@@ -403,7 +403,7 @@ export const SalaryPostToJournal: React.FC = () => {
                                                 variant="ghost"
                                                 size="sm"
                                                 onClick={() => handleRemoveRow(idx)}
-                                                className="h-7 w-7 p-0 text-rose-500 hover:text-rose-700 hover:bg-rose-50 rounded-none"
+                                                className="h-7 w-7 p-0 text-rose-500 hover:text-rose-700 hover:bg-rose-50 rounded-[5px]"
                                                 title="Hapus Baris"
                                             >
                                                 <Trash2 className="size-3.5" />
@@ -416,7 +416,7 @@ export const SalaryPostToJournal: React.FC = () => {
                     </div>
 
                     {/* Form Footer Bar */}
-                    <div className="px-4 py-3 bg-neutral-50/70 dark:bg-neutral-900/50 border-t border-neutral-200 dark:border-neutral-800 flex items-center justify-between">
+                    <div className="px-4 py-3 bg-neutral-50/70 dark:bg-neutral-900/50 border-t border-[var(--line)] flex items-center justify-between">
                         <div className="text-xs text-neutral-500 font-mono">
                             Jurnal akan diterbitkan dengan nomor referensi <strong>JGA/YYYY/MM/XXXX</strong> dan langsung diposting ke Buku Besar.
                         </div>
@@ -427,7 +427,7 @@ export const SalaryPostToJournal: React.FC = () => {
                                     type="button"
                                     variant="outline"
                                     size="sm"
-                                    className="rounded-none h-8 text-xs border border-neutral-200 dark:border-neutral-800"
+                                    className="rounded-[5px] h-8 text-xs border border-[var(--line)]"
                                 >
                                     Batal
                                 </Button>
@@ -437,7 +437,7 @@ export const SalaryPostToJournal: React.FC = () => {
                                     type="submit"
                                     disabled={submitting || !totals.isBalanced}
                                     size="sm"
-                                    className="bg-emerald-700 text-white hover:bg-emerald-800 rounded-none h-8 px-4 text-xs font-semibold gap-1.5 shadow-none"
+                                    className="bg-emerald-700 text-white hover:bg-emerald-800 rounded-[5px] h-8 px-4 text-xs font-semibold gap-1.5 shadow-none"
                                 >
                                     <Send className="size-3.5" />
                                     <span>{submitting ? 'Memproses Posting...' : 'Posting Sekarang ke Jurnal'}</span>

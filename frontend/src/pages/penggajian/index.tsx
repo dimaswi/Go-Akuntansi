@@ -174,15 +174,15 @@ export const SalaryBatchesIndex: React.FC = () => {
         <AppLayout breadcrumbs={breadcrumbs}>
             <div className="w-full max-w-full space-y-4">
                 {/* Main Unified Box */}
-                <div className="w-full border border-neutral-200 dark:border-neutral-800 rounded-none bg-white dark:bg-neutral-950 overflow-hidden shadow-none">
+                <div className="w-full border border-[var(--line)] rounded-[6px] bg-[var(--canvas)] overflow-hidden shadow-none">
                     {/* Header Bar */}
-                    <div className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950">
+                    <div className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--line)] bg-[var(--canvas)]">
                         <div className="flex items-center gap-2.5">
-                            <div className="size-8 bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 flex items-center justify-center font-bold text-sm shrink-0">
+                            <div className="size-8 rounded-[6px] bg-[var(--wa-tint)] text-[var(--wa)] border border-[var(--wa)]/15 flex items-center justify-center font-bold text-sm shrink-0">
                                 <Banknote className="size-4" />
                             </div>
                             <div>
-                                <h1 className="text-sm font-bold uppercase tracking-tight text-neutral-900 dark:text-white">
+                                <h1 className="text-sm font-bold uppercase tracking-tight text-[var(--ink)]">
                                     Penggajian & Upah Karyawan (Payroll)
                                 </h1>
                                 <p className="text-xs text-neutral-500 font-mono flex items-center gap-1.5 mt-0.5">
@@ -205,7 +205,7 @@ export const SalaryBatchesIndex: React.FC = () => {
                                         setMonthFilter('');
                                         setPage(1);
                                     }}
-                                    className="h-8 text-xs text-neutral-500 hover:text-neutral-900 dark:hover:text-neutral-100 gap-1 px-2.5 rounded-none"
+                                    className="h-8 text-xs text-neutral-500 hover:text-neutral-900 dark:hover:text-neutral-100 gap-1 px-2.5 rounded-[5px]"
                                 >
                                     <RotateCcw className="size-3.5" />
                                     <span>Reset Filter</span>
@@ -218,7 +218,7 @@ export const SalaryBatchesIndex: React.FC = () => {
                                 size="sm"
                                 onClick={fetchBatches}
                                 disabled={loading}
-                                className="h-8 rounded-none border border-neutral-200 dark:border-neutral-800 text-xs px-2.5 shadow-none"
+                                className="h-8 rounded-[5px] border border-[var(--line)] text-xs px-2.5 shadow-none"
                                 title="Segarkan Data"
                             >
                                 <RefreshCw className={cn('size-3.5', loading && 'animate-spin')} />
@@ -228,7 +228,7 @@ export const SalaryBatchesIndex: React.FC = () => {
                                 <Link to="/penggajian/create">
                                     <Button
                                         size="sm"
-                                        className="bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 hover:bg-neutral-800 rounded-none h-8 px-3 text-xs font-semibold gap-1.5 shadow-none"
+                                        className="bg-[var(--wa)] text-white hover:bg-[var(--wa-hover)] rounded-[5px] h-8 px-3 text-xs font-semibold gap-1.5 shadow-none"
                                     >
                                         <Plus className="size-3.5" />
                                         <span>Buat Batch Baru</span>
@@ -239,7 +239,7 @@ export const SalaryBatchesIndex: React.FC = () => {
                     </div>
 
                     {/* Filter Strip */}
-                    <div className="border-b border-neutral-200 dark:border-neutral-800 bg-neutral-50/70 dark:bg-neutral-900/40 px-4 py-2.5">
+                    <div className="border-b border-[var(--line)] bg-neutral-50/70 dark:bg-neutral-900/40 px-4 py-2.5">
                         <form onSubmit={handleSearchSubmit} className="flex flex-wrap items-center gap-2.5">
                             <div className="relative min-w-[220px] flex-1 max-w-sm">
                                 <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 size-3.5 text-neutral-400" />
@@ -248,7 +248,7 @@ export const SalaryBatchesIndex: React.FC = () => {
                                     placeholder="Cari batch number, keterangan..."
                                     value={search}
                                     onChange={(e) => setSearch(e.target.value)}
-                                    className="h-8 text-xs pl-8 pr-3 rounded-none bg-white dark:bg-neutral-950 font-mono"
+                                    className="h-8 text-xs pl-8 pr-3 rounded-[5px] bg-[var(--canvas)] font-mono"
                                 />
                             </div>
 
@@ -256,7 +256,7 @@ export const SalaryBatchesIndex: React.FC = () => {
                                 type="submit"
                                 variant="outline"
                                 size="sm"
-                                className="h-8 text-xs rounded-none border border-neutral-200 dark:border-neutral-800 px-3 shadow-none"
+                                className="h-8 text-xs rounded-[5px] border border-[var(--line)] px-3 shadow-none"
                             >
                                 Cari
                             </Button>
@@ -270,7 +270,7 @@ export const SalaryBatchesIndex: React.FC = () => {
                                     setStatusFilter(e.target.value);
                                     setPage(1);
                                 }}
-                                className="h-8 text-xs bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-none px-2 text-neutral-700 dark:text-neutral-300 font-sans"
+                                className="h-8 text-xs bg-[var(--canvas)] border border-[var(--line)] rounded-[5px] px-2 text-[var(--ink-2)] font-sans"
                             >
                                 <option value="all">Semua Status</option>
                                 <option value="draft">Draft</option>
@@ -285,7 +285,7 @@ export const SalaryBatchesIndex: React.FC = () => {
                                     setYearFilter(e.target.value);
                                     setPage(1);
                                 }}
-                                className="h-8 text-xs bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-none px-2 text-neutral-700 dark:text-neutral-300 font-sans"
+                                className="h-8 text-xs bg-[var(--canvas)] border border-[var(--line)] rounded-[5px] px-2 text-[var(--ink-2)] font-sans"
                             >
                                 <option value="">Semua Tahun</option>
                                 {years.map((y) => (
@@ -300,7 +300,7 @@ export const SalaryBatchesIndex: React.FC = () => {
                                     setMonthFilter(e.target.value);
                                     setPage(1);
                                 }}
-                                className="h-8 text-xs bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-none px-2 text-neutral-700 dark:text-neutral-300 font-sans"
+                                className="h-8 text-xs bg-[var(--canvas)] border border-[var(--line)] rounded-[5px] px-2 text-[var(--ink-2)] font-sans"
                             >
                                 <option value="">Semua Bulan</option>
                                 {months.map((m) => (
@@ -314,7 +314,7 @@ export const SalaryBatchesIndex: React.FC = () => {
                     <div className="overflow-x-auto">
                         <table className="w-full text-left border-collapse text-xs">
                             <thead>
-                                <tr className="border-b border-neutral-200 dark:border-neutral-800 bg-neutral-50/50 dark:bg-neutral-900/30 text-[11px] font-bold uppercase tracking-wider text-neutral-600 dark:text-neutral-400 font-sans">
+                                <tr className="border-b border-[var(--line)] bg-[var(--subtle)] text-[11px] font-bold uppercase tracking-wider text-[var(--ink-2)] font-sans">
                                     <th className="py-2.5 px-3 w-12 text-center">No</th>
                                     <th className="py-2.5 px-3 w-44">Batch Number</th>
                                     <th className="py-2.5 px-3 w-36">Periode</th>
@@ -325,7 +325,7 @@ export const SalaryBatchesIndex: React.FC = () => {
                                     <th className="py-2.5 px-3 w-36 text-center">Actions</th>
                                 </tr>
                             </thead>
-                            <tbody className="divide-y divide-neutral-100 dark:divide-neutral-900 font-mono">
+                            <tbody className="divide-y divide-[var(--line)] font-mono">
                                 {paginated.length > 0 ? (
                                     paginated.map((row, idx) => (
                                         <tr
@@ -335,19 +335,19 @@ export const SalaryBatchesIndex: React.FC = () => {
                                             <td className="py-2 px-3 text-center text-neutral-400">
                                                 {(page - 1) * perPage + idx + 1}
                                             </td>
-                                            <td className="py-2 px-3 font-bold text-neutral-900 dark:text-white">
+                                            <td className="py-2 px-3 font-bold text-[var(--ink)]">
                                                 {row.batch_number}
                                             </td>
-                                            <td className="py-2 px-3 font-sans font-medium text-neutral-700 dark:text-neutral-300">
+                                            <td className="py-2 px-3 font-sans font-medium text-[var(--ink-2)]">
                                                 {row.period_display}
                                             </td>
-                                            <td className="py-2 px-3 font-sans text-neutral-600 dark:text-neutral-400 truncate max-w-xs">
+                                            <td className="py-2 px-3 font-sans text-[var(--ink-2)] truncate max-w-xs">
                                                 {row.description || '-'}
                                             </td>
-                                            <td className="py-2 px-3 text-center font-bold text-neutral-900 dark:text-white">
+                                            <td className="py-2 px-3 text-center font-bold text-[var(--ink)]">
                                                 {row.total_employees}
                                             </td>
-                                            <td className="py-2 px-3 text-right font-bold text-neutral-900 dark:text-white">
+                                            <td className="py-2 px-3 text-right font-bold text-[var(--ink)]">
                                                 {formatCurrency(row.total_gaji_bersih)}
                                             </td>
                                             <td className="py-2 px-3 text-center font-sans">
@@ -372,7 +372,7 @@ export const SalaryBatchesIndex: React.FC = () => {
                                                                 <Button
                                                                     variant="outline"
                                                                     size="sm"
-                                                                    className="h-7 w-7 p-0 rounded-none border border-neutral-200 dark:border-neutral-800 text-blue-600 shadow-none hover:bg-blue-50"
+                                                                    className="h-7 w-7 p-0 rounded-[5px] border border-[var(--line)] text-blue-600 shadow-none hover:bg-blue-50"
                                                                 >
                                                                     <FileSpreadsheet className="size-3.5" />
                                                                 </Button>
@@ -387,7 +387,7 @@ export const SalaryBatchesIndex: React.FC = () => {
                                                                 <Button
                                                                     variant="outline"
                                                                     size="sm"
-                                                                    className="h-7 w-7 p-0 rounded-none border border-neutral-200 dark:border-neutral-800 text-neutral-600 shadow-none hover:bg-neutral-50"
+                                                                    className="h-7 w-7 p-0 rounded-[5px] border border-[var(--line)] text-neutral-600 shadow-none hover:bg-neutral-50"
                                                                 >
                                                                     <Eye className="size-3.5" />
                                                                 </Button>
@@ -405,7 +405,7 @@ export const SalaryBatchesIndex: React.FC = () => {
                                                                 <Button
                                                                     variant="outline"
                                                                     size="sm"
-                                                                    className="h-7 w-7 p-0 rounded-none border border-neutral-200 dark:border-neutral-800 text-emerald-600 shadow-none hover:bg-emerald-50"
+                                                                    className="h-7 w-7 p-0 rounded-[5px] border border-[var(--line)] text-emerald-600 shadow-none hover:bg-emerald-50"
                                                                 >
                                                                     <Send className="size-3.5" />
                                                                 </Button>
@@ -424,7 +424,7 @@ export const SalaryBatchesIndex: React.FC = () => {
                                                                     batch: row,
                                                                     description: row.description || '',
                                                                 })}
-                                                                className="h-7 w-7 p-0 rounded-none border border-neutral-200 dark:border-neutral-800 text-amber-600 shadow-none hover:bg-amber-50"
+                                                                className="h-7 w-7 p-0 rounded-[5px] border border-[var(--line)] text-amber-600 shadow-none hover:bg-amber-50"
                                                                 title="Ubah Keterangan Batch"
                                                             >
                                                                 <Edit3 className="size-3.5" />
@@ -439,7 +439,7 @@ export const SalaryBatchesIndex: React.FC = () => {
                                                                 variant="outline"
                                                                 size="sm"
                                                                 onClick={() => setDeleteDialog({ open: true, batch: row })}
-                                                                className="h-7 w-7 p-0 rounded-none border border-neutral-200 dark:border-neutral-800 text-rose-600 shadow-none hover:bg-rose-50"
+                                                                className="h-7 w-7 p-0 rounded-[5px] border border-[var(--line)] text-rose-600 shadow-none hover:bg-rose-50"
                                                                 title="Hapus Batch Gaji"
                                                             >
                                                                 <Trash2 className="size-3.5" />
@@ -462,7 +462,7 @@ export const SalaryBatchesIndex: React.FC = () => {
                     </div>
 
                     {/* Pagination Footer */}
-                    <div className="px-4 py-2.5 flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950 text-xs">
+                    <div className="px-4 py-2.5 flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-[var(--line)] bg-[var(--canvas)] text-xs">
                         <div className="flex items-center gap-2 text-neutral-500 font-mono">
                             <span>Per halaman:</span>
                             <select
@@ -471,7 +471,7 @@ export const SalaryBatchesIndex: React.FC = () => {
                                     setPerPage(Number(e.target.value));
                                     setPage(1);
                                 }}
-                                className="h-7 w-16 text-xs bg-transparent border border-neutral-200 dark:border-neutral-800 rounded-none px-1.5 font-mono text-neutral-900 dark:text-neutral-100"
+                                className="h-7 w-16 text-xs bg-transparent border border-[var(--line)] rounded-[5px] px-1.5 font-mono text-[var(--ink)]"
                             >
                                 <option value={10}>10</option>
                                 <option value={20}>20</option>
@@ -493,7 +493,7 @@ export const SalaryBatchesIndex: React.FC = () => {
                                 size="sm"
                                 onClick={() => setPage(1)}
                                 disabled={page === 1}
-                                className="h-7 w-7 p-0 rounded-none border border-neutral-200 dark:border-neutral-800"
+                                className="h-7 w-7 p-0 rounded-[5px] border border-[var(--line)]"
                             >
                                 <ChevronsLeft className="size-3.5" />
                             </Button>
@@ -502,7 +502,7 @@ export const SalaryBatchesIndex: React.FC = () => {
                                 size="sm"
                                 onClick={() => setPage((p) => Math.max(1, p - 1))}
                                 disabled={page === 1}
-                                className="h-7 w-7 p-0 rounded-none border border-neutral-200 dark:border-neutral-800"
+                                className="h-7 w-7 p-0 rounded-[5px] border border-[var(--line)]"
                             >
                                 <ChevronLeft className="size-3.5" />
                             </Button>
@@ -511,7 +511,7 @@ export const SalaryBatchesIndex: React.FC = () => {
                                 size="sm"
                                 onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
                                 disabled={page === totalPages}
-                                className="h-7 w-7 p-0 rounded-none border border-neutral-200 dark:border-neutral-800"
+                                className="h-7 w-7 p-0 rounded-[5px] border border-[var(--line)]"
                             >
                                 <ChevronRight className="size-3.5" />
                             </Button>
@@ -520,7 +520,7 @@ export const SalaryBatchesIndex: React.FC = () => {
                                 size="sm"
                                 onClick={() => setPage(totalPages)}
                                 disabled={page === totalPages}
-                                className="h-7 w-7 p-0 rounded-none border border-neutral-200 dark:border-neutral-800"
+                                className="h-7 w-7 p-0 rounded-[5px] border border-[var(--line)]"
                             >
                                 <ChevronsRight className="size-3.5" />
                             </Button>
@@ -531,7 +531,7 @@ export const SalaryBatchesIndex: React.FC = () => {
 
             {/* Delete Modal */}
             <Dialog open={deleteDialog.open} onOpenChange={(open) => !deleting && setDeleteDialog({ ...deleteDialog, open })}>
-                <DialogContent className="rounded-none sm:max-w-md">
+                <DialogContent className="rounded-[5px] sm:max-w-md">
                     <DialogHeader>
                         <DialogTitle className="text-sm font-bold uppercase tracking-tight">Konfirmasi Hapus Batch</DialogTitle>
                         <DialogDescription className="text-xs text-neutral-500 font-mono">
@@ -546,7 +546,7 @@ export const SalaryBatchesIndex: React.FC = () => {
                             size="sm"
                             onClick={() => setDeleteDialog({ open: false, batch: null })}
                             disabled={deleting}
-                            className="rounded-none h-8 text-xs"
+                            className="rounded-[5px] h-8 text-xs"
                         >
                             Batal
                         </Button>
@@ -557,7 +557,7 @@ export const SalaryBatchesIndex: React.FC = () => {
                                 size="sm"
                                 onClick={handleDelete}
                                 disabled={deleting}
-                                className="rounded-none h-8 text-xs font-semibold shadow-none"
+                                className="rounded-[5px] h-8 text-xs font-semibold shadow-none"
                             >
                                 {deleting ? 'Menghapus...' : 'Ya, Hapus Batch'}
                             </Button>
@@ -568,7 +568,7 @@ export const SalaryBatchesIndex: React.FC = () => {
 
             {/* Edit Description Modal */}
             <Dialog open={editDialog.open} onOpenChange={(open) => !savingEdit && setEditDialog({ ...editDialog, open })}>
-                <DialogContent className="rounded-none sm:max-w-md">
+                <DialogContent className="rounded-[5px] sm:max-w-md">
                     <DialogHeader>
                         <DialogTitle className="text-sm font-bold uppercase tracking-tight">Ubah Keterangan Batch</DialogTitle>
                         <DialogDescription className="text-xs text-neutral-500 font-mono">
@@ -576,14 +576,14 @@ export const SalaryBatchesIndex: React.FC = () => {
                         </DialogDescription>
                     </DialogHeader>
                     <div className="py-2">
-                        <label className="block text-xs font-bold text-neutral-700 dark:text-neutral-300 mb-1">
+                        <label className="block text-xs font-bold text-[var(--ink-2)] mb-1">
                             Keterangan
                         </label>
                         <Input
                             type="text"
                             value={editDialog.description}
                             onChange={(e) => setEditDialog({ ...editDialog, description: e.target.value })}
-                            className="h-8 text-xs rounded-none font-mono"
+                            className="h-8 text-xs rounded-[5px] font-mono"
                             placeholder="Contoh: Gaji Bulan Oktober 2026..."
                         />
                     </div>
@@ -594,7 +594,7 @@ export const SalaryBatchesIndex: React.FC = () => {
                             size="sm"
                             onClick={() => setEditDialog({ open: false, batch: null, description: '' })}
                             disabled={savingEdit}
-                            className="rounded-none h-8 text-xs"
+                            className="rounded-[5px] h-8 text-xs"
                         >
                             Batal
                         </Button>
@@ -604,7 +604,7 @@ export const SalaryBatchesIndex: React.FC = () => {
                                 size="sm"
                                 onClick={handleSaveEdit}
                                 disabled={savingEdit}
-                                className="bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 rounded-none h-8 text-xs font-semibold shadow-none"
+                                className="bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 rounded-[5px] h-8 text-xs font-semibold shadow-none"
                             >
                                 {savingEdit ? 'Menyimpan...' : 'Simpan Perubahan'}
                             </Button>

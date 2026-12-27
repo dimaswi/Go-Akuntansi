@@ -95,15 +95,15 @@ export default function GiroReport() {
         <AppLayout breadcrumbs={breadcrumbs}>
             <div className="w-full max-w-full">
                 {/* Satu Kontainer Card Utuh (Single Unified Card Container) */}
-                <div className="w-full border border-neutral-200 dark:border-neutral-800 rounded-none bg-white dark:bg-neutral-950 overflow-hidden shadow-none">
+                <div className="w-full border border-[var(--line)] rounded-[6px] bg-[var(--canvas)] overflow-hidden shadow-none">
                     {/* 1. Header Bar: Title on Left, Action Buttons on Right */}
-                    <div className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950">
+                    <div className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--line)] bg-[var(--canvas)]">
                         <div className="flex items-center gap-2.5">
-                            <div className="size-8 bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 flex items-center justify-center font-bold text-sm shrink-0">
+                            <div className="size-8 rounded-[6px] bg-[var(--wa-tint)] text-[var(--wa)] border border-[var(--wa)]/15 flex items-center justify-center font-bold text-sm shrink-0">
                                 <FileSpreadsheet className="size-4" />
                             </div>
                             <div>
-                                <h1 className="text-sm font-bold uppercase tracking-tight text-neutral-900 dark:text-white">
+                                <h1 className="text-sm font-bold uppercase tracking-tight text-[var(--ink)]">
                                     Laporan Mutasi & Jatuh Tempo Giro
                                 </h1>
                                 <p className="text-[11px] text-neutral-500 font-mono flex items-center gap-1.5">
@@ -125,7 +125,7 @@ export default function GiroReport() {
                                     variant="ghost"
                                     size="sm"
                                     onClick={handleReset}
-                                    className="h-8 text-xs text-neutral-500 hover:text-neutral-900 dark:hover:text-neutral-100 gap-1 px-2.5 rounded-none"
+                                    className="h-8 text-xs text-neutral-500 hover:text-neutral-900 dark:hover:text-neutral-100 gap-1 px-2.5 rounded-[5px]"
                                     title="Reset filter ke default"
                                 >
                                     <RotateCcw className="size-3.5" />
@@ -139,7 +139,7 @@ export default function GiroReport() {
                                 size="sm"
                                 onClick={() => fetchReport()}
                                 disabled={loading}
-                                className="h-8 rounded-none border border-neutral-200 dark:border-neutral-800 text-xs px-2.5 shadow-none"
+                                className="h-8 rounded-[5px] border border-[var(--line)] text-xs px-2.5 shadow-none"
                                 title="Segarkan Data"
                             >
                                 <RefreshCw className={cn('size-3.5', loading && 'animate-spin')} />
@@ -148,34 +148,34 @@ export default function GiroReport() {
                     </div>
 
                     {/* 2. Shaded Filter Strip */}
-                    <form onSubmit={handleFilterSubmit} className="border-b border-neutral-200 dark:border-neutral-800 bg-neutral-50/70 dark:bg-neutral-900/40 px-4 py-2.5">
+                    <form onSubmit={handleFilterSubmit} className="border-b border-[var(--line)] bg-neutral-50/70 dark:bg-neutral-900/40 px-4 py-2.5">
                         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
                             <div>
-                                <label className="text-[11px] font-semibold text-neutral-600 dark:text-neutral-400 uppercase tracking-wider block mb-1">
+                                <label className="text-[11px] font-semibold text-[var(--ink-2)] uppercase tracking-wider block mb-1">
                                     Dari Tanggal
                                 </label>
                                 <Input
                                     type="date"
                                     value={startDate}
                                     onChange={(e) => setStartDate(e.target.value)}
-                                    className="h-8 text-xs rounded-none border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-none font-mono"
+                                    className="h-8 text-xs rounded-[5px] border-[var(--line)] bg-[var(--canvas)] shadow-none font-mono"
                                 />
                             </div>
 
                             <div>
-                                <label className="text-[11px] font-semibold text-neutral-600 dark:text-neutral-400 uppercase tracking-wider block mb-1">
+                                <label className="text-[11px] font-semibold text-[var(--ink-2)] uppercase tracking-wider block mb-1">
                                     Sampai Tanggal
                                 </label>
                                 <Input
                                     type="date"
                                     value={endDate}
                                     onChange={(e) => setEndDate(e.target.value)}
-                                    className="h-8 text-xs rounded-none border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-none font-mono"
+                                    className="h-8 text-xs rounded-[5px] border-[var(--line)] bg-[var(--canvas)] shadow-none font-mono"
                                 />
                             </div>
 
                             <div>
-                                <label className="text-[11px] font-semibold text-neutral-600 dark:text-neutral-400 uppercase tracking-wider block mb-1">
+                                <label className="text-[11px] font-semibold text-[var(--ink-2)] uppercase tracking-wider block mb-1">
                                     Rekening Bank
                                 </label>
                                 <SearchableSelect
@@ -183,18 +183,18 @@ export default function GiroReport() {
                                     value={bankAccountId}
                                     onChange={(val) => setBankAccountId(val)}
                                     placeholder="Semua Rekening Bank"
-                                    className="h-8 text-xs rounded-none border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-none"
+                                    className="h-8 text-xs rounded-[5px] border-[var(--line)] bg-[var(--canvas)] shadow-none"
                                 />
                             </div>
 
                             <div>
-                                <label className="text-[11px] font-semibold text-neutral-600 dark:text-neutral-400 uppercase tracking-wider block mb-1">
+                                <label className="text-[11px] font-semibold text-[var(--ink-2)] uppercase tracking-wider block mb-1">
                                     Status Warkat Giro
                                 </label>
                                 <NativeSearchableSelect
                                     value={statusGiro}
                                     onChange={(e) => setStatusGiro(e.target.value)}
-                                    className="h-8 w-full border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 px-2.5 text-xs text-neutral-900 dark:text-neutral-100 rounded-none shadow-none outline-none cursor-pointer font-medium"
+                                    className="h-8 w-full border border-[var(--line)] bg-[var(--canvas)] px-2.5 text-xs text-[var(--ink)] rounded-[5px] shadow-none outline-none cursor-pointer font-medium"
                                 >
                                     <option value="all">Semua Status Warkat</option>
                                     <option value="diterima">Diterima</option>
@@ -207,7 +207,7 @@ export default function GiroReport() {
                             <div className="flex items-end">
                                 <Button
                                     type="submit"
-                                    className="w-full bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 hover:bg-neutral-800 rounded-none h-8 px-3 text-xs font-semibold shadow-none"
+                                    className="w-full bg-[var(--wa)] text-white hover:bg-[var(--wa-hover)] rounded-[5px] h-8 px-3 text-xs font-semibold shadow-none"
                                 >
                                     Terapkan Filter
                                 </Button>
@@ -216,7 +216,7 @@ export default function GiroReport() {
                     </form>
 
                     {/* 3. Summary KPI Line (Flat strip matching financial reporting) */}
-                    <div className="grid grid-cols-2 sm:grid-cols-4 divide-x divide-neutral-200 dark:divide-neutral-800 border-b border-neutral-200 dark:border-neutral-800 bg-neutral-50/50 dark:bg-neutral-900/30 text-xs font-mono">
+                    <div className="grid grid-cols-2 sm:grid-cols-4 divide-x divide-[var(--line)] border-b border-[var(--line)] bg-[var(--subtle)] text-xs font-mono">
                         <div className="p-3">
                             <div className="text-[11px] text-neutral-500 uppercase tracking-wider">Total Giro Masuk</div>
                             <div className="font-bold text-sm text-emerald-700 dark:text-emerald-400 mt-0.5">
@@ -239,7 +239,7 @@ export default function GiroReport() {
 
                         <div className="p-3">
                             <div className="text-[11px] text-neutral-500 uppercase tracking-wider">Giro Telah Cair</div>
-                            <div className="font-bold text-sm text-neutral-900 dark:text-neutral-100 mt-0.5">
+                            <div className="font-bold text-sm text-[var(--ink)] mt-0.5">
                                 {formatRupiah(summary?.cair?.total || 0)}
                             </div>
                             <div className="text-[11px] text-neutral-400">
@@ -262,7 +262,7 @@ export default function GiroReport() {
                     <div className="overflow-x-auto">
                         <table className="w-full text-sm border-collapse">
                             <thead>
-                                <tr className="border-b border-neutral-200 dark:border-neutral-800 bg-neutral-100/70 dark:bg-neutral-900/80 text-xs font-bold text-neutral-700 dark:text-neutral-300 uppercase tracking-wider">
+                                <tr className="border-b border-[var(--line)] bg-neutral-100/70 dark:bg-neutral-900/80 text-xs font-bold text-[var(--ink-2)] uppercase tracking-wider">
                                     <th className="py-3 px-4 text-left w-12">No</th>
                                     <th className="py-3 px-4 text-left w-40">No. Giro</th>
                                     <th className="py-3 px-4 text-left w-28">Tgl Terbit</th>
@@ -275,7 +275,7 @@ export default function GiroReport() {
                                     <th className="py-3 px-4 text-center w-24">Jurnal</th>
                                 </tr>
                             </thead>
-                            <tbody className="divide-y divide-neutral-100 dark:divide-neutral-900">
+                            <tbody className="divide-y divide-[var(--line)]">
                                 {loading && transactions.length === 0 ? (
                                     <tr>
                                         <td colSpan={10} className="py-14 text-center text-neutral-500 text-sm">
@@ -296,11 +296,11 @@ export default function GiroReport() {
                                                 {idx + 1}
                                             </td>
                                             <td className="py-3 px-4">
-                                                <span className="font-mono text-xs font-bold px-2 py-0.5 bg-neutral-100 text-neutral-800 dark:bg-neutral-800 dark:text-neutral-200 border border-neutral-300 dark:border-neutral-700 rounded-none inline-block">
+                                                <span className="font-mono text-xs font-bold px-2 py-0.5 bg-neutral-100 text-neutral-800 dark:bg-neutral-800 dark:text-neutral-200 border border-neutral-300 dark:border-neutral-700 rounded-[5px] inline-block">
                                                     {tx.nomor_giro}
                                                 </span>
                                             </td>
-                                            <td className="py-3 px-4 text-neutral-600 dark:text-neutral-400 font-mono text-xs">
+                                            <td className="py-3 px-4 text-[var(--ink-2)] font-mono text-xs">
                                                 {tx.tanggal_giro || tx.tanggal_terima
                                                     ? new Date(tx.tanggal_giro || tx.tanggal_terima || '').toLocaleDateString('id-ID', {
                                                         day: 'numeric',
@@ -309,7 +309,7 @@ export default function GiroReport() {
                                                     })
                                                     : '-'}
                                             </td>
-                                            <td className="py-3 px-4 text-neutral-900 dark:text-neutral-100 font-mono font-semibold text-xs">
+                                            <td className="py-3 px-4 text-[var(--ink)] font-mono font-semibold text-xs">
                                                 {tx.tanggal_jatuh_tempo
                                                     ? new Date(tx.tanggal_jatuh_tempo).toLocaleDateString('id-ID', {
                                                         day: 'numeric',
@@ -319,7 +319,7 @@ export default function GiroReport() {
                                                     : '-'}
                                             </td>
                                             <td className="py-3 px-4">
-                                                <div className="font-medium text-neutral-900 dark:text-neutral-100 text-xs">
+                                                <div className="font-medium text-[var(--ink)] text-xs">
                                                     {tx.bank_account?.nama_bank || '-'}
                                                 </div>
                                                 <div className="text-[11px] text-neutral-500 font-mono">
@@ -329,7 +329,7 @@ export default function GiroReport() {
                                             <td className="py-3 px-4 text-center">
                                                 <span
                                                     className={cn(
-                                                        'inline-block px-2 py-0.5 rounded-none text-[11px] font-semibold uppercase tracking-wider border',
+                                                        'inline-block px-2 py-0.5 rounded-[5px] text-[11px] font-semibold uppercase tracking-wider border',
                                                         tx.jenis_giro === 'masuk'
                                                             ? 'bg-emerald-50 text-emerald-700 border-emerald-300 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800'
                                                             : 'bg-rose-50 text-rose-700 border-rose-300 dark:bg-rose-950/40 dark:text-rose-300 dark:border-rose-800'
@@ -338,7 +338,7 @@ export default function GiroReport() {
                                                     {tx.jenis_giro === 'masuk' ? 'Giro Masuk' : 'Giro Keluar'}
                                                 </span>
                                             </td>
-                                            <td className="py-3 px-4 text-neutral-800 dark:text-neutral-200 text-xs max-w-xs truncate">
+                                            <td className="py-3 px-4 text-[var(--ink)] text-xs max-w-xs truncate">
                                                 {tx.jenis_giro === 'masuk' ? tx.penerbit || tx.nama_penerbit || '-' : tx.penerima || '-'}
                                             </td>
                                             <td
@@ -354,7 +354,7 @@ export default function GiroReport() {
                                             <td className="py-3 px-4 text-center">
                                                 <span
                                                     className={cn(
-                                                        'inline-block px-2 py-0.5 rounded-none text-[11px] font-semibold uppercase tracking-wider border',
+                                                        'inline-block px-2 py-0.5 rounded-[5px] text-[11px] font-semibold uppercase tracking-wider border',
                                                         tx.status_giro === 'cair'
                                                             ? 'bg-emerald-50 text-emerald-700 border-emerald-300 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800'
                                                             : tx.status_giro === 'diserahkan_ke_bank'
@@ -370,7 +370,7 @@ export default function GiroReport() {
                                             <td className="py-3 px-4 text-center">
                                                 <span
                                                     className={cn(
-                                                        'inline-block px-2 py-0.5 rounded-none text-[11px] font-semibold uppercase tracking-wider border',
+                                                        'inline-block px-2 py-0.5 rounded-[5px] text-[11px] font-semibold uppercase tracking-wider border',
                                                         tx.status === 'posted'
                                                             ? 'bg-emerald-50 text-emerald-700 border-emerald-300 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800'
                                                             : 'bg-neutral-100 text-neutral-700 border-neutral-300 dark:bg-neutral-800 dark:text-neutral-300 dark:border-neutral-700'
@@ -387,7 +387,7 @@ export default function GiroReport() {
                     </div>
 
                     {/* 5. Footer Section */}
-                    <div className="px-4 py-2.5 border-t border-neutral-200 dark:border-neutral-800 bg-neutral-50/50 dark:bg-neutral-900/30 flex items-center justify-between text-xs text-neutral-600 dark:text-neutral-400 font-mono">
+                    <div className="px-4 py-2.5 border-t border-[var(--line)] bg-[var(--subtle)] flex items-center justify-between text-xs text-[var(--ink-2)] font-mono">
                         <div>
                             Menampilkan <strong>{transactions.length}</strong> warkat bilyet giro
                         </div>

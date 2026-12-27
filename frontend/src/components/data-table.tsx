@@ -220,12 +220,12 @@ export function DataTable<T>({
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div>
                         {pageTitle && (
-                            <h1 className="text-xl md:text-2xl font-bold tracking-tight text-neutral-900 dark:text-neutral-100">
+                            <h1 className="text-[16px] font-bold tracking-[-0.015em] text-[var(--ink)]">
                                 {pageTitle}
                             </h1>
                         )}
                         {pageSubtitle && (
-                            <p className="text-xs text-neutral-500 mt-1">
+                            <p className="text-[12px] text-[var(--ink-3)] mt-0.5">
                                 {pageSubtitle}
                             </p>
                         )}
@@ -234,25 +234,24 @@ export function DataTable<T>({
                 </div>
             )}
 
-            {/* ─── Unified Card Container: KOTAK (rounded-none border border-neutral-200) ─── */}
+            {/* ─── Unified Card Container: Warm Paper Workbench ─── */}
             <div
                 className={cn(
-                    'w-full',
+                    'w-full overflow-hidden',
                     !noCard &&
-                        'border border-neutral-200 dark:border-neutral-800 rounded-none bg-white dark:bg-neutral-950 shadow-none'
+                        'border border-[var(--line)] rounded-[6px] bg-[var(--canvas)] shadow-none'
                 )}
             >
-                
                 {/* ─── Card Header: Icon + Title (Left) & Search + Filters (Right) ──────── */}
-                <div className="px-4 py-3 flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950">
-                    <div className="flex items-center gap-2.5">
+                <div className="px-4 py-3 flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-[var(--line)] bg-[var(--canvas)]">
+                    <div className="flex items-center gap-2.5 min-w-0">
                         {cardIcon && (
-                            <div className="flex items-center justify-center text-neutral-700 dark:text-neutral-300">
+                            <div className="size-8 rounded-[6px] bg-[var(--wa-tint)] text-[var(--wa)] border border-[var(--wa)]/15 flex items-center justify-center shrink-0">
                                 {cardIcon}
                             </div>
                         )}
                         {displayTitle && (
-                            <h2 className="text-base font-semibold tracking-tight text-neutral-900 dark:text-neutral-100">
+                            <h2 className="text-[14px] font-bold tracking-[-0.015em] text-[var(--ink)] truncate">
                                 {displayTitle}
                             </h2>
                         )}
@@ -260,18 +259,19 @@ export function DataTable<T>({
 
                     <div className="flex flex-wrap items-center gap-2">
                         {/* Search Input */}
-                        <div className="relative w-full sm:w-72">
+                        <div className="relative w-full sm:w-64">
+                            <Search className="size-3.5 text-[var(--ink-3)] absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                             <Input
                                 placeholder={searchPlaceholder}
                                 value={localSearch}
                                 onChange={(e) => handleSearchChange(e.target.value)}
-                                className="h-9 rounded-none border border-neutral-200 text-sm bg-white dark:bg-neutral-900 text-neutral-800 dark:text-neutral-200 placeholder:text-neutral-400 shadow-none focus-visible:ring-1 focus-visible:ring-neutral-400"
+                                className="h-8 pl-8 pr-7 rounded-[5px] border-[var(--line-strong)] text-[12px] bg-[var(--canvas)] text-[var(--ink)] placeholder:text-[var(--ink-3)] shadow-none"
                             />
                             {localSearch && (
                                 <button
                                     type="button"
                                     onClick={handleClearSearch}
-                                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-neutral-700"
+                                    className="absolute right-2 top-1/2 -translate-y-1/2 text-[var(--ink-3)] hover:text-[var(--ink)]"
                                 >
                                     <X className="h-3.5 w-3.5" />
                                 </button>
@@ -287,28 +287,29 @@ export function DataTable<T>({
                                 variant="outline"
                                 size="sm"
                                 onClick={onRefresh}
-                                className="h-9 rounded-none border border-neutral-200 bg-white dark:bg-neutral-900 text-xs sm:text-sm font-medium gap-1.5 px-3.5 text-neutral-700 dark:text-neutral-200 hover:bg-neutral-50 shadow-none"
+                                className="h-8 rounded-[5px] text-[12px] font-medium gap-1.5 px-3"
                             >
                                 <RefreshCw className="h-3.5 w-3.5" />
                                 Segarkan
                             </Button>
                         )}
 
-                        {/* Header Action Button (misal: Tambah Akun) */}
+                        {/* Header Action Button */}
                         {headerActions && !pageSubtitle && headerActions}
                     </div>
                 </div>
 
                 {/* ─── Table Content ────────────────────────────────────────────────────── */}
-                <div className="w-full overflow-x-auto select-none">
-                    <table className="w-full text-left border-collapse select-none">
-                        <thead>
-                            <tr className="border-b border-neutral-200 dark:border-neutral-800 bg-neutral-50/60 dark:bg-neutral-900/40">
+                <div data-slot="table-container" className="w-full overflow-x-auto select-none">
+                    <table data-slot="table" className="w-full text-left border-collapse select-none text-[12px] tabular-nums">
+                        <thead data-slot="table-header" className="bg-[var(--rail)] border-b border-[var(--line)]">
+                            <tr data-slot="table-row">
                                 {visibleColumns.map((col) => (
                                     <th
                                         key={col.key}
+                                        data-slot="table-head"
                                         className={cn(
-                                            'py-3 px-4 text-xs font-bold uppercase tracking-wider text-neutral-800 dark:text-neutral-200 whitespace-nowrap',
+                                            'h-9 py-2 px-3.5 text-[11px] font-semibold text-[var(--ink-2)] bg-[var(--rail)] border-r border-r-[var(--hover)] last:border-r-0 whitespace-nowrap',
                                             col.className,
                                         )}
                                     >
@@ -317,12 +318,12 @@ export function DataTable<T>({
                                 ))}
                             </tr>
                         </thead>
-                        <tbody className="divide-y divide-neutral-200 dark:divide-neutral-800">
+                        <tbody data-slot="table-body" className="divide-y divide-[var(--line)]">
                             {displayData.length === 0 ? (
                                 <tr>
                                     <td
                                         colSpan={visibleColumns.length}
-                                        className="py-14 text-center text-neutral-500 text-sm"
+                                        className="py-12 text-center text-[var(--ink-3)] text-[12.5px]"
                                     >
                                         <div className="flex flex-col items-center justify-center gap-2">
                                             {emptyIcon}
@@ -339,8 +340,9 @@ export function DataTable<T>({
                                     return (
                                         <tr
                                             key={rowKey(row)}
+                                            data-slot="table-row"
                                             className={cn(
-                                                'hover:bg-neutral-50/60 dark:hover:bg-neutral-900/50 transition-colors',
+                                                'h-[38px] even:bg-[var(--subtle)] hover:bg-[var(--hover)] transition-colors',
                                                 onRowClick && 'cursor-pointer',
                                                 rowClassName?.(row),
                                             )}
@@ -349,12 +351,15 @@ export function DataTable<T>({
                                             {visibleColumns.map((col) => (
                                                 <td
                                                     key={col.key}
+                                                    data-slot="table-cell"
                                                     className={cn(
-                                                        'py-3.5 px-4 text-sm text-neutral-800 dark:text-neutral-200 align-middle',
+                                                        'h-[38px] py-1.5 px-3.5 text-[12px] text-[var(--ink)] border-r border-r-[var(--hover)] last:border-r-0 align-middle whitespace-nowrap',
                                                         col.className,
                                                     )}
                                                 >
-                                                    {col.render(row, index, meta)}
+                                                    <div className="max-h-[34px] overflow-hidden leading-[1.35] [&>*]:max-w-full">
+                                                        {col.render(row, index, meta)}
+                                                    </div>
                                                 </td>
                                             ))}
                                         </tr>
@@ -366,18 +371,17 @@ export function DataTable<T>({
                 </div>
 
                 {/* ─── Card Footer: Pagination ──────────────────────────────────────────── */}
-                <div className="px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-t border-neutral-200 dark:border-neutral-800 text-xs sm:text-sm text-neutral-600 dark:text-neutral-400">
-                    {/* Left: 0 row(s) */}
-                    <div>
-                        {pagination.total} row(s)
+                <div className="px-4 py-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-t border-[var(--line)] bg-[var(--canvas)] text-[12px] text-[var(--ink-3)]">
+                    <div className="tabular-nums">
+                        Menampilkan <span className="font-semibold text-[var(--ink)]">{pagination.total}</span> data
                     </div>
 
-                    {/* Right: Rows per page [ 10 ˅ ]   Page 1 of X   << < > >> */}
-                    <div className="flex items-center gap-4 self-end sm:self-center">
-                        <div className="flex items-center gap-2">
-                            <span>Rows per page</span>
+                    <div className="flex items-center gap-3 self-end sm:self-center">
+                        <div className="flex items-center gap-1.5">
+                            <span className="text-[11.5px]">Baris:</span>
                             <SearchableSelect
-                                className="w-24"
+                                className="w-20"
+                                clearable={false}
                                 value={pagination.per_page.toString()}
                                 onValueChange={(v) => v && handlePerPageChangeInternal(Number(v))}
                                 options={perPageOptions.map((n) => ({ value: n.toString(), label: n.toString() }))}
@@ -385,53 +389,53 @@ export function DataTable<T>({
                             />
                         </div>
 
-                        <div className="whitespace-nowrap">
-                            Page {pagination.total === 0 ? 0 : pagination.current_page} of {pagination.total === 0 ? 0 : pagination.last_page}
+                        <div className="whitespace-nowrap font-mono text-[11.5px] text-[var(--ink-2)] tabular-nums">
+                            Hal {pagination.total === 0 ? 0 : pagination.current_page} / {pagination.total === 0 ? 0 : pagination.last_page}
                         </div>
 
                         <div className="flex items-center gap-1">
                             <Button
                                 variant="outline"
                                 size="icon"
-                                className="size-8 rounded-none border border-neutral-200 bg-white dark:bg-neutral-900 text-neutral-600 dark:text-neutral-300 hover:text-neutral-900 hover:bg-neutral-50 disabled:opacity-30 disabled:pointer-events-none p-0 shadow-none"
-                                title="First page"
+                                className="size-7 rounded-[5px] p-0"
+                                title="Halaman Pertama"
                                 onClick={() => handlePageChangeInternal(1)}
                                 disabled={pagination.current_page <= 1}
                             >
-                                <ChevronsLeft className="size-4" />
+                                <ChevronsLeft className="size-3.5" />
                             </Button>
 
                             <Button
                                 variant="outline"
                                 size="icon"
-                                className="size-8 rounded-none border border-neutral-200 bg-white dark:bg-neutral-900 text-neutral-600 dark:text-neutral-300 hover:text-neutral-900 hover:bg-neutral-50 disabled:opacity-30 disabled:pointer-events-none p-0 shadow-none"
-                                title="Previous page"
+                                className="size-7 rounded-[5px] p-0"
+                                title="Sebelumnya"
                                 onClick={() => handlePageChangeInternal(pagination.current_page - 1)}
                                 disabled={pagination.current_page <= 1}
                             >
-                                <ChevronLeft className="size-4" />
+                                <ChevronLeft className="size-3.5" />
                             </Button>
 
                             <Button
                                 variant="outline"
                                 size="icon"
-                                className="size-8 rounded-none border border-neutral-200 bg-white dark:bg-neutral-900 text-neutral-600 dark:text-neutral-300 hover:text-neutral-900 hover:bg-neutral-50 disabled:opacity-30 disabled:pointer-events-none p-0 shadow-none"
-                                title="Next page"
+                                className="size-7 rounded-[5px] p-0"
+                                title="Berikutnya"
                                 onClick={() => handlePageChangeInternal(pagination.current_page + 1)}
                                 disabled={pagination.current_page >= pagination.last_page || pagination.total === 0}
                             >
-                                <ChevronRight className="size-4" />
+                                <ChevronRight className="size-3.5" />
                             </Button>
 
                             <Button
                                 variant="outline"
                                 size="icon"
-                                className="size-8 rounded-none border border-neutral-200 bg-white dark:bg-neutral-900 text-neutral-600 dark:text-neutral-300 hover:text-neutral-900 hover:bg-neutral-50 disabled:opacity-30 disabled:pointer-events-none p-0 shadow-none"
-                                title="Last page"
+                                className="size-7 rounded-[5px] p-0"
+                                title="Halaman Terakhir"
                                 onClick={() => handlePageChangeInternal(pagination.last_page)}
                                 disabled={pagination.current_page >= pagination.last_page || pagination.total === 0}
                             >
-                                <ChevronsRight className="size-4" />
+                                <ChevronsRight className="size-3.5" />
                             </Button>
                         </div>
                     </div>

@@ -64,7 +64,7 @@ export const StockOpnameCreate: React.FC = () => {
     if (loading) {
         return (
             <AppLayout>
-                <div className="w-full border border-neutral-200 dark:border-neutral-800 rounded-none bg-white dark:bg-neutral-950 p-12 text-center text-xs text-neutral-500 font-mono">
+                <div className="w-full border border-[var(--line)] rounded-[6px] bg-[var(--canvas)] p-12 text-center text-xs text-neutral-500 font-mono">
                     Memuat formulir stock opname...
                 </div>
             </AppLayout>
@@ -74,28 +74,28 @@ export const StockOpnameCreate: React.FC = () => {
     return (
         <AppLayout>
             <div className="w-full max-w-full space-y-4">
-                <form onSubmit={handleSubmit} className="w-full border border-neutral-200 dark:border-neutral-800 rounded-none bg-white dark:bg-neutral-950 overflow-hidden shadow-none">
+                <form onSubmit={handleSubmit} className="w-full border border-[var(--line)] rounded-[6px] bg-[var(--canvas)] overflow-hidden shadow-none">
                     
                     {/* Header Bar */}
-                    <div className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950">
+                    <div className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--line)] bg-[var(--canvas)]">
                         <div className="flex items-center gap-3">
                             <Button
                                 type="button"
                                 variant="outline"
                                 size="sm"
                                 onClick={() => navigate('/inventory/stock-opnames')}
-                                className="h-8 w-8 p-0 rounded-none border border-neutral-200 dark:border-neutral-800 shadow-none text-neutral-700 dark:text-neutral-300"
+                                className="h-8 w-8 p-0 rounded-[5px] border border-[var(--line)] shadow-none text-[var(--ink-2)]"
                                 title="Kembali"
                             >
                                 <ArrowLeft className="size-4" />
                             </Button>
 
                             <div className="flex items-center gap-2.5">
-                                <div className="size-8 bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 flex items-center justify-center font-bold text-sm shrink-0">
+                                <div className="size-8 rounded-[6px] bg-[var(--wa-tint)] text-[var(--wa)] border border-[var(--wa)]/15 flex items-center justify-center font-bold text-sm shrink-0">
                                     <CheckSquare className="size-4" />
                                 </div>
                                 <div>
-                                    <h1 className="text-sm font-bold uppercase tracking-tight text-neutral-900 dark:text-white">
+                                    <h1 className="text-sm font-bold uppercase tracking-tight text-[var(--ink)]">
                                         Mulai Sesi Stock Opname Fisik
                                     </h1>
                                     <p className="text-xs text-neutral-500 font-mono flex items-center gap-1.5 mt-0.5">
@@ -110,13 +110,13 @@ export const StockOpnameCreate: React.FC = () => {
                     <div className="p-4 space-y-4 w-full max-w-full">
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <div>
-                                <Label className="text-xs font-semibold text-neutral-700 dark:text-neutral-300">
+                                <Label className="text-xs font-semibold text-[var(--ink-2)]">
                                     Lokasi Gudang / Unit Opname
                                 </Label>
                                 <NativeSearchableSelect
                                     value={departmentId}
                                     onChange={(e) => setDepartmentId(e.target.value ? Number(e.target.value) : '')}
-                                    className="w-full mt-1.5 h-8 text-xs border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 rounded-none px-2 focus:outline-none"
+                                    className="w-full mt-1.5 h-8 text-xs border border-[var(--line)] bg-[var(--canvas)] rounded-[5px] px-2 focus:outline-none"
                                 >
                                     <option value="">[Gudang Pusat Logistik]</option>
                                     {departments.map((d) => (
@@ -131,40 +131,40 @@ export const StockOpnameCreate: React.FC = () => {
                             </div>
 
                             <div>
-                                <Label className="text-xs font-semibold text-neutral-700 dark:text-neutral-300">
+                                <Label className="text-xs font-semibold text-[var(--ink-2)]">
                                     Tanggal Pelaksanaan Opname <span className="text-red-500">*</span>
                                 </Label>
                                 <Input
                                     type="date"
                                     value={opnameDate}
                                     onChange={(e) => setOpnameDate(e.target.value)}
-                                    className="mt-1.5 h-8 text-xs rounded-none border-neutral-200 dark:border-neutral-800 shadow-none font-mono"
+                                    className="mt-1.5 h-8 text-xs rounded-[5px] border-[var(--line)] shadow-none font-mono"
                                     required
                                 />
                             </div>
                         </div>
 
                         <div>
-                            <Label className="text-xs font-semibold text-neutral-700 dark:text-neutral-300">
+                            <Label className="text-xs font-semibold text-[var(--ink-2)]">
                                 Catatan / Tim Penghitung Fisik
                             </Label>
                             <Input
                                 value={notes}
                                 onChange={(e) => setNotes(e.target.value)}
                                 placeholder="Contoh: Tim Opname A - Farmasi, Cut-off jam 22.00 WIB..."
-                                className="mt-1.5 h-8 text-xs rounded-none border-neutral-200 dark:border-neutral-800 shadow-none"
+                                className="mt-1.5 h-8 text-xs rounded-[5px] border-[var(--line)] shadow-none"
                             />
                         </div>
                     </div>
 
                     {/* Card Footer: Actions */}
-                    <div className="px-4 py-3 bg-neutral-50/60 dark:bg-neutral-900/40 border-t border-neutral-200 dark:border-neutral-800 flex items-center justify-end gap-2">
+                    <div className="px-4 py-3 bg-[var(--rail)] border-t border-[var(--line)] flex items-center justify-end gap-2">
                         <Button
                             type="button"
                             variant="outline"
                             size="sm"
                             onClick={() => navigate('/inventory/stock-opnames')}
-                            className="h-8 rounded-none border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 text-xs px-3 shadow-none"
+                            className="h-8 rounded-[5px] border border-[var(--line)] bg-[var(--canvas)] text-xs px-3 shadow-none"
                         >
                             Batal
                         </Button>
@@ -173,7 +173,7 @@ export const StockOpnameCreate: React.FC = () => {
                                 type="submit"
                                 size="sm"
                                 disabled={saving}
-                                className="bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 hover:bg-neutral-800 rounded-none h-8 px-4 text-xs font-semibold gap-1.5 shadow-none"
+                                className="bg-[var(--wa)] text-white hover:bg-[var(--wa-hover)] rounded-[5px] h-8 px-4 text-xs font-semibold gap-1.5 shadow-none"
                             >
                                 <Save className="size-3.5" />
                                 <span>{saving ? 'Menyimpan...' : 'Buka Lembar Opname'}</span>

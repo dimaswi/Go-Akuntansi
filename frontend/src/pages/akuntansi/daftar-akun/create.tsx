@@ -77,29 +77,29 @@ export default function DaftarAkunCreate() {
     return (
         <AppLayout breadcrumbs={breadcrumbs}>
             <div className="w-full max-w-full space-y-4">
-                {/* ─── Unified Card Container: KOTAK (rounded-none border border-neutral-200) ─── */}
-                <div className="w-full border border-neutral-200 dark:border-neutral-800 rounded-none bg-white dark:bg-neutral-950 overflow-hidden shadow-none">
+                {/* ─── Unified Card Container: KOTAK (rounded-[5px] border border-neutral-200) ─── */}
+                <div className="w-full border border-[var(--line)] rounded-[6px] bg-[var(--canvas)] overflow-hidden shadow-none">
 
                     {/* ─── Card Header: Kembali + Icon + Title ──────── */}
-                    <div className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950">
+                    <div className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--line)] bg-[var(--canvas)]">
                         <div className="flex items-center gap-3">
                             <Button
                                 type="button"
                                 variant="outline"
                                 size="sm"
                                 onClick={() => navigate('/akuntansi/daftar-akun')}
-                                className="h-8 w-8 p-0 rounded-none border border-neutral-200 dark:border-neutral-800 shadow-none text-neutral-700 dark:text-neutral-300"
+                                className="h-8 w-8 p-0 rounded-[5px] border border-[var(--line)] shadow-none text-[var(--ink-2)]"
                                 title="Kembali"
                             >
                                 <ArrowLeft className="size-4" />
                             </Button>
 
                             <div className="flex items-center gap-2.5">
-                                <div className="size-8 bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 flex items-center justify-center font-bold text-sm shrink-0">
+                                <div className="size-8 rounded-[6px] bg-[var(--wa-tint)] text-[var(--wa)] border border-[var(--wa)]/15 flex items-center justify-center font-bold text-sm shrink-0">
                                     <FolderTree className="size-4" />
                                 </div>
                                 <div>
-                                    <h1 className="text-sm font-bold uppercase tracking-tight text-neutral-900 dark:text-white">
+                                    <h1 className="text-sm font-bold uppercase tracking-tight text-[var(--ink)]">
                                         Tambah Akun Baru
                                     </h1>
                                     <p className="text-[11px] text-neutral-500 font-mono">
@@ -115,13 +115,13 @@ export default function DaftarAkunCreate() {
                         <div className="p-6 space-y-5">
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                                 <div className="space-y-1.5">
-                                    <label className="text-xs sm:text-sm font-semibold text-neutral-700 dark:text-neutral-300">
+                                    <label className="text-xs sm:text-sm font-semibold text-[var(--ink-2)]">
                                         Kode Akun <span className="text-rose-500">*</span>
                                     </label>
                                     <Input
                                         required
                                         placeholder="Contoh: 1-1110"
-                                        className="h-9 rounded-none border border-neutral-200 text-sm bg-white dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100 placeholder:text-neutral-400 shadow-none focus-visible:ring-1 focus-visible:ring-neutral-400"
+                                        className="h-9 rounded-[5px] border border-neutral-200 text-sm bg-[var(--canvas)] text-[var(--ink)] placeholder:text-neutral-400 shadow-none focus-visible:ring-1 focus-visible:ring-neutral-400"
                                         value={formData.kode_akun}
                                         onChange={(e) => setFormData({ ...formData, kode_akun: e.target.value })}
                                     />
@@ -129,13 +129,13 @@ export default function DaftarAkunCreate() {
                                 </div>
 
                                 <div className="space-y-1.5">
-                                    <label className="text-xs sm:text-sm font-semibold text-neutral-700 dark:text-neutral-300">
+                                    <label className="text-xs sm:text-sm font-semibold text-[var(--ink-2)]">
                                         Nama Akun <span className="text-rose-500">*</span>
                                     </label>
                                     <Input
                                         required
                                         placeholder="Contoh: Kas Kecil Operasional"
-                                        className="h-9 rounded-none border border-neutral-200 text-sm bg-white dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100 placeholder:text-neutral-400 shadow-none focus-visible:ring-1 focus-visible:ring-neutral-400"
+                                        className="h-9 rounded-[5px] border border-neutral-200 text-sm bg-[var(--canvas)] text-[var(--ink)] placeholder:text-neutral-400 shadow-none focus-visible:ring-1 focus-visible:ring-neutral-400"
                                         value={formData.nama_akun}
                                         onChange={(e) => setFormData({ ...formData, nama_akun: e.target.value })}
                                     />
@@ -144,7 +144,7 @@ export default function DaftarAkunCreate() {
 
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                                 <div className="space-y-1.5">
-                                    <label className="text-xs sm:text-sm font-semibold text-neutral-700 dark:text-neutral-300">
+                                    <label className="text-xs sm:text-sm font-semibold text-[var(--ink-2)]">
                                         Jenis Akun <span className="text-rose-500">*</span>
                                     </label>
                                     <SearchableSelect
@@ -172,7 +172,7 @@ export default function DaftarAkunCreate() {
                                 </div>
 
                                 <div className="space-y-1.5">
-                                    <label className="text-xs sm:text-sm font-semibold text-neutral-700 dark:text-neutral-300">
+                                    <label className="text-xs sm:text-sm font-semibold text-[var(--ink-2)]">
                                         Saldo Normal <span className="text-rose-500">*</span>
                                     </label>
                                     <SearchableSelect
@@ -190,7 +190,7 @@ export default function DaftarAkunCreate() {
                             </div>
 
                             <div className="space-y-1.5">
-                                <label className="text-xs sm:text-sm font-semibold text-neutral-700 dark:text-neutral-300">
+                                <label className="text-xs sm:text-sm font-semibold text-[var(--ink-2)]">
                                     Akun Induk (Parent Account)
                                 </label>
                                 <SearchableSelect
@@ -218,12 +218,12 @@ export default function DaftarAkunCreate() {
                             </div>
 
                             <div className="space-y-1.5">
-                                <label className="text-xs sm:text-sm font-semibold text-neutral-700 dark:text-neutral-300">
+                                <label className="text-xs sm:text-sm font-semibold text-[var(--ink-2)]">
                                     Keterangan
                                 </label>
                                 <Input
                                     placeholder="Deskripsi akun (opsional)"
-                                    className="h-9 rounded-none border border-neutral-200 text-sm bg-white dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100 placeholder:text-neutral-400 shadow-none focus-visible:ring-1 focus-visible:ring-neutral-400"
+                                    className="h-9 rounded-[5px] border border-neutral-200 text-sm bg-[var(--canvas)] text-[var(--ink)] placeholder:text-neutral-400 shadow-none focus-visible:ring-1 focus-visible:ring-neutral-400"
                                     value={formData.keterangan}
                                     onChange={(e) => setFormData({ ...formData, keterangan: e.target.value })}
                                 />
@@ -231,12 +231,12 @@ export default function DaftarAkunCreate() {
                         </div>
 
                         {/* ─── Card Footer: Actions ───────────────────────────────────── */}
-                        <div className="px-6 py-4 bg-neutral-50/50 dark:bg-neutral-900/50 border-t border-neutral-200 dark:border-neutral-800 flex items-center justify-end gap-2.5">
+                        <div className="px-6 py-4 bg-neutral-50/50 dark:bg-neutral-900/50 border-t border-[var(--line)] flex items-center justify-end gap-2.5">
                             <Button
                                 type="button"
                                 variant="outline"
                                 onClick={() => navigate('/akuntansi/daftar-akun')}
-                                className="h-9 px-4 rounded-none border border-neutral-200 bg-white dark:bg-neutral-900 text-xs sm:text-sm font-medium text-neutral-700 dark:text-neutral-200 hover:bg-neutral-50 shadow-none"
+                                className="h-9 px-4 rounded-[5px] border border-neutral-200 bg-[var(--canvas)] text-xs sm:text-sm font-medium text-neutral-700 dark:text-neutral-200 hover:bg-neutral-50 shadow-none"
                             >
                                 Batal
                             </Button>
@@ -244,7 +244,7 @@ export default function DaftarAkunCreate() {
                                 <Button
                                     type="submit"
                                     disabled={loading}
-                                    className="h-9 px-5 rounded-none bg-black text-white hover:bg-neutral-800 text-xs sm:text-sm font-semibold gap-1.5 shadow-none"
+                                    className="h-9 px-5 rounded-[5px] bg-black text-white hover:bg-neutral-800 text-xs sm:text-sm font-semibold gap-1.5 shadow-none"
                                 >
                                     <Save className="size-4" />
                                     Simpan Akun

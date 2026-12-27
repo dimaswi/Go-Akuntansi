@@ -63,7 +63,7 @@ const DEFAULT_LABA_RUGI_PARENTS: Record<string, string> = {
 // Helper warna angka: jika negatif/minus selalu merah
 const getAmountColor = (
     amount: number | string,
-    defaultColor: string = 'text-neutral-900 dark:text-neutral-100'
+    defaultColor: string = 'text-[var(--ink)]'
 ) => {
     const val = Number(amount || 0);
     if (val < 0) {
@@ -223,7 +223,7 @@ export default function LaporanLabaRugi() {
         <AppLayout breadcrumbs={breadcrumbs}>
             <div className="w-full max-w-full">
                 {/* ─── Satu Container Utuh (Unified Single Container) ─────────── */}
-                <div className="w-full border border-neutral-200 dark:border-neutral-800 rounded-none bg-white dark:bg-neutral-950 overflow-hidden shadow-none">
+                <div className="w-full border border-[var(--line)] rounded-[6px] bg-[var(--canvas)] overflow-hidden shadow-none">
 
                     {/* 1. Header Bar: Title, Back & Action Buttons */}
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4">
@@ -233,18 +233,18 @@ export default function LaporanLabaRugi() {
                                 variant="outline"
                                 size="sm"
                                 onClick={() => navigate('/akuntansi/laporan-keuangan')}
-                                className="h-8 w-8 p-0 rounded-none border border-neutral-200 dark:border-neutral-800 text-neutral-700 dark:text-neutral-300"
+                                className="h-8 w-8 p-0 rounded-[5px] border border-[var(--line)] text-[var(--ink-2)]"
                                 title="Kembali ke Daftar Laporan"
                             >
                                 <ArrowLeft className="size-4" />
                             </Button>
 
-                            <div className="size-8 bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 flex items-center justify-center font-bold text-sm shrink-0">
+                            <div className="size-8 rounded-[6px] bg-[var(--wa-tint)] text-[var(--wa)] border border-[var(--wa)]/15 flex items-center justify-center font-bold text-sm shrink-0">
                                 <TrendingUp className="size-4" />
                             </div>
 
                             <div>
-                                <h1 className="text-sm font-bold tracking-tight text-neutral-900 dark:text-white uppercase">
+                                <h1 className="text-sm font-bold tracking-tight text-[var(--ink)] uppercase">
                                     Laporan Laba Rugi Komprehensif (Income Statement)
                                 </h1>
                                 <p className="text-[11px] text-neutral-500">
@@ -263,7 +263,7 @@ export default function LaporanLabaRugi() {
                                 variant="outline"
                                 size="sm"
                                 onClick={() => toggleAll(allGroups)}
-                                className="h-8 rounded-none border border-neutral-200 dark:border-neutral-800 text-xs px-2.5 gap-1.5"
+                                className="h-8 rounded-[5px] border border-[var(--line)] text-xs px-2.5 gap-1.5"
                                 title={isAllCollapsed ? 'Buka Semua Hierarki' : 'Tutup Semua Hierarki'}
                             >
                                 <ChevronsUpDown className="size-3.5" />
@@ -276,7 +276,7 @@ export default function LaporanLabaRugi() {
                                 size="sm"
                                 onClick={fetchLabaRugi}
                                 disabled={loading}
-                                className="h-8 rounded-none border border-neutral-200 dark:border-neutral-800 text-xs px-2.5"
+                                className="h-8 rounded-[5px] border border-[var(--line)] text-xs px-2.5"
                                 title="Segarkan Data"
                             >
                                 <RefreshCw className={cn('size-3.5', loading && 'animate-spin')} />
@@ -285,17 +285,17 @@ export default function LaporanLabaRugi() {
                     </div>
 
                     {/* 2. Dedicated Filter / Parameter Strip */}
-                    <div className="border-t border-b border-neutral-200 dark:border-neutral-800 bg-neutral-50/70 dark:bg-neutral-900/40 px-4 py-2.5 flex flex-col md:flex-row md:items-center justify-between gap-3">
+                    <div className="border-t border-b border-[var(--line)] bg-neutral-50/70 dark:bg-neutral-900/40 px-4 py-2.5 flex flex-col md:flex-row md:items-center justify-between gap-3">
                         {/* AJP Checkbox */}
                         <div className="flex items-center gap-3">
-                            <label className="flex items-center gap-1.5 px-2.5 py-1 border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 text-xs cursor-pointer hover:bg-neutral-100/50 dark:hover:bg-neutral-800/60 select-none">
+                            <label className="flex items-center gap-1.5 px-2.5 py-1 border border-[var(--line)] bg-[var(--canvas)] text-xs cursor-pointer hover:bg-neutral-100/50 dark:hover:bg-neutral-800/60 select-none">
                                 <input
                                     type="checkbox"
                                     checked={includePenyesuaian}
                                     onChange={(e) => setIncludePenyesuaian(e.target.checked)}
-                                    className="size-3.5 rounded-none accent-neutral-900 dark:accent-neutral-100 cursor-pointer"
+                                    className="size-3.5 rounded-[5px] accent-neutral-900 dark:accent-neutral-100 cursor-pointer"
                                 />
-                                <span className="font-medium text-neutral-700 dark:text-neutral-300">
+                                <span className="font-medium text-[var(--ink-2)]">
                                     Sertakan Jurnal Penyesuaian (AJP)
                                 </span>
                             </label>
@@ -309,13 +309,13 @@ export default function LaporanLabaRugi() {
                             <span className="text-[11px] font-semibold text-neutral-500 uppercase tracking-wider">
                                 Rentang:
                             </span>
-                            <div className="flex items-center gap-1.5 border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 px-2.5 py-1 text-xs">
+                            <div className="flex items-center gap-1.5 border border-[var(--line)] bg-[var(--canvas)] px-2.5 py-1 text-xs">
                                 <Calendar className="size-3.5 text-neutral-400" />
                                 <input
                                     type="date"
                                     value={startDate}
                                     onChange={(e) => setStartDate(e.target.value)}
-                                    className="bg-transparent border-none outline-none font-mono text-neutral-800 dark:text-neutral-200 text-xs"
+                                    className="bg-transparent border-none outline-none font-mono text-[var(--ink)] text-xs"
                                     title="Tanggal Mulai"
                                 />
                                 <span className="text-neutral-400 text-xs">s/d</span>
@@ -323,7 +323,7 @@ export default function LaporanLabaRugi() {
                                     type="date"
                                     value={endDate}
                                     onChange={(e) => setEndDate(e.target.value)}
-                                    className="bg-transparent border-none outline-none font-mono text-neutral-800 dark:text-neutral-200 text-xs"
+                                    className="bg-transparent border-none outline-none font-mono text-[var(--ink)] text-xs"
                                     title="Tanggal Akhir"
                                 />
                             </div>
@@ -331,7 +331,7 @@ export default function LaporanLabaRugi() {
                     </div>
 
                     {/* 3. Summary Metric Cards (Integral KPI Strip) */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-neutral-200 dark:divide-neutral-800 border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[var(--line)] border-b border-[var(--line)] bg-[var(--canvas)]">
                         {/* Pendapatan */}
                         <div className="p-4">
                             <div className="flex items-center justify-between pb-1">
@@ -406,7 +406,7 @@ export default function LaporanLabaRugi() {
                             </div>
                             <div className={cn(
                                 "text-lg font-bold font-mono mt-0.5",
-                                Number(netProfitMargin) < 0 ? "text-rose-600 dark:text-rose-400" : "text-neutral-900 dark:text-neutral-100"
+                                Number(netProfitMargin) < 0 ? "text-rose-600 dark:text-rose-400" : "text-[var(--ink)]"
                             )}>
                                 {netProfitMargin}%
                             </div>
@@ -420,7 +420,7 @@ export default function LaporanLabaRugi() {
                     <div className="overflow-x-auto">
                         <table className="w-full text-xs border-collapse">
                             <thead>
-                                <tr className="border-b border-neutral-200 dark:border-neutral-800 bg-neutral-100/60 dark:bg-neutral-900/60 text-neutral-600 dark:text-neutral-400">
+                                <tr className="border-b border-[var(--line)] bg-neutral-100/60 dark:bg-neutral-900/60 text-[var(--ink-2)]">
                                     <th className="py-2.5 px-3 text-left font-semibold w-10 text-center">#</th>
                                     <th className="py-2.5 px-3 text-left font-semibold w-32 uppercase tracking-wider text-[11px]">Kode Akun</th>
                                     <th className="py-2.5 px-3 text-left font-semibold uppercase tracking-wider text-[11px]">Nama Rekening / Uraian Akun</th>
@@ -428,10 +428,10 @@ export default function LaporanLabaRugi() {
                                     <th className="py-2.5 px-3 text-center font-semibold w-20 uppercase tracking-wider text-[11px]">Aksi</th>
                                 </tr>
                             </thead>
-                            <tbody className="divide-y divide-neutral-200 dark:divide-neutral-800">
+                            <tbody className="divide-y divide-[var(--line)]">
 
                                 {/* ─── 1. SEKSI PENDAPATAN ─── */}
-                                <tr className="bg-neutral-100 dark:bg-neutral-900 border-t border-b border-neutral-200 dark:border-neutral-800 font-bold text-neutral-900 dark:text-neutral-100">
+                                <tr className="bg-[var(--rail)] border-t border-b border-[var(--line)] font-bold text-[var(--ink)]">
                                     <td className="py-2.5 px-3 text-center">
                                         <TrendingUp className={cn("size-3.5 mx-auto", totalPendapatan < 0 ? "text-rose-600" : "text-emerald-600")} />
                                     </td>
@@ -473,14 +473,14 @@ export default function LaporanLabaRugi() {
                                                         )}
                                                     </td>
                                                     <td className="py-2 px-3">
-                                                        <span className="font-mono font-bold text-neutral-800 dark:text-neutral-200 bg-neutral-200/70 dark:bg-neutral-800 px-1.5 py-0.5 text-[11px]">
+                                                        <span className="font-mono font-bold text-[var(--ink)] bg-neutral-200/70 dark:bg-neutral-800 px-1.5 py-0.5 text-[11px]">
                                                             {group.code}
                                                         </span>
                                                     </td>
-                                                    <td className="py-2 px-3 font-semibold text-neutral-900 dark:text-neutral-100">
+                                                    <td className="py-2 px-3 font-semibold text-[var(--ink)]">
                                                         <div className="flex items-center gap-2">
                                                             <span>{group.name}</span>
-                                                            <span className="text-[11px] font-normal text-neutral-400 bg-neutral-200/50 dark:bg-neutral-800/60 px-1.5 py-0.2 rounded-none">
+                                                            <span className="text-[11px] font-normal text-neutral-400 bg-neutral-200/50 dark:bg-neutral-800/60 px-1.5 py-0.2 rounded-[5px]">
                                                                 {group.items.length} rekening
                                                             </span>
                                                         </div>
@@ -509,7 +509,7 @@ export default function LaporanLabaRugi() {
                                                             <td className="py-1.5 px-3 font-mono text-neutral-500 pl-6">
                                                                 {item.kode_akun}
                                                             </td>
-                                                            <td className="py-1.5 px-3 text-neutral-800 dark:text-neutral-200 pl-4">
+                                                            <td className="py-1.5 px-3 text-[var(--ink)] pl-4">
                                                                 {item.nama_akun}
                                                             </td>
                                                             <td className={cn(
@@ -554,7 +554,7 @@ export default function LaporanLabaRugi() {
                                 </tr>
 
                                 {/* ─── 2. SEKSI BEBAN ─── */}
-                                <tr className="bg-neutral-100 dark:bg-neutral-900 border-t border-b border-neutral-200 dark:border-neutral-800 font-bold text-neutral-900 dark:text-neutral-100">
+                                <tr className="bg-[var(--rail)] border-t border-b border-[var(--line)] font-bold text-[var(--ink)]">
                                     <td className="py-2.5 px-3 text-center">
                                         <TrendingDown className="size-3.5 text-rose-600 mx-auto" />
                                     </td>
@@ -596,14 +596,14 @@ export default function LaporanLabaRugi() {
                                                         )}
                                                     </td>
                                                     <td className="py-2 px-3">
-                                                        <span className="font-mono font-bold text-neutral-800 dark:text-neutral-200 bg-neutral-200/70 dark:bg-neutral-800 px-1.5 py-0.5 text-[11px]">
+                                                        <span className="font-mono font-bold text-[var(--ink)] bg-neutral-200/70 dark:bg-neutral-800 px-1.5 py-0.5 text-[11px]">
                                                             {group.code}
                                                         </span>
                                                     </td>
-                                                    <td className="py-2 px-3 font-semibold text-neutral-900 dark:text-neutral-100">
+                                                    <td className="py-2 px-3 font-semibold text-[var(--ink)]">
                                                         <div className="flex items-center gap-2">
                                                             <span>{group.name}</span>
-                                                            <span className="text-[11px] font-normal text-neutral-400 bg-neutral-200/50 dark:bg-neutral-800/60 px-1.5 py-0.2 rounded-none">
+                                                            <span className="text-[11px] font-normal text-neutral-400 bg-neutral-200/50 dark:bg-neutral-800/60 px-1.5 py-0.2 rounded-[5px]">
                                                                 {group.items.length} rekening
                                                             </span>
                                                         </div>
@@ -632,7 +632,7 @@ export default function LaporanLabaRugi() {
                                                             <td className="py-1.5 px-3 font-mono text-neutral-500 pl-6">
                                                                 {item.kode_akun}
                                                             </td>
-                                                            <td className="py-1.5 px-3 text-neutral-800 dark:text-neutral-200 pl-4">
+                                                            <td className="py-1.5 px-3 text-[var(--ink)] pl-4">
                                                                 {item.nama_akun}
                                                             </td>
                                                             <td className={cn(
@@ -718,9 +718,9 @@ export default function LaporanLabaRugi() {
                     </div>
 
                     {/* 5. Bottom Accounting Footnote */}
-                    <div className="border-t border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900/50 p-3 text-[11px] text-neutral-500 flex flex-col sm:flex-row items-center justify-between gap-2">
+                    <div className="border-t border-[var(--line)] bg-neutral-50 dark:bg-neutral-900/50 p-3 text-[11px] text-neutral-500 flex flex-col sm:flex-row items-center justify-between gap-2">
                         <div>
-                            <span className="font-semibold text-neutral-700 dark:text-neutral-300">Catatan Rekonsiliasi: </span>
+                            <span className="font-semibold text-[var(--ink-2)]">Catatan Rekonsiliasi: </span>
                             Nilai Laba (Rugi) Bersih Periode Berjalan ({formatRupiah(labaBersih)}) otomatis terakumulasi ke dalam baris Ekuitas pada Laporan Posisi Keuangan (Neraca).
                         </div>
                         <div className="font-mono text-[11px] text-neutral-400">

@@ -175,27 +175,27 @@ export default function JurnalCreate() {
         <AppLayout breadcrumbs={breadcrumbs}>
             <div className="w-full max-w-full">
                 {/* ─── Satu Kontainer Card Utuh (Single Unified Card Container) ──── */}
-                <div className="w-full border border-neutral-200 dark:border-neutral-800 rounded-none bg-white dark:bg-neutral-950 overflow-hidden shadow-none">
+                <div className="w-full border border-[var(--line)] rounded-[6px] bg-[var(--canvas)] overflow-hidden shadow-none">
                     {/* 1. Header Bar: Icon-Only Back Button + Title on Left, Empty beside Title */}
-                    <div className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950">
+                    <div className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--line)] bg-[var(--canvas)]">
                         <div className="flex items-center gap-3">
                             <Button
                                 type="button"
                                 variant="outline"
                                 size="sm"
                                 onClick={() => navigate('/akuntansi/jurnal')}
-                                className="h-8 w-8 p-0 rounded-none border border-neutral-200 dark:border-neutral-800 shadow-none text-neutral-700 dark:text-neutral-300"
+                                className="h-8 w-8 p-0 rounded-[5px] border border-[var(--line)] shadow-none text-[var(--ink-2)]"
                                 title="Kembali"
                             >
                                 <ArrowLeft className="size-4" />
                             </Button>
 
                             <div className="flex items-center gap-2.5">
-                                <div className="size-8 bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 flex items-center justify-center font-bold text-sm shrink-0">
+                                <div className="size-8 rounded-[6px] bg-[var(--wa-tint)] text-[var(--wa)] border border-[var(--wa)]/15 flex items-center justify-center font-bold text-sm shrink-0">
                                     <BookOpen className="size-4" />
                                 </div>
                                 <div>
-                                    <h1 className="text-sm font-bold uppercase tracking-tight text-neutral-900 dark:text-white">
+                                    <h1 className="text-sm font-bold uppercase tracking-tight text-[var(--ink)]">
                                         Tambah Jurnal Baru
                                     </h1>
                                     <p className="text-[11px] text-neutral-500 font-mono">
@@ -207,11 +207,11 @@ export default function JurnalCreate() {
                     </div>
 
                     {/* 2. Form Parameter Strip (Informasi Header) */}
-                    <div className="p-4 border-b border-neutral-200 dark:border-neutral-800 bg-neutral-50/70 dark:bg-neutral-900/40">
+                    <div className="p-4 border-b border-[var(--line)] bg-neutral-50/70 dark:bg-neutral-900/40">
                         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                             {/* Nomor Jurnal */}
                             <div>
-                                <label className="text-[11px] font-semibold text-neutral-600 dark:text-neutral-400 uppercase tracking-wider block mb-1">
+                                <label className="text-[11px] font-semibold text-[var(--ink-2)] uppercase tracking-wider block mb-1">
                                     No. Jurnal (Otomatis jika kosong)
                                 </label>
                                 <Input
@@ -219,32 +219,32 @@ export default function JurnalCreate() {
                                     placeholder="Auto: JE/YYYY/MM/XXXX"
                                     value={nomorJurnal}
                                     onChange={(e) => setNomorJurnal(e.target.value)}
-                                    className="h-8 text-xs rounded-none border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-none font-mono"
+                                    className="h-8 text-xs rounded-[5px] border-[var(--line)] bg-[var(--canvas)] shadow-none font-mono"
                                 />
                             </div>
 
                             {/* Tanggal Transaksi */}
                             <div>
-                                <label className="text-[11px] font-semibold text-neutral-600 dark:text-neutral-400 uppercase tracking-wider block mb-1">
+                                <label className="text-[11px] font-semibold text-[var(--ink-2)] uppercase tracking-wider block mb-1">
                                     Tanggal Transaksi <span className="text-rose-500">*</span>
                                 </label>
                                 <Input
                                     type="date"
                                     value={tanggal}
                                     onChange={(e) => setTanggal(e.target.value)}
-                                    className="h-8 text-xs rounded-none border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-none"
+                                    className="h-8 text-xs rounded-[5px] border-[var(--line)] bg-[var(--canvas)] shadow-none"
                                 />
                             </div>
 
                             {/* Jenis Referensi */}
                             <div>
-                                <label className="text-[11px] font-semibold text-neutral-600 dark:text-neutral-400 uppercase tracking-wider block mb-1">
+                                <label className="text-[11px] font-semibold text-[var(--ink-2)] uppercase tracking-wider block mb-1">
                                     Jenis Referensi
                                 </label>
                                 <NativeSearchableSelect
                                     value={jenisReferensi}
                                     onChange={(e) => setJenisReferensi(e.target.value)}
-                                    className="h-8 w-full border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 px-2.5 text-xs text-neutral-900 dark:text-neutral-100 rounded-none shadow-none cursor-pointer"
+                                    className="h-8 w-full border border-[var(--line)] bg-[var(--canvas)] px-2.5 text-xs text-[var(--ink)] rounded-[5px] shadow-none cursor-pointer"
                                 >
                                     <option value="manual">Manual</option>
                                     <option value="kas">Kas</option>
@@ -257,7 +257,7 @@ export default function JurnalCreate() {
 
                             {/* Nomor Referensi */}
                             <div>
-                                <label className="text-[11px] font-semibold text-neutral-600 dark:text-neutral-400 uppercase tracking-wider block mb-1">
+                                <label className="text-[11px] font-semibold text-[var(--ink-2)] uppercase tracking-wider block mb-1">
                                     No. Referensi (Dokumen Sumber)
                                 </label>
                                 <Input
@@ -265,14 +265,14 @@ export default function JurnalCreate() {
                                     placeholder="Contoh: INV-001, BKK-01"
                                     value={nomorReferensi}
                                     onChange={(e) => setNomorReferensi(e.target.value)}
-                                    className="h-8 text-xs rounded-none border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-none font-mono"
+                                    className="h-8 text-xs rounded-[5px] border-[var(--line)] bg-[var(--canvas)] shadow-none font-mono"
                                 />
                             </div>
                         </div>
 
                         {/* Keterangan Transaksi Header */}
                         <div className="mt-3">
-                            <label className="text-[11px] font-semibold text-neutral-600 dark:text-neutral-400 uppercase tracking-wider block mb-1">
+                            <label className="text-[11px] font-semibold text-[var(--ink-2)] uppercase tracking-wider block mb-1">
                                 Uraian / Keterangan Jurnal <span className="text-rose-500">*</span>
                             </label>
                             <Input
@@ -280,15 +280,15 @@ export default function JurnalCreate() {
                                 placeholder="Deskripsi ringkas transaksi keuangan..."
                                 value={keterangan}
                                 onChange={(e) => setKeterangan(e.target.value)}
-                                className="h-8 text-xs rounded-none border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-none"
+                                className="h-8 text-xs rounded-[5px] border-[var(--line)] bg-[var(--canvas)] shadow-none"
                             />
                         </div>
                     </div>
 
                     {/* 3. Subheader: Action Tambah Baris (Above Table) */}
-                    <div className="p-3 border-b border-neutral-200 dark:border-neutral-800 bg-neutral-50/50 dark:bg-neutral-900/50 flex items-center justify-between">
+                    <div className="p-3 border-b border-[var(--line)] bg-neutral-50/50 dark:bg-neutral-900/50 flex items-center justify-between">
                         <div>
-                            <span className="text-xs font-bold uppercase tracking-wider text-neutral-800 dark:text-neutral-200">
+                            <span className="text-xs font-bold uppercase tracking-wider text-[var(--ink)]">
                                 Detail Debit & Kredit (Minimal 2 Baris)
                             </span>
                             <p className="text-[11px] text-neutral-500 font-mono">
@@ -300,7 +300,7 @@ export default function JurnalCreate() {
                             variant="outline"
                             size="sm"
                             onClick={handleAddRow}
-                            className="h-7 text-xs rounded-none border border-neutral-200 dark:border-neutral-800 px-3 gap-1.5 shadow-none"
+                            className="h-7 text-xs rounded-[5px] border border-[var(--line)] px-3 gap-1.5 shadow-none"
                         >
                             <Plus className="size-3.5" />
                             <span>Tambah Baris Akun</span>
@@ -311,7 +311,7 @@ export default function JurnalCreate() {
                     <div className="overflow-x-auto">
                         <table className="w-full text-xs border-collapse">
                             <thead>
-                                <tr className="border-b border-neutral-200 dark:border-neutral-800 bg-neutral-100/70 dark:bg-neutral-900/80 text-[11px] font-semibold text-neutral-600 dark:text-neutral-400 uppercase tracking-wider">
+                                <tr className="border-b border-[var(--line)] bg-neutral-100/70 dark:bg-neutral-900/80 text-[11px] font-semibold text-[var(--ink-2)] uppercase tracking-wider">
                                     <th className="py-2.5 px-3 text-left w-10">No</th>
                                     <th className="py-2.5 px-3 text-left w-72 sm:w-80">
                                         Rekening Akun <span className="text-rose-500">*</span>
@@ -322,7 +322,7 @@ export default function JurnalCreate() {
                                     <th className="py-2.5 px-3 text-center w-12">Aksi</th>
                                 </tr>
                             </thead>
-                            <tbody className="divide-y divide-neutral-100 dark:divide-neutral-900">
+                            <tbody className="divide-y divide-[var(--line)]">
                                 {rows.map((row, idx) => (
                                     <tr key={idx} className="hover:bg-neutral-50/50 dark:hover:bg-neutral-900/40">
                                         <td className="py-2 px-3 font-mono text-neutral-500 text-center">
@@ -336,7 +336,7 @@ export default function JurnalCreate() {
                                                     handleRowChange(idx, 'daftar_akun_id', val ? Number(val) : 0)
                                                 }
                                                 placeholder="Pilih rekening akun..."
-                                                className="h-8 text-xs rounded-none border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-none w-full"
+                                                className="h-8 text-xs rounded-[5px] border-[var(--line)] bg-[var(--canvas)] shadow-none w-full"
                                             />
                                         </td>
                                         <td className="py-2 px-3">
@@ -345,7 +345,7 @@ export default function JurnalCreate() {
                                                 placeholder={keterangan || 'Keterangan transaksi...'}
                                                 value={row.keterangan}
                                                 onChange={(e) => handleRowChange(idx, 'keterangan', e.target.value)}
-                                                className="h-8 text-xs rounded-none border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-none"
+                                                className="h-8 text-xs rounded-[5px] border-[var(--line)] bg-[var(--canvas)] shadow-none"
                                             />
                                         </td>
                                         <td className="py-2 px-3">
@@ -362,7 +362,7 @@ export default function JurnalCreate() {
                                                         e.target.value === '' ? 0 : parseFloat(e.target.value) || 0,
                                                     )
                                                 }
-                                                className="h-8 text-xs rounded-none border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-none text-right font-mono"
+                                                className="h-8 text-xs rounded-[5px] border-[var(--line)] bg-[var(--canvas)] shadow-none text-right font-mono"
                                             />
                                         </td>
                                         <td className="py-2 px-3">
@@ -379,7 +379,7 @@ export default function JurnalCreate() {
                                                         e.target.value === '' ? 0 : parseFloat(e.target.value) || 0,
                                                     )
                                                 }
-                                                className="h-8 text-xs rounded-none border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-none text-right font-mono"
+                                                className="h-8 text-xs rounded-[5px] border-[var(--line)] bg-[var(--canvas)] shadow-none text-right font-mono"
                                             />
                                         </td>
                                         <td className="py-2 px-3 text-center">
@@ -445,13 +445,13 @@ export default function JurnalCreate() {
                     </div>
 
                     {/* 6. Footer Submission Bar */}
-                    <div className="p-4 bg-white dark:bg-neutral-950 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div className="p-4 bg-[var(--canvas)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <Button
                             type="button"
                             variant="outline"
                             size="sm"
                             onClick={() => navigate('/akuntansi/jurnal')}
-                            className="h-8 rounded-none border border-neutral-200 dark:border-neutral-800 text-xs px-3 shadow-none"
+                            className="h-8 rounded-[5px] border border-[var(--line)] text-xs px-3 shadow-none"
                         >
                             Batal
                         </Button>
@@ -464,7 +464,7 @@ export default function JurnalCreate() {
                                     size="sm"
                                     disabled={loading || !isBalanced}
                                     onClick={() => handleSave(true, false)}
-                                    className="h-8 rounded-none border border-neutral-200 dark:border-neutral-800 text-xs px-3 gap-1.5 shadow-none"
+                                    className="h-8 rounded-[5px] border border-[var(--line)] text-xs px-3 gap-1.5 shadow-none"
                                     title="Simpan sebagai draft dan buat jurnal baru lagi"
                                 >
                                     <RotateCcw className="size-3.5" />
@@ -476,7 +476,7 @@ export default function JurnalCreate() {
                                     size="sm"
                                     disabled={loading || !isBalanced}
                                     onClick={() => handleSave(false, false)}
-                                    className="h-8 rounded-none bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 hover:bg-neutral-800 text-xs px-3.5 gap-1.5 shadow-none"
+                                    className="h-8 rounded-[5px] bg-[var(--wa)] text-white hover:bg-[var(--wa-hover)] text-xs px-3.5 gap-1.5 shadow-none"
                                 >
                                     <Save className="size-3.5" />
                                     <span>Simpan sebagai Draft</span>

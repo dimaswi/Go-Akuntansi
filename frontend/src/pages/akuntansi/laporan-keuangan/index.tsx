@@ -125,15 +125,15 @@ export default function LaporanKeuanganIndex() {
         <AppLayout breadcrumbs={breadcrumbs}>
             <div className="w-full max-w-full">
                 {/* ─── Satu Kontainer Card Utuh (Single Unified Card Container) ──── */}
-                <div className="w-full border border-neutral-200 dark:border-neutral-800 rounded-none bg-white dark:bg-neutral-950 shadow-none">
+                <div className="w-full border border-[var(--line)] rounded-[6px] bg-[var(--canvas)] shadow-none">
                     {/* Header: Title, Search, and Action Buttons */}
-                    <div className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950">
+                    <div className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--line)] bg-[var(--canvas)]">
                         <div className="flex items-center gap-2.5">
-                            <div className="size-8 bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 flex items-center justify-center font-bold text-sm shrink-0">
+                            <div className="size-8 rounded-[6px] bg-[var(--wa-tint)] text-[var(--wa)] border border-[var(--wa)]/15 flex items-center justify-center font-bold text-sm shrink-0">
                                 <FileText className="size-4" />
                             </div>
                             <div>
-                                <h1 className="text-sm font-bold tracking-tight text-neutral-900 dark:text-white uppercase">
+                                <h1 className="text-sm font-bold tracking-tight text-[var(--ink)] uppercase">
                                     Daftar Laporan Keuangan (Financial Statements)
                                 </h1>
                                 <p className="text-[11px] text-neutral-500">
@@ -151,15 +151,15 @@ export default function LaporanKeuanganIndex() {
                                     placeholder="Cari laporan keuangan..."
                                     value={searchTerm}
                                     onChange={(e) => setSearchTerm(e.target.value)}
-                                    className="h-8 pl-8 text-xs rounded-none border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-none"
+                                    className="h-8 pl-8 text-xs rounded-[5px] border-[var(--line)] bg-[var(--canvas)] shadow-none"
                                 />
                             </div>
                         </div>
                     </div>
 
                     {/* Table Sub-header Strip */}
-                    <div className="px-4 py-2 border-b border-neutral-200 dark:border-neutral-800 bg-neutral-50/50 dark:bg-neutral-900/50 flex items-center justify-between">
-                        <span className="text-[11px] font-bold uppercase tracking-wider text-neutral-800 dark:text-neutral-200">
+                    <div className="px-4 py-2 border-b border-[var(--line)] bg-neutral-50/50 dark:bg-neutral-900/50 flex items-center justify-between">
+                        <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--ink)]">
                             Tabel Katalog Laporan ({filteredLaporan.length} Jenis Laporan)
                         </span>
                         <span className="text-[11px] text-neutral-400 font-mono">
@@ -171,7 +171,7 @@ export default function LaporanKeuanganIndex() {
                     <div className="overflow-x-auto">
                         <table className="w-full text-xs border-collapse">
                             <thead>
-                                <tr className="border-b border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900 text-[11px] font-bold text-neutral-600 dark:text-neutral-400 uppercase tracking-wider">
+                                <tr className="border-b border-[var(--line)] bg-neutral-50 dark:bg-neutral-900 text-[11px] font-bold text-[var(--ink-2)] uppercase tracking-wider">
                                     <th className="py-2.5 px-4 text-left w-20">Kode</th>
                                     <th className="py-2.5 px-4 text-left w-64">Nama Laporan</th>
                                     <th className="py-2.5 px-4 text-left">Deskripsi & Fungsi</th>
@@ -194,15 +194,15 @@ export default function LaporanKeuanganIndex() {
                                             <tr
                                                 key={item.id}
                                                 className={cn(
-                                                    'hover:bg-neutral-50 dark:hover:bg-neutral-900/50 transition-colors',
+                                                    'hover:bg-[var(--hover)] transition-colors',
                                                     index % 2 === 0
-                                                        ? 'bg-white dark:bg-neutral-950'
+                                                        ? 'bg-[var(--canvas)]'
                                                         : 'bg-neutral-50/20 dark:bg-neutral-900/20'
                                                 )}
                                             >
                                                 {/* Kode Laporan */}
-                                                <td className="py-3 px-4 font-mono font-bold text-neutral-900 dark:text-neutral-100">
-                                                    <span className="bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 px-1.5 py-0.5 text-[11px]">
+                                                <td className="py-3 px-4 font-mono font-bold text-[var(--ink)]">
+                                                    <span className="bg-[var(--rail)] border border-[var(--line)] px-1.5 py-0.5 text-[11px]">
                                                         {item.kode}
                                                     </span>
                                                 </td>
@@ -211,10 +211,10 @@ export default function LaporanKeuanganIndex() {
                                                 <td className="py-3 px-4">
                                                     <div className="flex items-center gap-2.5">
                                                         <div className="size-7 bg-neutral-100 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 flex items-center justify-center shrink-0">
-                                                            <Icon className="size-3.5 text-neutral-800 dark:text-neutral-200" />
+                                                            <Icon className="size-3.5 text-[var(--ink)]" />
                                                         </div>
                                                         <div>
-                                                            <div className="font-bold text-neutral-900 dark:text-neutral-100 text-xs">
+                                                            <div className="font-bold text-[var(--ink)] text-xs">
                                                                 {item.name}
                                                             </div>
                                                             <div className="text-[11px] text-neutral-400 mt-0.5">
@@ -225,13 +225,13 @@ export default function LaporanKeuanganIndex() {
                                                 </td>
 
                                                 {/* Deskripsi */}
-                                                <td className="py-3 px-4 text-neutral-600 dark:text-neutral-400 leading-relaxed">
+                                                <td className="py-3 px-4 text-[var(--ink-2)] leading-relaxed">
                                                     {item.description}
                                                 </td>
 
                                                 {/* Cakupan Periode */}
                                                 <td className="py-3 px-4">
-                                                    <div className="flex items-center gap-1.5 text-neutral-700 dark:text-neutral-300">
+                                                    <div className="flex items-center gap-1.5 text-[var(--ink-2)]">
                                                         <Calendar className="size-3 text-neutral-400 shrink-0" />
                                                         <span className="text-[11px] font-medium">
                                                             {item.cakupan}
@@ -241,7 +241,7 @@ export default function LaporanKeuanganIndex() {
 
                                                 {/* Standar */}
                                                 <td className="py-3 px-4">
-                                                    <span className="text-[11px] font-semibold border border-neutral-200 dark:border-neutral-800 bg-neutral-50/70 dark:bg-neutral-900/60 text-neutral-700 dark:text-neutral-300 px-2 py-0.5 whitespace-nowrap">
+                                                    <span className="text-[11px] font-semibold border border-[var(--line)] bg-neutral-50/70 dark:bg-neutral-900/60 text-[var(--ink-2)] px-2 py-0.5 whitespace-nowrap">
                                                         {item.standar}
                                                     </span>
                                                 </td>
@@ -252,7 +252,7 @@ export default function LaporanKeuanganIndex() {
                                                         <Button
                                                             asChild
                                                             size="sm"
-                                                            className="h-7 rounded-none bg-neutral-900 hover:bg-neutral-800 text-white text-xs px-2.5 shadow-none gap-1"
+                                                            className="h-7 rounded-[5px] bg-neutral-900 hover:bg-neutral-800 text-white text-xs px-2.5 shadow-none gap-1"
                                                         >
                                                             <Link to={item.href}>
                                                                 <span>Buka</span>
@@ -270,22 +270,22 @@ export default function LaporanKeuanganIndex() {
                     </div>
 
                     {/* ─── Bottom Reference Guide (Di dalam satu card utuh) ─────────── */}
-                    <div className="p-4 border-t border-neutral-200 dark:border-neutral-800 bg-neutral-50/40 dark:bg-neutral-900/30">
+                    <div className="p-4 border-t border-[var(--line)] bg-[var(--subtle)]">
                         <div className="flex items-center gap-2 mb-3 pb-2 border-b border-neutral-200/80 dark:border-neutral-800">
                             <HelpCircle className="size-4 text-neutral-500" />
-                            <h2 className="text-xs font-bold uppercase tracking-wider text-neutral-900 dark:text-white">
+                            <h2 className="text-xs font-bold uppercase tracking-wider text-[var(--ink)]">
                                 Prinsip & Persamaan Dasar Standar Akuntansi
                             </h2>
                         </div>
 
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
                             {/* 1. Neraca */}
-                            <div className="p-3 border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950">
-                                <div className="text-xs font-bold text-neutral-900 dark:text-white flex items-center justify-between">
+                            <div className="p-3 border border-[var(--line)] bg-[var(--canvas)]">
+                                <div className="text-xs font-bold text-[var(--ink)] flex items-center justify-between">
                                     <span>1. Posisi Neraca</span>
                                     <span className="font-mono text-[11px] text-neutral-400">FS-01</span>
                                 </div>
-                                <div className="text-[11px] font-mono text-neutral-700 dark:text-neutral-300 mt-1 font-semibold">
+                                <div className="text-[11px] font-mono text-[var(--ink-2)] mt-1 font-semibold">
                                     Aset = Kewajiban + Ekuitas
                                 </div>
                                 <p className="text-[11px] text-neutral-500 mt-1 leading-relaxed">
@@ -294,12 +294,12 @@ export default function LaporanKeuanganIndex() {
                             </div>
 
                             {/* 2. Laba Rugi */}
-                            <div className="p-3 border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950">
-                                <div className="text-xs font-bold text-neutral-900 dark:text-white flex items-center justify-between">
+                            <div className="p-3 border border-[var(--line)] bg-[var(--canvas)]">
+                                <div className="text-xs font-bold text-[var(--ink)] flex items-center justify-between">
                                     <span>2. Hasil Laba Rugi</span>
                                     <span className="font-mono text-[11px] text-neutral-400">FS-02</span>
                                 </div>
-                                <div className="text-[11px] font-mono text-neutral-700 dark:text-neutral-300 mt-1 font-semibold">
+                                <div className="text-[11px] font-mono text-[var(--ink-2)] mt-1 font-semibold">
                                     Laba = Pendapatan - Beban
                                 </div>
                                 <p className="text-[11px] text-neutral-500 mt-1 leading-relaxed">
@@ -308,12 +308,12 @@ export default function LaporanKeuanganIndex() {
                             </div>
 
                             {/* 3. Arus Kas */}
-                            <div className="p-3 border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950">
-                                <div className="text-xs font-bold text-neutral-900 dark:text-white flex items-center justify-between">
+                            <div className="p-3 border border-[var(--line)] bg-[var(--canvas)]">
+                                <div className="text-xs font-bold text-[var(--ink)] flex items-center justify-between">
                                     <span>3. Arus Kas Bersih</span>
                                     <span className="font-mono text-[11px] text-neutral-400">FS-03</span>
                                 </div>
-                                <div className="text-[11px] font-mono text-neutral-700 dark:text-neutral-300 mt-1 font-semibold">
+                                <div className="text-[11px] font-mono text-[var(--ink-2)] mt-1 font-semibold">
                                     ΔKas = Operasi + Invest + Dana
                                 </div>
                                 <p className="text-[11px] text-neutral-500 mt-1 leading-relaxed">
@@ -322,12 +322,12 @@ export default function LaporanKeuanganIndex() {
                             </div>
 
                             {/* 4. Perubahan Modal */}
-                            <div className="p-3 border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950">
-                                <div className="text-xs font-bold text-neutral-900 dark:text-white flex items-center justify-between">
+                            <div className="p-3 border border-[var(--line)] bg-[var(--canvas)]">
+                                <div className="text-xs font-bold text-[var(--ink)] flex items-center justify-between">
                                     <span>4. Ekuitas Pemilik</span>
                                     <span className="font-mono text-[11px] text-neutral-400">FS-04</span>
                                 </div>
-                                <div className="text-[11px] font-mono text-neutral-700 dark:text-neutral-300 mt-1 font-semibold">
+                                <div className="text-[11px] font-mono text-[var(--ink-2)] mt-1 font-semibold">
                                     Modal Akhir = Awal + Laba - Prive
                                 </div>
                                 <p className="text-[11px] text-neutral-500 mt-1 leading-relaxed">

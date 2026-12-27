@@ -122,11 +122,11 @@ export default function UserIndexPage() {
             className: 'min-w-[260px]',
             render: (row) => (
                 <div className="flex items-center gap-3">
-                    <div className="size-8 rounded-none bg-neutral-100 dark:bg-neutral-800 border border-neutral-300 dark:border-neutral-700 flex items-center justify-center font-bold text-xs text-neutral-700 dark:text-neutral-200 uppercase shrink-0">
+                    <div className="size-8 rounded-[5px] bg-neutral-100 dark:bg-neutral-800 border border-neutral-300 dark:border-neutral-700 flex items-center justify-center font-bold text-xs text-neutral-700 dark:text-neutral-200 uppercase shrink-0">
                         {row.name.substring(0, 2)}
                     </div>
                     <div>
-                        <div className="font-semibold text-neutral-900 dark:text-neutral-100 text-sm">
+                        <div className="font-semibold text-[var(--ink)] text-sm">
                             {row.name}
                         </div>
                         <div className="font-mono text-xs text-neutral-500">
@@ -141,7 +141,7 @@ export default function UserIndexPage() {
             label: 'Role / Peran',
             className: 'w-48',
             render: (row) => (
-                <span className="inline-flex items-center gap-1.5 px-2 py-0.5 text-xs font-medium border border-neutral-300 dark:border-neutral-700 bg-neutral-50 dark:bg-neutral-900 text-neutral-700 dark:text-neutral-300 rounded-none">
+                <span className="inline-flex items-center gap-1.5 px-2 py-0.5 text-xs font-medium border border-neutral-300 dark:border-neutral-700 bg-neutral-50 dark:bg-neutral-900 text-[var(--ink-2)] rounded-[5px]">
                     <Shield className="size-3 text-neutral-500" />
                     {row.role?.display_name || row.role?.name || (row.role_id ? `Role #${row.role_id}` : '-')}
                 </span>
@@ -150,10 +150,10 @@ export default function UserIndexPage() {
         {
             key: 'department',
             label: 'Departemen',
-            className: 'w-48 text-neutral-800 dark:text-neutral-200 text-xs',
+            className: 'w-48 text-[var(--ink)] text-xs',
             render: (row) =>
                 row.department?.name ? (
-                    <span className="font-medium text-neutral-800 dark:text-neutral-200">
+                    <span className="font-medium text-[var(--ink)]">
                         {row.department.name}
                     </span>
                 ) : row.department_id ? (
@@ -180,7 +180,7 @@ export default function UserIndexPage() {
                         <Button
                             variant="outline"
                             size="icon"
-                            className="size-8 rounded-none border border-blue-200 text-blue-500 bg-blue-50/20 hover:bg-blue-100/50 hover:text-blue-600 p-0 shadow-none"
+                            className="size-8 rounded-[5px] border border-blue-200 text-blue-500 bg-blue-50/20 hover:bg-blue-100/50 hover:text-blue-600 p-0 shadow-none"
                             title="Lihat Detail User"
                             onClick={() => navigate(`/users/${row.id}`)}
                         >
@@ -193,7 +193,7 @@ export default function UserIndexPage() {
                         <Button
                             variant="outline"
                             size="icon"
-                            className="size-8 rounded-none border border-amber-200 text-amber-600 bg-amber-50/20 hover:bg-amber-100/50 hover:text-amber-700 p-0 shadow-none"
+                            className="size-8 rounded-[5px] border border-amber-200 text-amber-600 bg-amber-50/20 hover:bg-amber-100/50 hover:text-amber-700 p-0 shadow-none"
                             title="Edit User"
                             onClick={() => navigate(`/users/${row.id}/edit`)}
                         >
@@ -206,7 +206,7 @@ export default function UserIndexPage() {
                         <Button
                             variant="outline"
                             size="icon"
-                            className="size-8 rounded-none border border-rose-200 text-rose-500 bg-rose-50/20 hover:bg-rose-100/50 hover:text-rose-600 p-0 shadow-none"
+                            className="size-8 rounded-[5px] border border-rose-200 text-rose-500 bg-rose-50/20 hover:bg-rose-100/50 hover:text-rose-600 p-0 shadow-none"
                             title="Hapus User"
                             onClick={() => handleDelete(row.id, row.name)}
                         >
@@ -222,7 +222,7 @@ export default function UserIndexPage() {
         <Can permission={['user.create', 'users.create']}>
             <Button
                 size="sm"
-                className="bg-black text-white hover:bg-neutral-800 rounded-none h-9 px-3.5 text-xs sm:text-sm font-semibold gap-1.5 shadow-none"
+                className="bg-black text-white hover:bg-neutral-800 rounded-[5px] h-9 px-3.5 text-xs sm:text-sm font-semibold gap-1.5 shadow-none"
                 onClick={() => navigate('/users/create')}
             >
                 <Plus className="size-4" />
@@ -244,7 +244,7 @@ export default function UserIndexPage() {
                     searchValue={search}
                     onSearch={handleSearch}
                     rowKey={(row) => row.id}
-                    cardIcon={<Users className="h-5 w-5 text-neutral-800 dark:text-neutral-200" />}
+                    cardIcon={<Users className="h-5 w-5 text-[var(--ink)]" />}
                     cardTitle="Daftar User Pegawai"
                     searchPlaceholder="Cari nama pegawai atau NIP..."
                     headerActions={headerActions}
@@ -259,7 +259,7 @@ export default function UserIndexPage() {
                     description={
                         <span>
                             Apakah Anda yakin ingin menghapus akun pengguna{' '}
-                            <strong className="text-neutral-900 dark:text-neutral-100 font-semibold">
+                            <strong className="text-[var(--ink)] font-semibold">
                                 "{deleteTarget?.name}"
                             </strong>
                             ? Pengguna tidak akan dapat masuk ke sistem lagi.

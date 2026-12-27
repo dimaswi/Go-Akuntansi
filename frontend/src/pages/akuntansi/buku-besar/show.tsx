@@ -83,33 +83,33 @@ export default function BukuBesarShow() {
     return (
         <AppLayout breadcrumbs={breadcrumbs}>
             <div className="w-full max-w-full space-y-4">
-                {/* ─── Unified Card Container: KOTAK (rounded-none border border-neutral-200) ─── */}
-                <div className="w-full border border-neutral-200 dark:border-neutral-800 rounded-none bg-white dark:bg-neutral-950 shadow-none">
+                {/* ─── Unified Card Container: KOTAK (rounded-[5px] border border-neutral-200) ─── */}
+                <div className="w-full border border-[var(--line)] rounded-[6px] bg-[var(--canvas)] shadow-none">
 
                     {/* ─── Card Header: Kembali + Title (Left) & Actions (Right) ──────── */}
-                    <div className="px-4 py-3 flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950">
+                    <div className="px-4 py-3 flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-[var(--line)] bg-[var(--canvas)]">
                         <div className="flex items-center gap-3">
                             <Button
                                 type="button"
                                 variant="outline"
                                 size="sm"
                                 onClick={() => navigate('/akuntansi/buku-besar')}
-                                className="h-8 w-8 p-0 rounded-none border border-neutral-200 dark:border-neutral-800 text-neutral-700 dark:text-neutral-300 shadow-none"
+                                className="h-8 w-8 p-0 rounded-[5px] border border-[var(--line)] text-[var(--ink-2)] shadow-none"
                                 title="Kembali ke Buku Besar"
                             >
                                 <ArrowLeft className="size-4" />
                             </Button>
 
                             <div className="flex items-center gap-2.5">
-                                <Library className="h-5 w-5 text-neutral-800 dark:text-neutral-200 shrink-0" />
+                                <Library className="h-5 w-5 text-[var(--ink)] shrink-0" />
                                 <div>
-                                    <h1 className="text-base font-semibold tracking-tight text-neutral-900 dark:text-neutral-100">
+                                    <h1 className="text-base font-semibold tracking-tight text-[var(--ink)]">
                                         <span className="font-mono">{ledger.akun.kode_akun}</span> - {ledger.akun.nama_akun}
                                     </h1>
                                     <p className="text-xs text-neutral-500 mt-0.5 flex items-center gap-2">
                                         <span
                                             className={cn(
-                                                'inline-block px-1.5 py-0.2 rounded-none text-[11px] font-semibold uppercase tracking-wider border',
+                                                'inline-block px-1.5 py-0.2 rounded-[5px] text-[11px] font-semibold uppercase tracking-wider border',
                                                 badgeClass
                                             )}
                                         >
@@ -117,7 +117,7 @@ export default function BukuBesarShow() {
                                         </span>
                                         <span>•</span>
                                         <span>
-                                            Saldo Normal: <strong className="text-neutral-700 dark:text-neutral-300 uppercase">{ledger.akun.saldo_normal}</strong>
+                                            Saldo Normal: <strong className="text-[var(--ink-2)] uppercase">{ledger.akun.saldo_normal}</strong>
                                         </span>
                                     </p>
                                 </div>
@@ -129,29 +129,29 @@ export default function BukuBesarShow() {
                     </div>
 
                     {/* ─── Periode Filter Section ───────────────────────────────────── */}
-                    <div className="p-3.5 border-b border-neutral-200 dark:border-neutral-800 bg-neutral-50/50 dark:bg-neutral-900/50">
+                    <div className="p-3.5 border-b border-[var(--line)] bg-neutral-50/50 dark:bg-neutral-900/50">
                         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                             <div className="flex flex-wrap items-center gap-3">
                                 <div className="flex items-center gap-2">
-                                    <label className="text-xs font-semibold text-neutral-600 dark:text-neutral-400">
+                                    <label className="text-xs font-semibold text-[var(--ink-2)]">
                                         Dari:
                                     </label>
                                     <Input
                                         type="date"
                                         value={periodeDari}
                                         onChange={(e) => setPeriodeDari(e.target.value)}
-                                        className="h-8 w-36 rounded-none border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-900 text-xs shadow-none"
+                                        className="h-8 w-36 rounded-[5px] border border-neutral-200 dark:border-neutral-700 bg-[var(--canvas)] text-xs shadow-none"
                                     />
                                 </div>
                                 <div className="flex items-center gap-2">
-                                    <label className="text-xs font-semibold text-neutral-600 dark:text-neutral-400">
+                                    <label className="text-xs font-semibold text-[var(--ink-2)]">
                                         Sampai:
                                     </label>
                                     <Input
                                         type="date"
                                         value={periodeSampai}
                                         onChange={(e) => setPeriodeSampai(e.target.value)}
-                                        className="h-8 w-36 rounded-none border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-900 text-xs shadow-none"
+                                        className="h-8 w-36 rounded-[5px] border border-neutral-200 dark:border-neutral-700 bg-[var(--canvas)] text-xs shadow-none"
                                     />
                                 </div>
                                 <Button
@@ -159,7 +159,7 @@ export default function BukuBesarShow() {
                                     size="sm"
                                     onClick={fetchLedger}
                                     disabled={loading}
-                                    className="h-8 rounded-none bg-black text-white hover:bg-neutral-800 text-xs font-semibold px-3 gap-1 shadow-none"
+                                    className="h-8 rounded-[5px] bg-black text-white hover:bg-neutral-800 text-xs font-semibold px-3 gap-1 shadow-none"
                                 >
                                     <Filter className="size-3" />
                                     Filter Periode
@@ -173,23 +173,23 @@ export default function BukuBesarShow() {
                     </div>
 
                     {/* ─── 4 Metrics Cards ─────────────────────────────────────────── */}
-                    <div className="p-4 border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950">
+                    <div className="p-4 border-b border-[var(--line)] bg-[var(--canvas)]">
                         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
                             {/* Saldo Awal */}
-                            <div className="p-3.5 bg-neutral-50 dark:bg-neutral-900/60 rounded-none border border-neutral-200 dark:border-neutral-800">
+                            <div className="p-3.5 bg-neutral-50 dark:bg-neutral-900/60 rounded-[5px] border border-[var(--line)]">
                                 <div className="flex items-center justify-between">
                                     <span className="text-[11px] font-semibold text-neutral-500 uppercase tracking-wider">
                                         Saldo Awal
                                     </span>
                                     <Calculator className="size-4 text-neutral-400" />
                                 </div>
-                                <div className="text-base sm:text-lg font-bold mt-1 text-neutral-900 dark:text-neutral-100 font-mono tabular-nums">
+                                <div className="text-base sm:text-lg font-bold mt-1 text-[var(--ink)] font-mono tabular-nums">
                                     {formatRupiah(ledger.saldo_awal)}
                                 </div>
                             </div>
 
                             {/* Mutasi Debet */}
-                            <div className="p-3.5 bg-emerald-50/40 dark:bg-emerald-950/20 rounded-none border border-emerald-200/60 dark:border-emerald-800/40">
+                            <div className="p-3.5 bg-emerald-50/40 dark:bg-emerald-950/20 rounded-[5px] border border-emerald-200/60 dark:border-emerald-800/40">
                                 <div className="flex items-center justify-between">
                                     <span className="text-[11px] font-semibold text-emerald-700 dark:text-emerald-400 uppercase tracking-wider">
                                         Total Mutasi Debet
@@ -202,7 +202,7 @@ export default function BukuBesarShow() {
                             </div>
 
                             {/* Mutasi Kredit */}
-                            <div className="p-3.5 bg-amber-50/40 dark:bg-amber-950/20 rounded-none border border-amber-200/60 dark:border-amber-800/40">
+                            <div className="p-3.5 bg-amber-50/40 dark:bg-amber-950/20 rounded-[5px] border border-amber-200/60 dark:border-amber-800/40">
                                 <div className="flex items-center justify-between">
                                     <span className="text-[11px] font-semibold text-amber-700 dark:text-amber-400 uppercase tracking-wider">
                                         Total Mutasi Kredit
@@ -215,7 +215,7 @@ export default function BukuBesarShow() {
                             </div>
 
                             {/* Saldo Akhir */}
-                            <div className="p-3.5 bg-neutral-900 text-white rounded-none border border-neutral-900 dark:bg-neutral-800 dark:border-neutral-700">
+                            <div className="p-3.5 bg-neutral-900 text-white rounded-[5px] border border-neutral-900 dark:bg-neutral-800 dark:border-neutral-700">
                                 <div className="flex items-center justify-between">
                                     <span className="text-[11px] font-semibold text-neutral-300 uppercase tracking-wider">
                                         Saldo Akhir
@@ -233,7 +233,7 @@ export default function BukuBesarShow() {
                     <div className="w-full overflow-x-auto">
                         <table className="w-full text-left border-collapse">
                             <thead>
-                                <tr className="border-b border-neutral-200 dark:border-neutral-800 bg-neutral-50/80 dark:bg-neutral-900/60 text-xs font-bold uppercase tracking-wider text-neutral-700 dark:text-neutral-300">
+                                <tr className="border-b border-[var(--line)] bg-neutral-50/80 dark:bg-neutral-900/60 text-xs font-bold uppercase tracking-wider text-[var(--ink-2)]">
                                     <th className="py-2.5 px-3 w-32">Tanggal</th>
                                     <th className="py-2.5 px-3 w-40">No. Jurnal</th>
                                     <th className="py-2.5 px-3 min-w-[240px]">Keterangan Transaksi</th>
@@ -242,17 +242,17 @@ export default function BukuBesarShow() {
                                     <th className="py-2.5 px-3 text-right w-44">Saldo Berjalan (Rp)</th>
                                 </tr>
                             </thead>
-                            <tbody className="divide-y divide-neutral-200 dark:divide-neutral-800 bg-white dark:bg-neutral-950 text-sm">
+                            <tbody className="divide-y divide-[var(--line)] bg-[var(--canvas)] text-sm">
                                 {/* Baris Saldo Awal */}
-                                <tr className="bg-neutral-50/70 dark:bg-neutral-900/40 text-neutral-600 dark:text-neutral-400 italic">
+                                <tr className="bg-neutral-50/70 dark:bg-neutral-900/40 text-[var(--ink-2)] italic">
                                     <td className="py-2.5 px-3">-</td>
                                     <td className="py-2.5 px-3 font-mono">-</td>
-                                    <td className="py-2.5 px-3 font-semibold text-neutral-700 dark:text-neutral-300">
+                                    <td className="py-2.5 px-3 font-semibold text-[var(--ink-2)]">
                                         Saldo Awal Periode
                                     </td>
                                     <td className="py-2.5 px-3 text-right font-mono">-</td>
                                     <td className="py-2.5 px-3 text-right font-mono">-</td>
-                                    <td className="py-2.5 px-3 text-right font-mono font-bold text-neutral-900 dark:text-neutral-100 tabular-nums not-italic">
+                                    <td className="py-2.5 px-3 text-right font-mono font-bold text-[var(--ink)] tabular-nums not-italic">
                                         {formatRupiah(ledger.saldo_awal)}
                                     </td>
                                 </tr>
@@ -266,7 +266,7 @@ export default function BukuBesarShow() {
                                 ) : (
                                     ledger.transactions?.map((item, idx) => (
                                         <tr key={idx} className="hover:bg-neutral-50 dark:hover:bg-neutral-900/40 transition-colors">
-                                            <td className="py-3 px-3 text-xs text-neutral-600 dark:text-neutral-400 align-middle">
+                                            <td className="py-3 px-3 text-xs text-[var(--ink-2)] align-middle">
                                                 {item.tanggal_transaksi
                                                     ? new Date(item.tanggal_transaksi).toLocaleDateString('id-ID', {
                                                         day: 'numeric',
@@ -275,19 +275,19 @@ export default function BukuBesarShow() {
                                                     })
                                                     : '-'}
                                             </td>
-                                            <td className="py-3 px-3 text-xs font-mono font-semibold text-neutral-800 dark:text-neutral-200 align-middle">
+                                            <td className="py-3 px-3 text-xs font-mono font-semibold text-[var(--ink)] align-middle">
                                                 {item.nomor_jurnal}
                                             </td>
-                                            <td className="py-3 px-3 text-xs sm:text-sm text-neutral-900 dark:text-neutral-100 align-middle">
+                                            <td className="py-3 px-3 text-xs sm:text-sm text-[var(--ink)] align-middle">
                                                 {item.keterangan || '-'}
                                             </td>
-                                            <td className="py-3 px-3 text-xs sm:text-sm font-semibold text-neutral-900 dark:text-neutral-100 text-right tabular-nums font-mono align-middle">
+                                            <td className="py-3 px-3 text-xs sm:text-sm font-semibold text-[var(--ink)] text-right tabular-nums font-mono align-middle">
                                                 {Number(item.debit) > 0 ? formatRupiah(item.debit) : '-'}
                                             </td>
-                                            <td className="py-3 px-3 text-xs sm:text-sm font-semibold text-neutral-900 dark:text-neutral-100 text-right tabular-nums font-mono align-middle">
+                                            <td className="py-3 px-3 text-xs sm:text-sm font-semibold text-[var(--ink)] text-right tabular-nums font-mono align-middle">
                                                 {Number(item.kredit) > 0 ? formatRupiah(item.kredit) : '-'}
                                             </td>
-                                            <td className="py-3 px-3 text-xs sm:text-sm font-bold text-neutral-900 dark:text-neutral-100 text-right tabular-nums font-mono align-middle">
+                                            <td className="py-3 px-3 text-xs sm:text-sm font-bold text-[var(--ink)] text-right tabular-nums font-mono align-middle">
                                                 {formatRupiah(item.saldo)}
                                             </td>
                                         </tr>
@@ -298,10 +298,10 @@ export default function BukuBesarShow() {
                     </div>
 
                     {/* ─── Footer Info ────────────────────────────────────────────── */}
-                    <div className="px-4 py-2.5 border-t border-neutral-200 dark:border-neutral-800 bg-neutral-50/50 dark:bg-neutral-900/50 text-xs text-neutral-500 flex items-center justify-between">
+                    <div className="px-4 py-2.5 border-t border-[var(--line)] bg-neutral-50/50 dark:bg-neutral-900/50 text-xs text-neutral-500 flex items-center justify-between">
                         <div>
                             Akun:{' '}
-                            <span className="font-semibold text-neutral-800 dark:text-neutral-200 font-mono">
+                            <span className="font-semibold text-[var(--ink)] font-mono">
                                 {ledger.akun.kode_akun}
                             </span>{' '}
                             - {ledger.akun.nama_akun}

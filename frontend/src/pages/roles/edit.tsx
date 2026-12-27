@@ -122,26 +122,26 @@ export default function RoleEditPage() {
     return (
         <AppLayout breadcrumbs={breadcrumbs}>
             <div className="w-full max-w-full space-y-4">
-                {/* ─── Unified Card Container: KOTAK (rounded-none border border-neutral-200) ─── */}
-                <div className="w-full border border-neutral-200 dark:border-neutral-800 rounded-none bg-white dark:bg-neutral-950 shadow-none">
+                {/* ─── Unified Card Container: KOTAK (rounded-[5px] border border-neutral-200) ─── */}
+                <div className="w-full border border-[var(--line)] rounded-[6px] bg-[var(--canvas)] shadow-none">
 
                     {/* ─── Card Header: Kembali + Icon + Title ──────── */}
-                    <div className="px-4 py-3 flex items-center justify-between border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950">
+                    <div className="px-4 py-3 flex items-center justify-between border-b border-[var(--line)] bg-[var(--canvas)]">
                         <div className="flex items-center gap-3">
                             <Button
                                 type="button"
                                 variant="outline"
                                 size="sm"
                                 onClick={() => navigate('/roles')}
-                                className="h-8 rounded-none border border-neutral-200 bg-white dark:bg-neutral-900 text-xs font-medium gap-1 px-2.5 text-neutral-700 dark:text-neutral-200 hover:bg-neutral-50 shadow-none"
+                                className="h-8 rounded-[5px] border border-neutral-200 bg-[var(--canvas)] text-xs font-medium gap-1 px-2.5 text-neutral-700 dark:text-neutral-200 hover:bg-neutral-50 shadow-none"
                                 title="Kembali ke Daftar Role"
                             >
                                 <ArrowLeft className="size-3.5" />
                             </Button>
 
                             <div className="flex items-center gap-2">
-                                <Shield className="h-5 w-5 text-neutral-800 dark:text-neutral-200" />
-                                <h2 className="text-base font-semibold tracking-tight text-neutral-900 dark:text-neutral-100">
+                                <Shield className="h-5 w-5 text-[var(--ink)]" />
+                                <h2 className="text-base font-semibold tracking-tight text-[var(--ink)]">
                                     Edit Role & Hak Akses
                                 </h2>
                             </div>
@@ -158,12 +158,12 @@ export default function RoleEditPage() {
                             <div className="p-6 space-y-5">
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                                     <div className="space-y-1.5">
-                                        <label className="text-xs sm:text-sm font-semibold text-neutral-700 dark:text-neutral-300">
+                                        <label className="text-xs sm:text-sm font-semibold text-[var(--ink-2)]">
                                             System Code Role
                                         </label>
                                         <Input
                                             disabled={name === 'administrator'}
-                                            className="h-9 rounded-none border border-neutral-200 font-mono text-sm bg-white dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100 placeholder:text-neutral-400 shadow-none focus-visible:ring-1 focus-visible:ring-neutral-400 disabled:bg-neutral-100 dark:disabled:bg-neutral-800"
+                                            className="h-9 rounded-[5px] border border-neutral-200 font-mono text-sm bg-[var(--canvas)] text-[var(--ink)] placeholder:text-neutral-400 shadow-none focus-visible:ring-1 focus-visible:ring-neutral-400 disabled:bg-neutral-100 dark:disabled:bg-neutral-800"
                                             value={name}
                                             onChange={(e) => setName(e.target.value)}
                                         />
@@ -173,12 +173,12 @@ export default function RoleEditPage() {
                                     </div>
 
                                     <div className="space-y-1.5">
-                                        <label className="text-xs sm:text-sm font-semibold text-neutral-700 dark:text-neutral-300">
+                                        <label className="text-xs sm:text-sm font-semibold text-[var(--ink-2)]">
                                             Nama Tampilan (Display Name) <span className="text-rose-500">*</span>
                                         </label>
                                         <Input
                                             required
-                                            className="h-9 rounded-none border border-neutral-200 text-sm bg-white dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100 placeholder:text-neutral-400 shadow-none focus-visible:ring-1 focus-visible:ring-neutral-400"
+                                            className="h-9 rounded-[5px] border border-neutral-200 text-sm bg-[var(--canvas)] text-[var(--ink)] placeholder:text-neutral-400 shadow-none focus-visible:ring-1 focus-visible:ring-neutral-400"
                                             value={displayName}
                                             onChange={(e) => setDisplayName(e.target.value)}
                                         />
@@ -186,21 +186,21 @@ export default function RoleEditPage() {
                                 </div>
 
                                 <div className="space-y-1.5">
-                                    <label className="text-xs sm:text-sm font-semibold text-neutral-700 dark:text-neutral-300">
+                                    <label className="text-xs sm:text-sm font-semibold text-[var(--ink-2)]">
                                         Deskripsi Tugas & Wewenang
                                     </label>
                                     <Input
-                                        className="h-9 rounded-none border border-neutral-200 text-sm bg-white dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100 placeholder:text-neutral-400 shadow-none focus-visible:ring-1 focus-visible:ring-neutral-400"
+                                        className="h-9 rounded-[5px] border border-neutral-200 text-sm bg-[var(--canvas)] text-[var(--ink)] placeholder:text-neutral-400 shadow-none focus-visible:ring-1 focus-visible:ring-neutral-400"
                                         value={description}
                                         onChange={(e) => setDescription(e.target.value)}
                                     />
                                 </div>
 
                                 {/* Permissions Matrix */}
-                                <div className="space-y-3 pt-3 border-t border-neutral-200 dark:border-neutral-800">
+                                <div className="space-y-3 pt-3 border-t border-[var(--line)]">
                                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                                         <div>
-                                            <label className="text-xs sm:text-sm font-semibold text-neutral-800 dark:text-neutral-200 flex items-center gap-1.5">
+                                            <label className="text-xs sm:text-sm font-semibold text-[var(--ink)] flex items-center gap-1.5">
                                                 <KeyRound className="size-4" />
                                                 Penetapan Hak Akses (Permissions)
                                             </label>
@@ -214,7 +214,7 @@ export default function RoleEditPage() {
                                                 variant="outline"
                                                 size="sm"
                                                 onClick={selectAll}
-                                                className="h-7 text-xs rounded-none border border-neutral-200 bg-white hover:bg-neutral-50 shadow-none px-2.5"
+                                                className="h-7 text-xs rounded-[5px] border border-neutral-200 bg-white hover:bg-neutral-50 shadow-none px-2.5"
                                             >
                                                 Pilih Semua
                                             </Button>
@@ -223,21 +223,21 @@ export default function RoleEditPage() {
                                                 variant="outline"
                                                 size="sm"
                                                 onClick={deselectAll}
-                                                className="h-7 text-xs rounded-none border border-neutral-200 bg-white hover:bg-neutral-50 shadow-none px-2.5"
+                                                className="h-7 text-xs rounded-[5px] border border-neutral-200 bg-white hover:bg-neutral-50 shadow-none px-2.5"
                                             >
                                                 Hapus Semua
                                             </Button>
                                         </div>
                                     </div>
 
-                                    <div className="space-y-4 max-h-[460px] overflow-y-auto pr-2 border border-neutral-200 dark:border-neutral-800 p-4 rounded-none bg-neutral-50/20">
+                                    <div className="space-y-4 max-h-[460px] overflow-y-auto pr-2 border border-[var(--line)] p-4 rounded-[5px] bg-neutral-50/20">
                                         {Object.entries(permsByModule).map(([mod, items]) => {
                                             const modItemIds = items.map((i) => i.id);
                                             const allChecked = modItemIds.every((pid) => selectedPerms.includes(pid));
                                             return (
-                                                <div key={mod} className="border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 rounded-none p-3 space-y-2.5">
-                                                    <div className="flex items-center justify-between border-b border-neutral-100 dark:border-neutral-800 pb-2">
-                                                        <span className="text-xs font-bold text-neutral-800 dark:text-neutral-200 uppercase tracking-wide">
+                                                <div key={mod} className="border border-[var(--line)] bg-[var(--canvas)] rounded-[5px] p-3 space-y-2.5">
+                                                    <div className="flex items-center justify-between border-b border-[var(--line)] pb-2">
+                                                        <span className="text-xs font-bold text-[var(--ink)] uppercase tracking-wide">
                                                             Modul: {mod}
                                                         </span>
                                                         <button
@@ -254,16 +254,16 @@ export default function RoleEditPage() {
                                                             return (
                                                                 <label
                                                                     key={p.id}
-                                                                    className={`flex items-start gap-2 p-2 border text-xs cursor-pointer rounded-none transition-colors ${isChecked
+                                                                    className={`flex items-start gap-2 p-2 border text-xs cursor-pointer rounded-[5px] transition-colors ${isChecked
                                                                         ? 'bg-neutral-900 text-white border-neutral-900'
-                                                                        : 'bg-neutral-50/50 hover:bg-neutral-100/50 border-neutral-200 dark:border-neutral-800 text-neutral-800 dark:text-neutral-200'
+                                                                        : 'bg-neutral-50/50 hover:bg-neutral-100/50 border-[var(--line)] text-[var(--ink)]'
                                                                         }`}
                                                                 >
                                                                     <input
                                                                         type="checkbox"
                                                                         checked={isChecked}
                                                                         onChange={() => togglePerm(p.id)}
-                                                                        className="mt-0.5 rounded-none"
+                                                                        className="mt-0.5 rounded-[5px]"
                                                                     />
                                                                     <div className="leading-tight">
                                                                         <div className="font-semibold">{p.display_name || p.name}</div>
@@ -283,12 +283,12 @@ export default function RoleEditPage() {
                             </div>
 
                             {/* ─── Card Footer: Actions ───────────────────────────────────── */}
-                            <div className="px-6 py-4 bg-neutral-50/50 dark:bg-neutral-900/50 border-t border-neutral-200 dark:border-neutral-800 flex items-center justify-end gap-2.5">
+                            <div className="px-6 py-4 bg-neutral-50/50 dark:bg-neutral-900/50 border-t border-[var(--line)] flex items-center justify-end gap-2.5">
                                 <Button
                                     type="button"
                                     variant="outline"
                                     onClick={() => navigate('/roles')}
-                                    className="h-9 px-4 rounded-none border border-neutral-200 bg-white dark:bg-neutral-900 text-xs sm:text-sm font-medium text-neutral-700 dark:text-neutral-200 hover:bg-neutral-50 shadow-none"
+                                    className="h-9 px-4 rounded-[5px] border border-neutral-200 bg-[var(--canvas)] text-xs sm:text-sm font-medium text-neutral-700 dark:text-neutral-200 hover:bg-neutral-50 shadow-none"
                                 >
                                     Batal
                                 </Button>
@@ -296,7 +296,7 @@ export default function RoleEditPage() {
                                     <Button
                                         type="submit"
                                         disabled={loading}
-                                        className="h-9 px-5 rounded-none bg-black text-white hover:bg-neutral-800 text-xs sm:text-sm font-semibold gap-1.5 shadow-none"
+                                        className="h-9 px-5 rounded-[5px] bg-black text-white hover:bg-neutral-800 text-xs sm:text-sm font-semibold gap-1.5 shadow-none"
                                     >
                                         <Save className="size-4" />
                                         Perbarui Role

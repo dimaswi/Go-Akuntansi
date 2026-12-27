@@ -68,26 +68,26 @@ export default function PermissionEditPage() {
     return (
         <AppLayout breadcrumbs={breadcrumbs}>
             <div className="w-full max-w-full space-y-4">
-                {/* ─── Unified Card Container: KOTAK (rounded-none border border-neutral-200) ─── */}
-                <div className="w-full border border-neutral-200 dark:border-neutral-800 rounded-none bg-white dark:bg-neutral-950 shadow-none">
+                {/* ─── Unified Card Container: KOTAK (rounded-[5px] border border-neutral-200) ─── */}
+                <div className="w-full border border-[var(--line)] rounded-[6px] bg-[var(--canvas)] shadow-none">
 
                     {/* ─── Card Header: Kembali + Icon + Title ──────── */}
-                    <div className="px-4 py-3 flex items-center justify-between border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950">
+                    <div className="px-4 py-3 flex items-center justify-between border-b border-[var(--line)] bg-[var(--canvas)]">
                         <div className="flex items-center gap-3">
                             <Button
                                 type="button"
                                 variant="outline"
                                 size="sm"
                                 onClick={() => navigate('/permissions')}
-                                className="h-8 rounded-none border border-neutral-200 bg-white dark:bg-neutral-900 text-xs font-medium gap-1 px-2.5 text-neutral-700 dark:text-neutral-200 hover:bg-neutral-50 shadow-none"
+                                className="h-8 rounded-[5px] border border-neutral-200 bg-[var(--canvas)] text-xs font-medium gap-1 px-2.5 text-neutral-700 dark:text-neutral-200 hover:bg-neutral-50 shadow-none"
                                 title="Kembali ke Daftar Permission"
                             >
                                 <ArrowLeft className="size-3.5" />
                             </Button>
 
                             <div className="flex items-center gap-2">
-                                <KeyRound className="h-5 w-5 text-neutral-800 dark:text-neutral-200" />
-                                <h2 className="text-base font-semibold tracking-tight text-neutral-900 dark:text-neutral-100">
+                                <KeyRound className="h-5 w-5 text-[var(--ink)]" />
+                                <h2 className="text-base font-semibold tracking-tight text-[var(--ink)]">
                                     Edit Hak Akses (Permission)
                                 </h2>
                             </div>
@@ -104,12 +104,12 @@ export default function PermissionEditPage() {
                             <div className="p-6 space-y-5">
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                                     <div className="space-y-1.5">
-                                        <label className="text-xs sm:text-sm font-semibold text-neutral-700 dark:text-neutral-300">
+                                        <label className="text-xs sm:text-sm font-semibold text-[var(--ink-2)]">
                                             System Identifier (Kode Teknis) <span className="text-rose-500">*</span>
                                         </label>
                                         <Input
                                             required
-                                            className="h-9 rounded-none border border-neutral-200 font-mono text-sm bg-white dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100 placeholder:text-neutral-400 shadow-none focus-visible:ring-1 focus-visible:ring-neutral-400"
+                                            className="h-9 rounded-[5px] border border-neutral-200 font-mono text-sm bg-[var(--canvas)] text-[var(--ink)] placeholder:text-neutral-400 shadow-none focus-visible:ring-1 focus-visible:ring-neutral-400"
                                             value={name}
                                             onChange={(e) => setName(e.target.value)}
                                         />
@@ -117,11 +117,11 @@ export default function PermissionEditPage() {
                                     </div>
 
                                     <div className="space-y-1.5">
-                                        <label className="text-xs sm:text-sm font-semibold text-neutral-700 dark:text-neutral-300">
+                                        <label className="text-xs sm:text-sm font-semibold text-[var(--ink-2)]">
                                             Nama Tampilan (Display Name)
                                         </label>
                                         <Input
-                                            className="h-9 rounded-none border border-neutral-200 text-sm bg-white dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100 placeholder:text-neutral-400 shadow-none focus-visible:ring-1 focus-visible:ring-neutral-400"
+                                            className="h-9 rounded-[5px] border border-neutral-200 text-sm bg-[var(--canvas)] text-[var(--ink)] placeholder:text-neutral-400 shadow-none focus-visible:ring-1 focus-visible:ring-neutral-400"
                                             value={displayName}
                                             onChange={(e) => setDisplayName(e.target.value)}
                                         />
@@ -130,22 +130,22 @@ export default function PermissionEditPage() {
 
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                                     <div className="space-y-1.5">
-                                        <label className="text-xs sm:text-sm font-semibold text-neutral-700 dark:text-neutral-300">
+                                        <label className="text-xs sm:text-sm font-semibold text-[var(--ink-2)]">
                                             Kelompok Modul Sistem
                                         </label>
                                         <Input
-                                            className="h-9 rounded-none border border-neutral-200 text-sm bg-white dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100 placeholder:text-neutral-400 shadow-none focus-visible:ring-1 focus-visible:ring-neutral-400"
+                                            className="h-9 rounded-[5px] border border-neutral-200 text-sm bg-[var(--canvas)] text-[var(--ink)] placeholder:text-neutral-400 shadow-none focus-visible:ring-1 focus-visible:ring-neutral-400"
                                             value={module}
                                             onChange={(e) => setModule(e.target.value)}
                                         />
                                     </div>
 
                                     <div className="space-y-1.5">
-                                        <label className="text-xs sm:text-sm font-semibold text-neutral-700 dark:text-neutral-300">
+                                        <label className="text-xs sm:text-sm font-semibold text-[var(--ink-2)]">
                                             Keterangan & Deskripsi
                                         </label>
                                         <Input
-                                            className="h-9 rounded-none border border-neutral-200 text-sm bg-white dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100 placeholder:text-neutral-400 shadow-none focus-visible:ring-1 focus-visible:ring-neutral-400"
+                                            className="h-9 rounded-[5px] border border-neutral-200 text-sm bg-[var(--canvas)] text-[var(--ink)] placeholder:text-neutral-400 shadow-none focus-visible:ring-1 focus-visible:ring-neutral-400"
                                             value={description}
                                             onChange={(e) => setDescription(e.target.value)}
                                         />
@@ -154,12 +154,12 @@ export default function PermissionEditPage() {
                             </div>
 
                             {/* ─── Card Footer: Actions ───────────────────────────────────── */}
-                            <div className="px-6 py-4 bg-neutral-50/50 dark:bg-neutral-900/50 border-t border-neutral-200 dark:border-neutral-800 flex items-center justify-end gap-2.5">
+                            <div className="px-6 py-4 bg-neutral-50/50 dark:bg-neutral-900/50 border-t border-[var(--line)] flex items-center justify-end gap-2.5">
                                 <Button
                                     type="button"
                                     variant="outline"
                                     onClick={() => navigate('/permissions')}
-                                    className="h-9 px-4 rounded-none border border-neutral-200 bg-white dark:bg-neutral-900 text-xs sm:text-sm font-medium text-neutral-700 dark:text-neutral-200 hover:bg-neutral-50 shadow-none"
+                                    className="h-9 px-4 rounded-[5px] border border-neutral-200 bg-[var(--canvas)] text-xs sm:text-sm font-medium text-neutral-700 dark:text-neutral-200 hover:bg-neutral-50 shadow-none"
                                 >
                                     Batal
                                 </Button>
@@ -167,7 +167,7 @@ export default function PermissionEditPage() {
                                     <Button
                                         type="submit"
                                         disabled={loading}
-                                        className="h-9 px-5 rounded-none bg-black text-white hover:bg-neutral-800 text-xs sm:text-sm font-semibold gap-1.5 shadow-none"
+                                        className="h-9 px-5 rounded-[5px] bg-black text-white hover:bg-neutral-800 text-xs sm:text-sm font-semibold gap-1.5 shadow-none"
                                     >
                                         <Save className="size-4" />
                                         Perbarui Permission

@@ -357,10 +357,10 @@ export function AppSidebar() {
                                     />
                                 </div>
                                 <div className="flex flex-col text-left leading-tight overflow-hidden group-data-[collapsible=icon]:hidden">
-                                    <span className="truncate font-bold text-sm tracking-tight text-neutral-900 dark:text-white leading-tight">
+                                    <span className="truncate font-bold text-[13.5px] tracking-tight text-[var(--ink)] leading-tight">
                                         Akuntansi
                                     </span>
-                                    <span className="truncate text-xs text-neutral-500 dark:text-neutral-400 font-normal leading-tight mt-0.5">
+                                    <span className="truncate text-[11px] text-[var(--ink-3)] font-normal leading-tight mt-0.5">
                                         Sistem Keuangan & ERP
                                     </span>
                                 </div>
@@ -372,7 +372,7 @@ export function AppSidebar() {
             <SidebarContent>
                 <NavMain items={mainNavItems} />
             </SidebarContent>
-            <SidebarFooter className="border-t p-2">
+            <SidebarFooter className="border-t border-[var(--line)] p-2">
                 <SidebarMenu>
                     <SidebarMenuItem>
                         <DropdownMenu>
@@ -380,32 +380,32 @@ export function AppSidebar() {
                                 <SidebarMenuButton
                                     size="lg"
                                     tooltip={user?.name || 'Administrator'}
-                                    className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
+                                    className="rounded-[5px] data-[state=open]:bg-[var(--active)] data-[state=open]:text-[var(--ink)]"
                                 >
-                                    <div className="h-8 w-8 rounded-lg bg-primary text-primary-foreground flex items-center justify-center font-semibold text-xs shrink-0">
+                                    <div className="h-8 w-8 rounded-[6px] bg-[var(--wa)] text-white flex items-center justify-center font-semibold text-xs shrink-0">
                                         {user?.name?.slice(0, 2).toUpperCase() || 'AD'}
                                     </div>
-                                    <div className="grid flex-1 text-left text-sm leading-tight group-data-[collapsible=icon]:hidden">
-                                        <span className="truncate font-semibold">{user?.name || 'Administrator'}</span>
-                                        <span className="truncate text-xs text-muted-foreground">{user?.nip || user?.role?.name || 'Administrator'}</span>
+                                    <div className="grid flex-1 text-left text-[12.5px] leading-tight group-data-[collapsible=icon]:hidden">
+                                        <span className="truncate font-semibold text-[var(--ink)]">{user?.name || 'Administrator'}</span>
+                                        <span className="truncate text-[11px] text-[var(--ink-3)]">{user?.nip || user?.role?.name || 'Administrator'}</span>
                                     </div>
-                                    <ChevronsUpDown className="ml-auto size-4 group-data-[collapsible=icon]:hidden" />
+                                    <ChevronsUpDown className="ml-auto size-4 text-[var(--ink-3)] group-data-[collapsible=icon]:hidden" />
                                 </SidebarMenuButton>
                             </DropdownMenuTrigger>
                             <DropdownMenuContent
-                                className="w-[--radix-dropdown-menu-trigger-width] min-w-56 rounded-lg"
+                                className="w-[--radix-dropdown-menu-trigger-width] min-w-56 rounded-[6px] border-[var(--line-strong)] bg-[var(--canvas)] shadow-[0_8px_20px_rgba(24,23,21,0.1)]"
                                 side={isMobile ? 'bottom' : state === 'collapsed' ? 'right' : 'bottom'}
                                 align="end"
                                 sideOffset={4}
                             >
                                 <DropdownMenuLabel className="p-0 font-normal">
-                                    <div className="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
-                                        <div className="h-8 w-8 rounded-lg bg-primary text-primary-foreground flex items-center justify-center font-semibold text-xs shrink-0">
+                                    <div className="flex items-center gap-2 px-1 py-1.5 text-left text-[12.5px]">
+                                        <div className="h-8 w-8 rounded-[6px] bg-[var(--wa)] text-white flex items-center justify-center font-semibold text-xs shrink-0">
                                             {user?.name?.slice(0, 2).toUpperCase() || 'AD'}
                                         </div>
-                                        <div className="grid flex-1 text-left text-sm leading-tight">
-                                            <span className="truncate font-semibold">{user?.name || 'Administrator'}</span>
-                                            <span className="truncate text-xs text-muted-foreground">{user?.nip || user?.role?.name || 'Administrator'}</span>
+                                        <div className="grid flex-1 text-left text-[12.5px] leading-tight">
+                                            <span className="truncate font-semibold text-[var(--ink)]">{user?.name || 'Administrator'}</span>
+                                            <span className="truncate text-[11px] text-[var(--ink-3)]">{user?.nip || user?.role?.name || 'Administrator'}</span>
                                         </div>
                                     </div>
                                 </DropdownMenuLabel>

@@ -32,7 +32,7 @@ import { toast } from 'sonner';
 // Helper warna angka: jika negatif/minus selalu merah
 const getAmountColor = (
     amount: number | string,
-    defaultColor: string = 'text-neutral-900 dark:text-neutral-100'
+    defaultColor: string = 'text-[var(--ink)]'
 ) => {
     const val = Number(amount || 0);
     if (val < 0) {
@@ -343,15 +343,15 @@ export default function BukuBesarIndex() {
         <AppLayout breadcrumbs={breadcrumbs}>
             <div className="w-full max-w-full">
                 {/* ─── Satu Kontainer Card Utuh (Single Unified Card Container) ──── */}
-                <div className="w-full border border-neutral-200 dark:border-neutral-800 rounded-none bg-white dark:bg-neutral-950 overflow-hidden shadow-none">
+                <div className="w-full border border-[var(--line)] rounded-[6px] bg-[var(--canvas)] overflow-hidden shadow-none">
                     {/* 1. Header Bar: Title on Left, Action Buttons on Right */}
-                    <div className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950">
+                    <div className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--line)] bg-[var(--canvas)]">
                         <div className="flex items-center gap-2.5">
-                            <div className="size-8 bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 flex items-center justify-center font-bold text-sm shrink-0">
+                            <div className="size-8 rounded-[6px] bg-[var(--wa-tint)] text-[var(--wa)] border border-[var(--wa)]/15 flex items-center justify-center font-bold text-sm shrink-0">
                                 <FileText className="size-4" />
                             </div>
                             <div>
-                                <h1 className="text-sm font-bold uppercase tracking-tight text-neutral-900 dark:text-white">
+                                <h1 className="text-sm font-bold uppercase tracking-tight text-[var(--ink)]">
                                     Buku Besar (General Ledger)
                                 </h1>
                                 <p className="text-[11px] text-neutral-500 font-mono flex items-center gap-1.5">
@@ -373,7 +373,7 @@ export default function BukuBesarIndex() {
                                     variant="ghost"
                                     size="sm"
                                     onClick={handleReset}
-                                    className="h-8 text-xs text-neutral-500 hover:text-neutral-900 dark:hover:text-neutral-100 gap-1 px-2.5 rounded-none"
+                                    className="h-8 text-xs text-neutral-500 hover:text-neutral-900 dark:hover:text-neutral-100 gap-1 px-2.5 rounded-[5px]"
                                     title="Reset semua filter ke default"
                                 >
                                     <RotateCcw className="size-3.5" />
@@ -386,7 +386,7 @@ export default function BukuBesarIndex() {
                                 variant="outline"
                                 size="sm"
                                 onClick={toggleAllRows}
-                                className="h-8 text-xs rounded-none border border-neutral-200 dark:border-neutral-800 px-2.5 gap-1.5"
+                                className="h-8 text-xs rounded-[5px] border border-[var(--line)] px-2.5 gap-1.5"
                             >
                                 <Layers className="size-3.5" />
                                 <span>
@@ -402,7 +402,7 @@ export default function BukuBesarIndex() {
                                 size="sm"
                                 onClick={() => fetchSummary(periodeDari, periodeSampai)}
                                 disabled={loadingSummary}
-                                className="h-8 rounded-none border border-neutral-200 dark:border-neutral-800 text-xs px-2.5"
+                                className="h-8 rounded-[5px] border border-[var(--line)] text-xs px-2.5"
                                 title="Segarkan Data"
                             >
                                 <RefreshCw className={cn('size-3.5', loadingSummary && 'animate-spin')} />
@@ -411,11 +411,11 @@ export default function BukuBesarIndex() {
                     </div>
 
                     {/* 2. Filter Strip */}
-                    <div className="border-b border-neutral-200 dark:border-neutral-800 bg-neutral-50/70 dark:bg-neutral-900/40 px-4 py-3">
+                    <div className="border-b border-[var(--line)] bg-neutral-50/70 dark:bg-neutral-900/40 px-4 py-3">
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-3">
                             {/* 1. Cari Akun */}
                             <div>
-                                <label className="text-[11px] font-semibold text-neutral-600 dark:text-neutral-400 uppercase tracking-wider block mb-1">
+                                <label className="text-[11px] font-semibold text-[var(--ink-2)] uppercase tracking-wider block mb-1">
                                     Cari Akun
                                 </label>
                                 <div className="relative">
@@ -425,14 +425,14 @@ export default function BukuBesarIndex() {
                                         placeholder="Kode / nama akun..."
                                         value={searchTerm}
                                         onChange={(e) => setSearchTerm(e.target.value)}
-                                        className="h-8 pl-8 text-xs rounded-none border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-none"
+                                        className="h-8 pl-8 text-xs rounded-[5px] border-[var(--line)] bg-[var(--canvas)] shadow-none"
                                     />
                                 </div>
                             </div>
 
                             {/* 2. Akun Spesifik */}
                             <div>
-                                <label className="text-[11px] font-semibold text-neutral-600 dark:text-neutral-400 uppercase tracking-wider block mb-1">
+                                <label className="text-[11px] font-semibold text-[var(--ink-2)] uppercase tracking-wider block mb-1">
                                     Akun Spesifik
                                 </label>
                                 <SearchableSelect
@@ -440,19 +440,19 @@ export default function BukuBesarIndex() {
                                     value={selectedAkun}
                                     onValueChange={(val) => setSelectedAkun(val)}
                                     placeholder="Semua Akun"
-                                    className="h-8 text-xs rounded-none border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-none"
+                                    className="h-8 text-xs rounded-[5px] border-[var(--line)] bg-[var(--canvas)] shadow-none"
                                 />
                             </div>
 
                             {/* 3. Kategori Akun */}
                             <div>
-                                <label className="text-[11px] font-semibold text-neutral-600 dark:text-neutral-400 uppercase tracking-wider block mb-1">
+                                <label className="text-[11px] font-semibold text-[var(--ink-2)] uppercase tracking-wider block mb-1">
                                     Kategori Akun
                                 </label>
                                 <NativeSearchableSelect
                                     value={selectedJenis}
                                     onChange={(e) => setSelectedJenis(e.target.value)}
-                                    className="h-8 w-full border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 px-2.5 text-xs text-neutral-900 dark:text-neutral-100 rounded-none shadow-none outline-none cursor-pointer"
+                                    className="h-8 w-full border border-[var(--line)] bg-[var(--canvas)] px-2.5 text-xs text-[var(--ink)] rounded-[5px] shadow-none outline-none cursor-pointer"
                                 >
                                     <option value="all">Semua Kategori</option>
                                     <option value="aset">Aset</option>
@@ -465,34 +465,34 @@ export default function BukuBesarIndex() {
 
                             {/* 4. Dari Tanggal */}
                             <div>
-                                <label className="text-[11px] font-semibold text-neutral-600 dark:text-neutral-400 uppercase tracking-wider block mb-1">
+                                <label className="text-[11px] font-semibold text-[var(--ink-2)] uppercase tracking-wider block mb-1">
                                     Dari Tanggal
                                 </label>
                                 <Input
                                     type="date"
                                     value={periodeDari}
                                     onChange={(e) => setPeriodeDari(e.target.value)}
-                                    className="h-8 text-xs rounded-none border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-none"
+                                    className="h-8 text-xs rounded-[5px] border-[var(--line)] bg-[var(--canvas)] shadow-none"
                                 />
                             </div>
 
                             {/* 5. Sampai Tanggal */}
                             <div>
-                                <label className="text-[11px] font-semibold text-neutral-600 dark:text-neutral-400 uppercase tracking-wider block mb-1">
+                                <label className="text-[11px] font-semibold text-[var(--ink-2)] uppercase tracking-wider block mb-1">
                                     Sampai Tanggal
                                 </label>
                                 <Input
                                     type="date"
                                     value={periodeSampai}
                                     onChange={(e) => setPeriodeSampai(e.target.value)}
-                                    className="h-8 text-xs rounded-none border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-none"
+                                    className="h-8 text-xs rounded-[5px] border-[var(--line)] bg-[var(--canvas)] shadow-none"
                                 />
                             </div>
                         </div>
                     </div>
 
                     {/* 3. KPI Summary Strip (Divided seamlessly inside single container) */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-b border-neutral-200 dark:border-neutral-800 divide-y sm:divide-y-0 sm:divide-x divide-neutral-200 dark:divide-neutral-800 bg-neutral-50/40 dark:bg-neutral-900/30">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-b border-[var(--line)] divide-y sm:divide-y-0 sm:divide-x divide-[var(--line)] bg-[var(--subtle)]">
                         {/* 1. Saldo Awal */}
                         <div className="p-3.5">
                             <div className="flex items-center justify-between">
@@ -550,7 +550,7 @@ export default function BukuBesarIndex() {
                     <div className="overflow-x-auto">
                         <table className="w-full text-xs border-collapse">
                             <thead>
-                                <tr className="border-b border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900 text-[11px] font-semibold text-neutral-600 dark:text-neutral-400 uppercase tracking-wider">
+                                <tr className="border-b border-[var(--line)] bg-neutral-50 dark:bg-neutral-900 text-[11px] font-semibold text-[var(--ink-2)] uppercase tracking-wider">
                                     <th className="py-2.5 px-3 text-left w-8"></th>
                                     <th className="py-2.5 px-3 text-left w-24">Kode</th>
                                     <th className="py-2.5 px-3 text-left">Akun</th>
@@ -562,7 +562,7 @@ export default function BukuBesarIndex() {
                                     <th className="py-2.5 px-3 text-center w-16">Aksi</th>
                                 </tr>
                             </thead>
-                            <tbody className="divide-y divide-neutral-100 dark:divide-neutral-900">
+                            <tbody className="divide-y divide-[var(--line)]">
                                 {loadingSummary && (
                                     <tr>
                                         <td colSpan={9} className="py-12 text-center text-neutral-500">
@@ -584,11 +584,11 @@ export default function BukuBesarIndex() {
                                     groupedAccounts.map((group) => (
                                         <React.Fragment key={group.categoryKey}>
                                             {/* Category Section Header (Hierarki Kategori) */}
-                                            <tr className="bg-neutral-100/70 dark:bg-neutral-900/80 font-bold border-y border-neutral-200 dark:border-neutral-800">
-                                                <td colSpan={4} className="py-2 px-3 text-[11px] uppercase tracking-wider text-neutral-800 dark:text-neutral-200">
+                                            <tr className="bg-neutral-100/70 dark:bg-neutral-900/80 font-bold border-y border-[var(--line)]">
+                                                <td colSpan={4} className="py-2 px-3 text-[11px] uppercase tracking-wider text-[var(--ink)]">
                                                     📁 {group.categoryLabel} ({group.accounts.length} Akun)
                                                 </td>
-                                                <td className={cn("py-2 px-3 text-right font-mono tabular-nums", getAmountColor(group.subtotalAwal, "text-neutral-700 dark:text-neutral-300"))}>
+                                                <td className={cn("py-2 px-3 text-right font-mono tabular-nums", getAmountColor(group.subtotalAwal, "text-[var(--ink-2)]"))}>
                                                     {formatRupiah(group.subtotalAwal)}
                                                 </td>
                                                 <td className="py-2 px-3 text-right font-mono tabular-nums text-emerald-700 dark:text-emerald-400">
@@ -597,7 +597,7 @@ export default function BukuBesarIndex() {
                                                 <td className="py-2 px-3 text-right font-mono tabular-nums text-amber-700 dark:text-amber-400">
                                                     {formatRupiah(group.subtotalKredit)}
                                                 </td>
-                                                <td className={cn("py-2 px-3 text-right font-mono tabular-nums font-semibold", getAmountColor(group.subtotalAkhir, "text-neutral-900 dark:text-white"))}>
+                                                <td className={cn("py-2 px-3 text-right font-mono tabular-nums font-semibold", getAmountColor(group.subtotalAkhir, "text-[var(--ink)]"))}>
                                                     {formatRupiah(group.subtotalAkhir)}
                                                 </td>
                                                 <td></td>
@@ -619,31 +619,31 @@ export default function BukuBesarIndex() {
                                                         <tr
                                                             onClick={() => toggleRow(item.akun.id)}
                                                             className={cn(
-                                                                'border-b border-neutral-100 dark:border-neutral-800/60 hover:bg-neutral-50 dark:hover:bg-neutral-900/50 transition cursor-pointer select-none',
+                                                                'border-b border-[var(--line)]/60 hover:bg-[var(--hover)] transition cursor-pointer select-none',
                                                                 isExpanded
                                                                     ? 'bg-neutral-50/70 dark:bg-neutral-900/40'
                                                                     : idx % 2 === 0
-                                                                        ? 'bg-white dark:bg-neutral-950'
+                                                                        ? 'bg-[var(--canvas)]'
                                                                         : 'bg-neutral-50/20 dark:bg-neutral-900/20'
                                                             )}
                                                         >
                                                             {/* Chevron toggle */}
                                                             <td className="py-2.5 px-3 text-center">
                                                                 {isExpanded ? (
-                                                                    <ChevronDown className="size-3.5 text-neutral-700 dark:text-neutral-300" />
+                                                                    <ChevronDown className="size-3.5 text-[var(--ink-2)]" />
                                                                 ) : (
                                                                     <ChevronRight className="size-3.5 text-neutral-400" />
                                                                 )}
                                                             </td>
 
                                                             {/* Kode Akun */}
-                                                            <td className="py-2.5 px-3 font-mono font-bold text-neutral-900 dark:text-neutral-100">
+                                                            <td className="py-2.5 px-3 font-mono font-bold text-[var(--ink)]">
                                                                 {item.akun.kode_akun}
                                                             </td>
 
                                                             {/* Nama Akun */}
                                                             <td className="py-2.5 px-3">
-                                                                <div className="font-semibold text-neutral-900 dark:text-neutral-100">
+                                                                <div className="font-semibold text-[var(--ink)]">
                                                                     {item.akun.nama_akun}
                                                                 </div>
                                                                 <div className="text-[11px] text-neutral-400">
@@ -664,26 +664,26 @@ export default function BukuBesarIndex() {
                                                             </td>
 
                                                             {/* Saldo Awal */}
-                                                            <td className={cn("py-2.5 px-3 text-right font-mono tabular-nums", getAmountColor(item.saldo_awal, "text-neutral-700 dark:text-neutral-300"))}>
+                                                            <td className={cn("py-2.5 px-3 text-right font-mono tabular-nums", getAmountColor(item.saldo_awal, "text-[var(--ink-2)]"))}>
                                                                 {formatRupiah(item.saldo_awal)}
                                                             </td>
 
                                                             {/* Debet */}
-                                                            <td className="py-2.5 px-3 text-right font-mono tabular-nums text-neutral-800 dark:text-neutral-200">
+                                                            <td className="py-2.5 px-3 text-right font-mono tabular-nums text-[var(--ink)]">
                                                                 {Number(item.mutasi_debet) > 0
                                                                     ? formatRupiah(item.mutasi_debet)
                                                                     : '—'}
                                                             </td>
 
                                                             {/* Kredit */}
-                                                            <td className="py-2.5 px-3 text-right font-mono tabular-nums text-neutral-800 dark:text-neutral-200">
+                                                            <td className="py-2.5 px-3 text-right font-mono tabular-nums text-[var(--ink)]">
                                                                 {Number(item.mutasi_kredit) > 0
                                                                     ? formatRupiah(item.mutasi_kredit)
                                                                     : '—'}
                                                             </td>
 
                                                             {/* Saldo Akhir */}
-                                                            <td className={cn("py-2.5 px-3 text-right font-mono tabular-nums font-bold", getAmountColor(item.saldo_akhir, "text-neutral-900 dark:text-white"))}>
+                                                            <td className={cn("py-2.5 px-3 text-right font-mono tabular-nums font-bold", getAmountColor(item.saldo_akhir, "text-[var(--ink)]"))}>
                                                                 {formatRupiah(item.saldo_akhir)}
                                                             </td>
 
@@ -698,7 +698,7 @@ export default function BukuBesarIndex() {
                                                                         title="Buka Kartu Buku Besar"
                                                                     >
                                                                         <Link to={`/akuntansi/buku-besar/${item.akun.id}?start_date=${periodeDari}&end_date=${periodeSampai}`}>
-                                                                            <Eye className="size-3.5 text-neutral-600 dark:text-neutral-400" />
+                                                                            <Eye className="size-3.5 text-[var(--ink-2)]" />
                                                                         </Link>
                                                                     </Button>
                                                                 </Can>
@@ -707,15 +707,15 @@ export default function BukuBesarIndex() {
 
                                                         {/* ─── Expandable Sub-Row (Clean Seamless Mutasi Table) ─── */}
                                                         {isExpanded && (
-                                                            <tr className="bg-neutral-50/70 dark:bg-neutral-900/40 border-b border-neutral-200 dark:border-neutral-800">
+                                                            <tr className="bg-neutral-50/70 dark:bg-neutral-900/40 border-b border-[var(--line)]">
                                                                 <td colSpan={9} className="py-3 px-4 sm:px-6">
                                                                     {/* Simple Sub-header Info Bar */}
                                                                     <div className="mb-2.5 flex items-center justify-between text-xs pb-1.5 border-b border-neutral-200/70 dark:border-neutral-800">
                                                                         <div className="flex items-center gap-2">
-                                                                            <span className="font-mono text-[11px] font-bold text-neutral-900 dark:text-neutral-100 bg-neutral-200/80 dark:bg-neutral-800 px-1.5 py-0.5">
+                                                                            <span className="font-mono text-[11px] font-bold text-[var(--ink)] bg-neutral-200/80 dark:bg-neutral-800 px-1.5 py-0.5">
                                                                                 {item.akun.kode_akun}
                                                                             </span>
-                                                                            <span className="font-semibold text-neutral-800 dark:text-neutral-200 uppercase text-[11px] tracking-tight">
+                                                                            <span className="font-semibold text-[var(--ink)] uppercase text-[11px] tracking-tight">
                                                                                 Mutasi Transaksi: {item.akun.nama_akun}
                                                                             </span>
                                                                             <span className="text-[11px] text-neutral-400 font-mono">
@@ -725,7 +725,7 @@ export default function BukuBesarIndex() {
                                                                         <div className="flex items-center gap-3">
                                                                             <span className="text-[11px] text-neutral-500 font-mono">
                                                                                 Saldo Normal:{' '}
-                                                                                <strong className="uppercase text-neutral-700 dark:text-neutral-300">
+                                                                                <strong className="uppercase text-[var(--ink-2)]">
                                                                                     {item.akun.saldo_normal}
                                                                                 </strong>
                                                                             </span>
@@ -751,7 +751,7 @@ export default function BukuBesarIndex() {
                                                                         <div className="overflow-x-auto">
                                                                             <table className="w-full text-xs border-collapse">
                                                                                 <thead>
-                                                                                    <tr className="border-b border-neutral-200 dark:border-neutral-800 text-[11px] font-bold text-neutral-500 dark:text-neutral-400 uppercase tracking-wider">
+                                                                                    <tr className="border-b border-[var(--line)] text-[11px] font-bold text-[var(--ink-3)] uppercase tracking-wider">
                                                                                         <th className="py-1.5 px-2 text-left w-28">Tanggal</th>
                                                                                         <th className="py-1.5 px-2 text-left w-36">No. Referensi</th>
                                                                                         <th className="py-1.5 px-2 text-left">Keterangan</th>
@@ -762,15 +762,15 @@ export default function BukuBesarIndex() {
                                                                                 </thead>
                                                                                 <tbody className="divide-y divide-neutral-200/50 dark:divide-neutral-800/50">
                                                                                     {/* Saldo Awal Row */}
-                                                                                    <tr className="text-neutral-600 dark:text-neutral-400 italic">
+                                                                                    <tr className="text-[var(--ink-2)] italic">
                                                                                         <td className="py-1.5 px-2 font-mono text-neutral-400">—</td>
                                                                                         <td className="py-1.5 px-2 font-mono text-neutral-400">—</td>
-                                                                                        <td className="py-1.5 px-2 font-medium text-neutral-700 dark:text-neutral-300">
+                                                                                        <td className="py-1.5 px-2 font-medium text-[var(--ink-2)]">
                                                                                             Saldo Awal Periode
                                                                                         </td>
                                                                                         <td className="py-1.5 px-2 text-right font-mono text-neutral-400">—</td>
                                                                                         <td className="py-1.5 px-2 text-right font-mono text-neutral-400">—</td>
-                                                                                        <td className="py-1.5 px-2 text-right font-mono font-bold text-neutral-900 dark:text-neutral-100">
+                                                                                        <td className="py-1.5 px-2 text-right font-mono font-bold text-[var(--ink)]">
                                                                                             {formatRupiah(detail.saldo_awal)}
                                                                                         </td>
                                                                                     </tr>
@@ -802,24 +802,24 @@ export default function BukuBesarIndex() {
                                                                                                     key={txIdx}
                                                                                                     className="hover:bg-neutral-100/50 dark:hover:bg-neutral-800/30 transition-colors"
                                                                                                 >
-                                                                                                    <td className="py-1.5 px-2 text-neutral-600 dark:text-neutral-400 whitespace-nowrap">
+                                                                                                    <td className="py-1.5 px-2 text-[var(--ink-2)] whitespace-nowrap">
                                                                                                         {dDisplay}
                                                                                                     </td>
                                                                                                     <td className="py-1.5 px-2 whitespace-nowrap">
-                                                                                                        <span className="font-mono text-neutral-800 dark:text-neutral-200 font-medium">
+                                                                                                        <span className="font-mono text-[var(--ink)] font-medium">
                                                                                                             {tx.nomor_jurnal || '—'}
                                                                                                         </span>
                                                                                                     </td>
-                                                                                                    <td className="py-1.5 px-2 text-neutral-700 dark:text-neutral-300">
+                                                                                                    <td className="py-1.5 px-2 text-[var(--ink-2)]">
                                                                                                         {tx.keterangan || '—'}
                                                                                                     </td>
-                                                                                                    <td className="py-1.5 px-2 text-right font-mono tabular-nums text-neutral-800 dark:text-neutral-200">
+                                                                                                    <td className="py-1.5 px-2 text-right font-mono tabular-nums text-[var(--ink)]">
                                                                                                         {dNum > 0 ? formatRupiah(dNum) : '—'}
                                                                                                     </td>
-                                                                                                    <td className="py-1.5 px-2 text-right font-mono tabular-nums text-neutral-800 dark:text-neutral-200">
+                                                                                                    <td className="py-1.5 px-2 text-right font-mono tabular-nums text-[var(--ink)]">
                                                                                                         {kNum > 0 ? formatRupiah(kNum) : '—'}
                                                                                                     </td>
-                                                                                                    <td className="py-1.5 px-2 text-right font-mono tabular-nums font-bold text-neutral-900 dark:text-white">
+                                                                                                    <td className="py-1.5 px-2 text-right font-mono tabular-nums font-bold text-[var(--ink)]">
                                                                                                         {formatRupiah(tx.saldo)}
                                                                                                     </td>
                                                                                                 </tr>
@@ -828,7 +828,7 @@ export default function BukuBesarIndex() {
                                                                                     )}
                                                                                 </tbody>
                                                                                 <tfoot>
-                                                                                    <tr className="border-t border-neutral-300 dark:border-neutral-700 font-bold text-neutral-900 dark:text-white text-[11px]">
+                                                                                    <tr className="border-t border-neutral-300 dark:border-neutral-700 font-bold text-[var(--ink)] text-[11px]">
                                                                                         <td colSpan={3} className="py-2 px-2 text-right uppercase tracking-wider text-[11px] text-neutral-500">
                                                                                             Total Mutasi & Saldo Akhir:
                                                                                         </td>
@@ -856,7 +856,7 @@ export default function BukuBesarIndex() {
                                     ))}
                             </tbody>
                             <tfoot>
-                                <tr className="border-t-2 border-neutral-300 dark:border-neutral-700 bg-neutral-100/70 dark:bg-neutral-900 font-bold text-neutral-900 dark:text-white">
+                                <tr className="border-t-2 border-neutral-300 dark:border-neutral-700 bg-neutral-100/70 dark:bg-neutral-900 font-bold text-[var(--ink)]">
                                     <td colSpan={4} className="py-3 px-3 text-right uppercase tracking-wider text-[11px]">
                                         Total Seluruh Akun:
                                     </td>

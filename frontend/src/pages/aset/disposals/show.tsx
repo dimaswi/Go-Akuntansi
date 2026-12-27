@@ -74,7 +74,7 @@ export const AssetDisposalShow: React.FC = () => {
     if (loading) {
         return (
             <AppLayout breadcrumbs={breadcrumbs}>
-                <div className="w-full border border-neutral-200 dark:border-neutral-800 rounded-none bg-white dark:bg-neutral-950 p-12 text-center text-xs text-neutral-500 font-mono">
+                <div className="w-full border border-[var(--line)] rounded-[6px] bg-[var(--canvas)] p-12 text-center text-xs text-neutral-500 font-mono">
                     <RefreshCw className="size-4 animate-spin mx-auto mb-2" />
                     Memuat rincian pelepasan aset...
                 </div>
@@ -97,31 +97,31 @@ export const AssetDisposalShow: React.FC = () => {
     return (
         <AppLayout breadcrumbs={breadcrumbs}>
             <div className="w-full max-w-full space-y-4">
-                <div className="w-full border border-neutral-200 dark:border-neutral-800 rounded-none bg-white dark:bg-neutral-950 overflow-hidden shadow-none">
+                <div className="w-full border border-[var(--line)] rounded-[6px] bg-[var(--canvas)] overflow-hidden shadow-none">
                     {/* Header Bar */}
-                    <div className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950">
+                    <div className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--line)] bg-[var(--canvas)]">
                         <div className="flex items-center gap-2.5">
                             <Link to={backTarget}>
                                 <Button
                                     variant="outline"
                                     size="sm"
-                                    className="h-8 w-8 p-0 rounded-none border border-neutral-200 dark:border-neutral-800 shadow-none text-neutral-700 dark:text-neutral-300"
+                                    className="h-8 w-8 p-0 rounded-[5px] border border-[var(--line)] shadow-none text-[var(--ink-2)]"
                                     title="Kembali"
                                 >
                                     <ArrowLeft className="size-4" />
                                 </Button>
                             </Link>
-                            <div className="size-8 bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 flex items-center justify-center font-bold text-sm shrink-0">
+                            <div className="size-8 rounded-[6px] bg-[var(--wa-tint)] text-[var(--wa)] border border-[var(--wa)]/15 flex items-center justify-center font-bold text-sm shrink-0">
                                 <Trash2 className="size-4" />
                             </div>
                             <div>
                                 <div className="flex items-center gap-2">
-                                    <h1 className="text-sm font-bold uppercase tracking-tight text-neutral-900 dark:text-white">
+                                    <h1 className="text-sm font-bold uppercase tracking-tight text-[var(--ink)]">
                                         Pelepasan: {disposal.disposal_number}
                                     </h1>
                                     <span
                                         className={cn(
-                                            'px-2 py-0.5 text-[10px] font-mono font-semibold uppercase tracking-wider rounded-none border',
+                                            'px-2 py-0.5 text-[10px] font-mono font-semibold uppercase tracking-wider rounded-[5px] border',
                                             disposal.status === 'APPROVED'
                                                 ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400 border-emerald-300 dark:border-emerald-800'
                                                 : disposal.status === 'REJECTED'
@@ -144,7 +144,7 @@ export const AssetDisposalShow: React.FC = () => {
                                     <Button
                                         size="sm"
                                         onClick={() => setIsConfirmOpen(true)}
-                                        className="h-8 text-xs font-semibold bg-neutral-900 hover:bg-neutral-800 text-white rounded-none px-3 gap-1.5 shadow-none"
+                                        className="h-8 text-xs font-semibold bg-neutral-900 hover:bg-neutral-800 text-white rounded-[5px] px-3 gap-1.5 shadow-none"
                                     >
                                         <CheckCircle2 className="size-3.5" />
                                         <span>Setujui Pelepasan</span>
@@ -156,7 +156,7 @@ export const AssetDisposalShow: React.FC = () => {
                                     <Button
                                         variant="outline"
                                         size="sm"
-                                        className="h-8 rounded-none border border-neutral-200 dark:border-neutral-800 text-xs px-2.5 gap-1.5 shadow-none"
+                                        className="h-8 rounded-[5px] border border-[var(--line)] text-xs px-2.5 gap-1.5 shadow-none"
                                     >
                                         <Edit className="size-3.5" />
                                         <span>Ubah Data</span>
@@ -167,12 +167,12 @@ export const AssetDisposalShow: React.FC = () => {
                     </div>
 
                     {/* Metadata Overview Strip */}
-                    <div className="p-4 grid grid-cols-2 sm:grid-cols-4 gap-4 border-b border-neutral-200 dark:border-neutral-800 bg-neutral-50/50 dark:bg-neutral-900/20 text-xs">
+                    <div className="p-4 grid grid-cols-2 sm:grid-cols-4 gap-4 border-b border-[var(--line)] bg-[var(--subtle)] text-xs">
                         <div>
                             <span className="text-[10px] font-bold uppercase tracking-wider text-neutral-500 block mb-0.5">
                                 Nilai Buku Aset
                             </span>
-                            <div className="text-sm font-bold font-mono text-neutral-900 dark:text-white">
+                            <div className="text-sm font-bold font-mono text-[var(--ink)]">
                                 {formatCurrency(disposal.book_value)}
                             </div>
                         </div>
@@ -204,7 +204,7 @@ export const AssetDisposalShow: React.FC = () => {
                             <span className="text-[10px] font-bold uppercase tracking-wider text-neutral-500 block mb-0.5">
                                 Penerima / Pembeli
                             </span>
-                            <div className="text-sm font-semibold text-neutral-900 dark:text-white truncate">
+                            <div className="text-sm font-semibold text-[var(--ink)] truncate">
                                 {disposal.recipient || '-'}
                             </div>
                         </div>
@@ -213,8 +213,8 @@ export const AssetDisposalShow: React.FC = () => {
                     {/* Details Body - Flat layout without nested border cards */}
                     <div className="p-4 space-y-6 text-xs">
                         <div>
-                            <div className="border-b border-neutral-200 dark:border-neutral-800 pb-2 mb-4">
-                                <h2 className="text-xs font-bold uppercase tracking-wider text-neutral-900 dark:text-white flex items-center gap-1.5">
+                            <div className="border-b border-[var(--line)] pb-2 mb-4">
+                                <h2 className="text-xs font-bold uppercase tracking-wider text-[var(--ink)] flex items-center gap-1.5">
                                     <Trash2 className="size-3.5 text-neutral-600" />
                                     <span>Informasi Lengkap Pelepasan</span>
                                 </h2>
@@ -231,7 +231,7 @@ export const AssetDisposalShow: React.FC = () => {
                                     >
                                         {disposal.asset?.code || `AST-${disposal.asset_id}`}
                                     </Link>
-                                    <div className="font-medium text-neutral-900 dark:text-white">
+                                    <div className="font-medium text-[var(--ink)]">
                                         {disposal.asset?.name || '-'}
                                     </div>
                                 </div>
@@ -240,7 +240,7 @@ export const AssetDisposalShow: React.FC = () => {
                                     <span className="text-[10px] uppercase font-bold text-neutral-400 block mb-1">
                                         Metode Pelepasan
                                     </span>
-                                    <div className="font-semibold text-neutral-900 dark:text-white uppercase font-mono">
+                                    <div className="font-semibold text-[var(--ink)] uppercase font-mono">
                                         {disposal.disposal_type}
                                     </div>
                                 </div>
@@ -249,29 +249,29 @@ export const AssetDisposalShow: React.FC = () => {
                                     <span className="text-[10px] uppercase font-bold text-neutral-400 block mb-1">
                                         Tanggal Dokumen
                                     </span>
-                                    <div className="font-mono font-medium text-neutral-900 dark:text-white">
+                                    <div className="font-mono font-medium text-[var(--ink)]">
                                         {disposal.disposal_date?.slice(0, 10)}
                                     </div>
                                 </div>
                             </div>
 
                             {disposal.reason && (
-                                <div className="mt-4 pt-3 border-t border-neutral-100 dark:border-neutral-900">
+                                <div className="mt-4 pt-3 border-t border-[var(--line)]">
                                     <span className="text-[10px] uppercase font-bold text-neutral-400 block mb-1">
                                         Alasan Pelepasan
                                     </span>
-                                    <p className="text-neutral-700 dark:text-neutral-300">
+                                    <p className="text-[var(--ink-2)]">
                                         {disposal.reason}
                                     </p>
                                 </div>
                             )}
 
                             {disposal.notes && (
-                                <div className="mt-3 pt-3 border-t border-neutral-100 dark:border-neutral-900">
+                                <div className="mt-3 pt-3 border-t border-[var(--line)]">
                                     <span className="text-[10px] uppercase font-bold text-neutral-400 block mb-1">
                                         Catatan / No. SK
                                     </span>
-                                    <p className="text-neutral-700 dark:text-neutral-300">
+                                    <p className="text-[var(--ink-2)]">
                                         {disposal.notes}
                                     </p>
                                 </div>

@@ -209,7 +209,7 @@ export default function BankTransactionPostToJournal() {
         return (
             <AppLayout breadcrumbs={breadcrumbs}>
                 <div className="w-full max-w-full">
-                    <div className="w-full border border-neutral-200 dark:border-neutral-800 rounded-none bg-white dark:bg-neutral-950 p-12 text-center text-xs text-neutral-500 font-mono">
+                    <div className="w-full border border-[var(--line)] rounded-[6px] bg-[var(--canvas)] p-12 text-center text-xs text-neutral-500 font-mono">
                         Memuat data posting jurnal...
                     </div>
                 </div>
@@ -221,28 +221,28 @@ export default function BankTransactionPostToJournal() {
         <AppLayout breadcrumbs={breadcrumbs}>
             <div className="w-full max-w-full">
                 {/* Satu Kontainer Card Utuh */}
-                <div className="w-full border border-neutral-200 dark:border-neutral-800 rounded-none bg-white dark:bg-neutral-950 overflow-hidden shadow-none">
+                <div className="w-full border border-[var(--line)] rounded-[6px] bg-[var(--canvas)] overflow-hidden shadow-none">
 
                     {/* 1. Header Bar: Icon-Only Back Button + Title on Left */}
-                    <div className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950">
+                    <div className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--line)] bg-[var(--canvas)]">
                         <div className="flex items-center gap-3">
                             <Button
                                 type="button"
                                 variant="outline"
                                 size="sm"
                                 onClick={() => navigate('/kas/bank-transactions')}
-                                className="h-8 w-8 p-0 rounded-none border border-neutral-200 dark:border-neutral-800 shadow-none text-neutral-700 dark:text-neutral-300"
+                                className="h-8 w-8 p-0 rounded-[5px] border border-[var(--line)] shadow-none text-[var(--ink-2)]"
                                 title="Kembali"
                             >
                                 <ArrowLeft className="size-4" />
                             </Button>
 
                             <div className="flex items-center gap-2.5">
-                                <div className="size-8 bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 flex items-center justify-center font-bold text-sm shrink-0">
+                                <div className="size-8 rounded-[6px] bg-[var(--wa-tint)] text-[var(--wa)] border border-[var(--wa)]/15 flex items-center justify-center font-bold text-sm shrink-0">
                                     <FileCheck2 className="size-4" />
                                 </div>
                                 <div>
-                                    <h1 className="text-sm font-bold uppercase tracking-tight text-neutral-900 dark:text-white">
+                                    <h1 className="text-sm font-bold uppercase tracking-tight text-[var(--ink)]">
                                         Posting Jurnal Bank: {transaksi.nomor_transaksi}
                                     </h1>
                                     <p className="text-[11px] text-neutral-500 font-mono">
@@ -255,15 +255,15 @@ export default function BankTransactionPostToJournal() {
                         {/* Balance Status Badge */}
                         <div className="flex items-center gap-2">
                             {isPosted ? (
-                                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-none text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-300 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800 font-mono">
+                                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-[5px] text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-300 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800 font-mono">
                                     <ShieldCheck className="size-3.5" /> Telah Diposting
                                 </span>
                             ) : isBalanced ? (
-                                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-none text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-300 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800 font-mono">
+                                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-[5px] text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-300 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800 font-mono">
                                     <CheckCircle2 className="size-3.5" /> Seimbang (Balance)
                                 </span>
                             ) : (
-                                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-none text-xs font-semibold bg-rose-50 text-rose-800 border border-rose-300 dark:bg-rose-950/40 dark:text-rose-300 dark:border-rose-800 font-mono">
+                                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-[5px] text-xs font-semibold bg-rose-50 text-rose-800 border border-rose-300 dark:bg-rose-950/40 dark:text-rose-300 dark:border-rose-800 font-mono">
                                     <AlertCircle className="size-3.5" /> Belum Seimbang
                                 </span>
                             )}
@@ -271,10 +271,10 @@ export default function BankTransactionPostToJournal() {
                     </div>
 
                     {/* 2. Form Parameter Strip (Informasi Header) */}
-                    <div className="p-4 border-b border-neutral-200 dark:border-neutral-800 bg-neutral-50/70 dark:bg-neutral-900/40">
+                    <div className="p-4 border-b border-[var(--line)] bg-neutral-50/70 dark:bg-neutral-900/40">
                         <div className="grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs font-mono">
                             <div>
-                                <label className="text-[11px] font-semibold text-neutral-600 dark:text-neutral-400 uppercase tracking-wider block mb-1">
+                                <label className="text-[11px] font-semibold text-[var(--ink-2)] uppercase tracking-wider block mb-1">
                                     Tanggal Jurnal / Posting <span className="text-rose-500">*</span>
                                 </label>
                                 <Input
@@ -283,34 +283,34 @@ export default function BankTransactionPostToJournal() {
                                     onChange={(e) => setTanggalPosting(e.target.value)}
                                     disabled={isPosted}
                                     required
-                                    className="h-8 text-xs rounded-none border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-none font-mono disabled:opacity-60"
+                                    className="h-8 text-xs rounded-[5px] border-[var(--line)] bg-[var(--canvas)] shadow-none font-mono disabled:opacity-60"
                                 />
                             </div>
 
                             <div>
                                 <span className="text-[11px] text-neutral-500 uppercase block font-semibold">Rekening Bank</span>
-                                <span className="font-bold text-neutral-900 dark:text-white block mt-2">
+                                <span className="font-bold text-[var(--ink)] block mt-2">
                                     {transaksi.bank_account?.nama_bank} - {transaksi.bank_account?.nomor_rekening}
                                 </span>
                             </div>
 
                             <div>
                                 <span className="text-[11px] text-neutral-500 uppercase block font-semibold">Jenis Mutasi</span>
-                                <span className="font-bold text-neutral-900 dark:text-white block mt-2 uppercase">
+                                <span className="font-bold text-[var(--ink)] block mt-2 uppercase">
                                     {transaksi.jenis_transaksi}
                                 </span>
                             </div>
 
                             <div>
                                 <span className="text-[11px] text-neutral-500 uppercase block font-semibold">Nominal Mutasi</span>
-                                <span className="font-bold text-neutral-900 dark:text-white block mt-2">
+                                <span className="font-bold text-[var(--ink)] block mt-2">
                                     {formatRupiah(transaksi.jumlah)}
                                 </span>
                             </div>
                         </div>
 
                         <div className="mt-3">
-                            <label className="text-[11px] font-semibold text-neutral-600 dark:text-neutral-400 uppercase tracking-wider block mb-1">
+                            <label className="text-[11px] font-semibold text-[var(--ink-2)] uppercase tracking-wider block mb-1">
                                 Deskripsi Ayat Jurnal Umum
                             </label>
                             <Input
@@ -318,15 +318,15 @@ export default function BankTransactionPostToJournal() {
                                 onChange={(e) => setKeteranganJurnal(e.target.value)}
                                 disabled={isPosted}
                                 placeholder="Uraian jurnal..."
-                                className="h-8 text-xs rounded-none border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-none disabled:opacity-60 font-sans"
+                                className="h-8 text-xs rounded-[5px] border-[var(--line)] bg-[var(--canvas)] shadow-none disabled:opacity-60 font-sans"
                             />
                         </div>
                     </div>
 
                     {/* 3. Subheader: Action Tambah Baris (Placed Above Table) */}
-                    <div className="px-4 py-2.5 border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950 flex items-center justify-between">
+                    <div className="px-4 py-2.5 border-b border-[var(--line)] bg-[var(--canvas)] flex items-center justify-between">
                         <div>
-                            <span className="text-xs font-bold uppercase tracking-wider text-neutral-800 dark:text-neutral-200">
+                            <span className="text-xs font-bold uppercase tracking-wider text-[var(--ink)]">
                                 Alokasi Akun Debit & Kredit Jurnal
                             </span>
                             <p className="text-[11px] text-neutral-500 font-mono">
@@ -339,7 +339,7 @@ export default function BankTransactionPostToJournal() {
                                 variant="outline"
                                 size="sm"
                                 onClick={handleAddRow}
-                                className="h-7 text-xs rounded-none border border-neutral-200 dark:border-neutral-800 px-3 gap-1.5 shadow-none"
+                                className="h-7 text-xs rounded-[5px] border border-[var(--line)] px-3 gap-1.5 shadow-none"
                             >
                                 <Plus className="size-3.5" />
                                 <span>Tambah Baris Akun</span>
@@ -351,7 +351,7 @@ export default function BankTransactionPostToJournal() {
                     <div className="overflow-x-auto">
                         <table className="w-full text-xs border-collapse">
                             <thead>
-                                <tr className="border-b border-neutral-200 dark:border-neutral-800 bg-neutral-100/70 dark:bg-neutral-900/80 text-[11px] font-semibold text-neutral-600 dark:text-neutral-400 uppercase tracking-wider font-mono">
+                                <tr className="border-b border-[var(--line)] bg-neutral-100/70 dark:bg-neutral-900/80 text-[11px] font-semibold text-[var(--ink-2)] uppercase tracking-wider font-mono">
                                     <th className="py-2.5 px-3 text-center w-10">No</th>
                                     <th className="py-2.5 px-3 text-left w-72 sm:w-80">Rekening Akun (COA) *</th>
                                     <th className="py-2.5 px-3 text-left">Deskripsi / Catatan</th>
@@ -360,7 +360,7 @@ export default function BankTransactionPostToJournal() {
                                     {!isPosted && <th className="py-2.5 px-3 text-center w-12">Aksi</th>}
                                 </tr>
                             </thead>
-                            <tbody className="divide-y divide-neutral-100 dark:divide-neutral-900">
+                            <tbody className="divide-y divide-[var(--line)]">
                                 {rows.map((row, idx) => (
                                     <tr key={row.id} className="hover:bg-neutral-50/50 dark:hover:bg-neutral-900/40">
                                         <td className="py-2 px-3 font-mono text-neutral-500 text-center">
@@ -383,7 +383,7 @@ export default function BankTransactionPostToJournal() {
                                                 onChange={(e) => handleRowChange(row.id, 'catatan', e.target.value)}
                                                 disabled={isPosted}
                                                 placeholder="Catatan baris..."
-                                                className="h-8 text-xs rounded-none border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-none disabled:opacity-60"
+                                                className="h-8 text-xs rounded-[5px] border-[var(--line)] bg-[var(--canvas)] shadow-none disabled:opacity-60"
                                             />
                                         </td>
                                         <td className="py-2 px-3">
@@ -397,7 +397,7 @@ export default function BankTransactionPostToJournal() {
                                                 }
                                                 disabled={isPosted}
                                                 placeholder="0"
-                                                className="h-8 text-xs rounded-none border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-none font-mono text-right disabled:opacity-60"
+                                                className="h-8 text-xs rounded-[5px] border-[var(--line)] bg-[var(--canvas)] shadow-none font-mono text-right disabled:opacity-60"
                                             />
                                         </td>
                                         <td className="py-2 px-3">
@@ -411,7 +411,7 @@ export default function BankTransactionPostToJournal() {
                                                 }
                                                 disabled={isPosted}
                                                 placeholder="0"
-                                                className="h-8 text-xs rounded-none border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-none font-mono text-right disabled:opacity-60"
+                                                className="h-8 text-xs rounded-[5px] border-[var(--line)] bg-[var(--canvas)] shadow-none font-mono text-right disabled:opacity-60"
                                             />
                                         </td>
                                         {!isPosted && (
@@ -421,7 +421,7 @@ export default function BankTransactionPostToJournal() {
                                                     variant="ghost"
                                                     size="sm"
                                                     onClick={() => handleRemoveRow(row.id)}
-                                                    className="h-7 w-7 p-0 rounded-none text-rose-500 hover:text-rose-700"
+                                                    className="h-7 w-7 p-0 rounded-[5px] text-rose-500 hover:text-rose-700"
                                                     title="Hapus baris"
                                                 >
                                                     <Trash2 className="size-3.5" />
@@ -432,14 +432,14 @@ export default function BankTransactionPostToJournal() {
                                 ))}
                             </tbody>
                             <tfoot>
-                                <tr className="border-t border-neutral-200 dark:border-neutral-800 bg-neutral-50/80 dark:bg-neutral-900/60 font-mono text-xs font-bold">
+                                <tr className="border-t border-[var(--line)] bg-neutral-50/80 dark:bg-neutral-900/60 font-mono text-xs font-bold">
                                     <td colSpan={3} className="py-2 px-4 text-right uppercase text-neutral-600">
                                         Total:
                                     </td>
-                                    <td className="py-2 px-3 text-right tabular-nums text-neutral-900 dark:text-white">
+                                    <td className="py-2 px-3 text-right tabular-nums text-[var(--ink)]">
                                         {formatRupiah(totalDebit)}
                                     </td>
-                                    <td className="py-2 px-3 text-right tabular-nums text-neutral-900 dark:text-white">
+                                    <td className="py-2 px-3 text-right tabular-nums text-[var(--ink)]">
                                         {formatRupiah(totalKredit)}
                                     </td>
                                     {!isPosted && <td></td>}
@@ -459,13 +459,13 @@ export default function BankTransactionPostToJournal() {
                     </div>
 
                     {/* 5. Bottom Action Bar */}
-                    <div className="px-4 py-3 border-t border-neutral-200 dark:border-neutral-800 bg-neutral-50/50 dark:bg-neutral-900/50 flex items-center justify-end gap-2">
+                    <div className="px-4 py-3 border-t border-[var(--line)] bg-neutral-50/50 dark:bg-neutral-900/50 flex items-center justify-end gap-2">
                         <Button
                             type="button"
                             variant="outline"
                             size="sm"
                             onClick={() => navigate('/kas/bank-transactions')}
-                            className="h-8 rounded-none border border-neutral-200 dark:border-neutral-800 text-xs px-3 shadow-none"
+                            className="h-8 rounded-[5px] border border-[var(--line)] text-xs px-3 shadow-none"
                         >
                             Kembali
                         </Button>
@@ -476,7 +476,7 @@ export default function BankTransactionPostToJournal() {
                                     size="sm"
                                     onClick={handlePost}
                                     disabled={loading || !isBalanced}
-                                    className="bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 hover:bg-neutral-800 rounded-none h-8 px-4 text-xs font-semibold gap-1.5 shadow-none disabled:opacity-50"
+                                    className="bg-[var(--wa)] text-white hover:bg-[var(--wa-hover)] rounded-[5px] h-8 px-4 text-xs font-semibold gap-1.5 shadow-none disabled:opacity-50"
                                 >
                                     <Send className="size-3.5" />
                                     <span>Posting ke Jurnal</span>

@@ -209,32 +209,32 @@ export const DepartmentUsers: React.FC = () => {
     return (
         <AppLayout breadcrumbs={[{ title: 'Pengaturan', href: '/users' }, { title: 'Departemen', href: '/departments' }, { title: 'Kelola User Departemen' }]}>
             <div className="w-full max-w-full space-y-4">
-                <div className="w-full border border-neutral-200 dark:border-neutral-800 rounded-none bg-white dark:bg-neutral-950 overflow-hidden shadow-none">
+                <div className="w-full border border-[var(--line)] rounded-[6px] bg-[var(--canvas)] overflow-hidden shadow-none">
                     {/* 1. Header Bar */}
-                    <div className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950">
+                    <div className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--line)] bg-[var(--canvas)]">
                         <div className="flex items-center gap-3">
                             <Button
                                 type="button"
                                 variant="outline"
                                 size="sm"
                                 onClick={() => navigate('/departments')}
-                                className="h-8 w-8 p-0 rounded-none border border-neutral-200 dark:border-neutral-800 shadow-none text-neutral-700 dark:text-neutral-300"
+                                className="h-8 w-8 p-0 rounded-[5px] border border-[var(--line)] shadow-none text-[var(--ink-2)]"
                                 title="Kembali"
                             >
                                 <ArrowLeft className="size-4" />
                             </Button>
 
                             <div className="flex items-center gap-2.5">
-                                <div className="size-8 bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 flex items-center justify-center font-bold text-sm shrink-0">
+                                <div className="size-8 rounded-[6px] bg-[var(--wa-tint)] text-[var(--wa)] border border-[var(--wa)]/15 flex items-center justify-center font-bold text-sm shrink-0">
                                     <Users className="size-4" />
                                 </div>
                                 <div>
                                     <div className="flex items-center gap-2">
-                                        <h1 className="text-sm font-bold uppercase tracking-tight text-neutral-900 dark:text-white">
+                                        <h1 className="text-sm font-bold uppercase tracking-tight text-[var(--ink)]">
                                             Kelola Users Departemen: {department?.name || '...'}
                                         </h1>
                                         {department?.code && (
-                                            <span className="px-2 py-0.5 text-[10px] font-mono font-bold bg-neutral-100 dark:bg-neutral-800 border border-neutral-300 dark:border-neutral-700 text-neutral-800 dark:text-neutral-200">
+                                            <span className="px-2 py-0.5 text-[10px] font-mono font-bold bg-neutral-100 dark:bg-neutral-800 border border-neutral-300 dark:border-neutral-700 text-[var(--ink)]">
                                                 {department.code}
                                             </span>
                                         )}
@@ -257,7 +257,7 @@ export const DepartmentUsers: React.FC = () => {
                                 size="sm"
                                 onClick={fetchData}
                                 disabled={loading || processing}
-                                className="h-8 rounded-none border border-neutral-200 dark:border-neutral-800 text-xs px-2.5 shadow-none"
+                                className="h-8 rounded-[5px] border border-[var(--line)] text-xs px-2.5 shadow-none"
                                 title="Segarkan Data"
                             >
                                 <RefreshCw className={cn('size-3.5', (loading || processing) && 'animate-spin')} />
@@ -266,14 +266,14 @@ export const DepartmentUsers: React.FC = () => {
                     </div>
 
                     {/* 2. Two-Column Divided Content (No Nested Bordered Cards) */}
-                    <div className="grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-neutral-200 dark:divide-neutral-800">
+                    <div className="grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-[var(--line)]">
                         {/* Left Column: Available Users */}
                         <div className="flex flex-col">
-                            <div className="px-4 py-3 border-b border-neutral-200 dark:border-neutral-800 bg-neutral-50/70 dark:bg-neutral-900/40 flex flex-col gap-2.5">
+                            <div className="px-4 py-3 border-b border-[var(--line)] bg-neutral-50/70 dark:bg-neutral-900/40 flex flex-col gap-2.5">
                                 <div className="flex items-center justify-between gap-2">
                                     <div>
-                                        <h2 className="text-xs font-bold uppercase tracking-wider text-neutral-800 dark:text-neutral-200 flex items-center gap-1.5">
-                                            <UserPlus className="size-3.5 text-neutral-600 dark:text-neutral-400" />
+                                        <h2 className="text-xs font-bold uppercase tracking-wider text-[var(--ink)] flex items-center gap-1.5">
+                                            <UserPlus className="size-3.5 text-[var(--ink-2)]" />
                                             <span>User Tersedia ({filteredAvailable.length})</span>
                                         </h2>
                                         <p className="text-[11px] text-neutral-500 mt-0.5">
@@ -288,7 +288,7 @@ export const DepartmentUsers: React.FC = () => {
                                                 size="sm"
                                                 onClick={handleAssignUsers}
                                                 disabled={selectedUsers.length === 0 || processing}
-                                                className="bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 hover:bg-neutral-800 rounded-none h-8 px-3 text-xs font-semibold gap-1.5 shadow-none"
+                                                className="bg-[var(--wa)] text-white hover:bg-[var(--wa-hover)] rounded-[5px] h-8 px-3 text-xs font-semibold gap-1.5 shadow-none"
                                             >
                                                 <UserPlus className="size-3.5" />
                                                 <span>Assign ({selectedUsers.length})</span>
@@ -304,16 +304,16 @@ export const DepartmentUsers: React.FC = () => {
                                             placeholder="Cari NIP, nama user, atau unit asal..."
                                             value={searchAvailable}
                                             onChange={(e) => setSearchAvailable(e.target.value)}
-                                            className="h-8 pl-8 text-xs rounded-none border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-none"
+                                            className="h-8 pl-8 text-xs rounded-[5px] border-[var(--line)] bg-[var(--canvas)] shadow-none"
                                         />
                                     </div>
                                     {filteredAvailable.length > 0 && (
-                                        <label className="flex items-center gap-1.5 text-xs font-medium text-neutral-700 dark:text-neutral-300 cursor-pointer select-none shrink-0">
+                                        <label className="flex items-center gap-1.5 text-xs font-medium text-[var(--ink-2)] cursor-pointer select-none shrink-0">
                                             <input
                                                 type="checkbox"
                                                 checked={allFilteredSelected}
                                                 onChange={(e) => handleSelectAll(e.target.checked)}
-                                                className="size-3.5 accent-neutral-900 rounded-none cursor-pointer"
+                                                className="size-3.5 accent-neutral-900 rounded-[5px] cursor-pointer"
                                             />
                                             <span>Pilih Semua</span>
                                         </label>
@@ -324,7 +324,7 @@ export const DepartmentUsers: React.FC = () => {
                             <div className="overflow-x-auto max-h-[520px] overflow-y-auto">
                                 <table className="w-full text-left text-xs border-collapse">
                                     <thead className="sticky top-0 z-10">
-                                        <tr className="border-b border-neutral-200 dark:border-neutral-800 bg-neutral-100/95 dark:bg-neutral-900/95 text-xs font-bold text-neutral-700 dark:text-neutral-300 uppercase tracking-wider">
+                                        <tr className="border-b border-[var(--line)] bg-neutral-100/95 dark:bg-neutral-900/95 text-xs font-bold text-[var(--ink-2)] uppercase tracking-wider">
                                             <th className="py-2.5 px-3 w-10 text-center">Pilih</th>
                                             <th className="py-2.5 px-3 w-28 whitespace-nowrap">NIP</th>
                                             <th className="py-2.5 px-3">Nama Pegawai</th>
@@ -332,7 +332,7 @@ export const DepartmentUsers: React.FC = () => {
                                             <th className="py-2.5 px-3 w-28">Role</th>
                                         </tr>
                                     </thead>
-                                    <tbody className="divide-y divide-neutral-100 dark:divide-neutral-900">
+                                    <tbody className="divide-y divide-[var(--line)]">
                                         {loading ? (
                                             <tr>
                                                 <td colSpan={5} className="py-12 text-center text-neutral-500 text-xs font-mono">
@@ -365,18 +365,18 @@ export const DepartmentUsers: React.FC = () => {
                                                                 type="checkbox"
                                                                 checked={isChecked}
                                                                 onChange={(e) => handleToggleUser(user.id, e.target.checked)}
-                                                                className="size-3.5 accent-neutral-900 rounded-none cursor-pointer"
+                                                                className="size-3.5 accent-neutral-900 rounded-[5px] cursor-pointer"
                                                             />
                                                         </td>
                                                         <td className="py-2 px-3 whitespace-nowrap">
-                                                            <span className="font-mono text-xs font-bold px-2 py-0.5 bg-neutral-100 text-neutral-800 dark:bg-neutral-800 dark:text-neutral-200 border border-neutral-300 dark:border-neutral-700 rounded-none inline-block">
+                                                            <span className="font-mono text-xs font-bold px-2 py-0.5 bg-neutral-100 text-neutral-800 dark:bg-neutral-800 dark:text-neutral-200 border border-neutral-300 dark:border-neutral-700 rounded-[5px] inline-block">
                                                                 {user.nip}
                                                             </span>
                                                         </td>
-                                                        <td className="py-2 px-3 font-semibold text-neutral-900 dark:text-white">
+                                                        <td className="py-2 px-3 font-semibold text-[var(--ink)]">
                                                             {user.name}
                                                         </td>
-                                                        <td className="py-2 px-3 text-neutral-600 dark:text-neutral-400">
+                                                        <td className="py-2 px-3 text-[var(--ink-2)]">
                                                             {user.department?.name ? (
                                                                 <span className="text-[11px] font-mono">
                                                                     {user.department.name}
@@ -386,7 +386,7 @@ export const DepartmentUsers: React.FC = () => {
                                                             )}
                                                         </td>
                                                         <td className="py-2 px-3 whitespace-nowrap">
-                                                            <span className="px-2 py-0.5 text-[10px] font-mono font-semibold uppercase bg-neutral-100 dark:bg-neutral-800 border border-neutral-300 dark:border-neutral-700 text-neutral-700 dark:text-neutral-300">
+                                                            <span className="px-2 py-0.5 text-[10px] font-mono font-semibold uppercase bg-neutral-100 dark:bg-neutral-800 border border-neutral-300 dark:border-neutral-700 text-[var(--ink-2)]">
                                                                 {user.role?.display_name || user.role?.name || '-'}
                                                             </span>
                                                         </td>
@@ -401,11 +401,11 @@ export const DepartmentUsers: React.FC = () => {
 
                         {/* Right Column: Users in Department */}
                         <div className="flex flex-col">
-                            <div className="px-4 py-3 border-b border-neutral-200 dark:border-neutral-800 bg-neutral-50/70 dark:bg-neutral-900/40 flex flex-col gap-2.5">
+                            <div className="px-4 py-3 border-b border-[var(--line)] bg-neutral-50/70 dark:bg-neutral-900/40 flex flex-col gap-2.5">
                                 <div className="flex items-center justify-between gap-2 min-h-8">
                                     <div>
-                                        <h2 className="text-xs font-bold uppercase tracking-wider text-neutral-800 dark:text-neutral-200 flex items-center gap-1.5">
-                                            <Users className="size-3.5 text-neutral-600 dark:text-neutral-400" />
+                                        <h2 className="text-xs font-bold uppercase tracking-wider text-[var(--ink)] flex items-center gap-1.5">
+                                            <Users className="size-3.5 text-[var(--ink-2)]" />
                                             <span>User di Departemen Ini ({filteredAssigned.length})</span>
                                         </h2>
                                         <p className="text-[11px] text-neutral-500 mt-0.5">
@@ -420,7 +420,7 @@ export const DepartmentUsers: React.FC = () => {
                                         placeholder="Cari user yang sudah terdaftar di unit ini..."
                                         value={searchAssigned}
                                         onChange={(e) => setSearchAssigned(e.target.value)}
-                                        className="h-8 pl-8 text-xs rounded-none border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-none"
+                                        className="h-8 pl-8 text-xs rounded-[5px] border-[var(--line)] bg-[var(--canvas)] shadow-none"
                                     />
                                 </div>
                             </div>
@@ -428,7 +428,7 @@ export const DepartmentUsers: React.FC = () => {
                             <div className="overflow-x-auto max-h-[520px] overflow-y-auto">
                                 <table className="w-full text-left text-xs border-collapse">
                                     <thead className="sticky top-0 z-10">
-                                        <tr className="border-b border-neutral-200 dark:border-neutral-800 bg-neutral-100/95 dark:bg-neutral-900/95 text-xs font-bold text-neutral-700 dark:text-neutral-300 uppercase tracking-wider">
+                                        <tr className="border-b border-[var(--line)] bg-neutral-100/95 dark:bg-neutral-900/95 text-xs font-bold text-[var(--ink-2)] uppercase tracking-wider">
                                             <th className="py-2.5 px-3 w-12 text-center">No</th>
                                             <th className="py-2.5 px-3 w-28 whitespace-nowrap">NIP</th>
                                             <th className="py-2.5 px-3">Nama Pegawai</th>
@@ -436,7 +436,7 @@ export const DepartmentUsers: React.FC = () => {
                                             <th className="py-2.5 px-3 w-20 text-right">Aksi</th>
                                         </tr>
                                     </thead>
-                                    <tbody className="divide-y divide-neutral-100 dark:divide-neutral-900">
+                                    <tbody className="divide-y divide-[var(--line)]">
                                         {loading ? (
                                             <tr>
                                                 <td colSpan={5} className="py-12 text-center text-neutral-500 text-xs font-mono">
@@ -459,15 +459,15 @@ export const DepartmentUsers: React.FC = () => {
                                                         {idx + 1}
                                                     </td>
                                                     <td className="py-2 px-3 whitespace-nowrap">
-                                                        <span className="font-mono text-xs font-bold px-2 py-0.5 bg-neutral-100 text-neutral-800 dark:bg-neutral-800 dark:text-neutral-200 border border-neutral-300 dark:border-neutral-700 rounded-none inline-block">
+                                                        <span className="font-mono text-xs font-bold px-2 py-0.5 bg-neutral-100 text-neutral-800 dark:bg-neutral-800 dark:text-neutral-200 border border-neutral-300 dark:border-neutral-700 rounded-[5px] inline-block">
                                                             {user.nip}
                                                         </span>
                                                     </td>
-                                                    <td className="py-2 px-3 font-semibold text-neutral-900 dark:text-white">
+                                                    <td className="py-2 px-3 font-semibold text-[var(--ink)]">
                                                         {user.name}
                                                     </td>
                                                     <td className="py-2 px-3 whitespace-nowrap">
-                                                        <span className="px-2 py-0.5 text-[10px] font-mono font-semibold uppercase bg-neutral-100 dark:bg-neutral-800 border border-neutral-300 dark:border-neutral-700 text-neutral-700 dark:text-neutral-300">
+                                                        <span className="px-2 py-0.5 text-[10px] font-mono font-semibold uppercase bg-neutral-100 dark:bg-neutral-800 border border-neutral-300 dark:border-neutral-700 text-[var(--ink-2)]">
                                                             {user.role?.display_name || user.role?.name || '-'}
                                                         </span>
                                                     </td>
@@ -479,7 +479,7 @@ export const DepartmentUsers: React.FC = () => {
                                                                 size="icon"
                                                                 disabled={processing}
                                                                 onClick={() => setUserToRemove(user)}
-                                                                className="size-7 rounded-none border border-rose-200 text-rose-500 bg-rose-50/20 hover:bg-rose-100/50 hover:text-rose-600 p-0 shadow-none"
+                                                                className="size-7 rounded-[5px] border border-rose-200 text-rose-500 bg-rose-50/20 hover:bg-rose-100/50 hover:text-rose-600 p-0 shadow-none"
                                                                 title="Keluarkan dari Departemen"
                                                             >
                                                                 <UserMinus className="size-3.5" />

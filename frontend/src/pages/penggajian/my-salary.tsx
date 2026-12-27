@@ -77,15 +77,15 @@ export const MySalaryPage: React.FC = () => {
         <AppLayout breadcrumbs={breadcrumbs}>
             <div className="w-full max-w-full space-y-4">
                 {/* Table Box */}
-                <div className="w-full border border-neutral-200 dark:border-neutral-800 rounded-none bg-white dark:bg-neutral-950 overflow-hidden shadow-none">
+                <div className="w-full border border-[var(--line)] rounded-[6px] bg-[var(--canvas)] overflow-hidden shadow-none">
                     {/* Header Bar */}
-                    <div className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950">
+                    <div className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--line)] bg-[var(--canvas)]">
                         <div className="flex items-center gap-2.5">
-                            <div className="h-8 w-8 bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 flex items-center justify-center text-neutral-600 dark:text-neutral-400">
+                            <div className="h-8 w-8 bg-[var(--rail)] border border-[var(--line)] flex items-center justify-center text-[var(--ink-2)]">
                                 <Banknote className="size-4" />
                             </div>
                             <div>
-                                <h1 className="text-sm font-bold uppercase tracking-tight text-neutral-900 dark:text-white">
+                                <h1 className="text-sm font-bold uppercase tracking-tight text-[var(--ink)]">
                                     Histori Slip Gaji Saya
                                 </h1>
                                 <p className="text-xs text-neutral-500 font-mono">
@@ -99,7 +99,7 @@ export const MySalaryPage: React.FC = () => {
                             <select
                                 value={yearFilter}
                                 onChange={(e) => setYearFilter(e.target.value)}
-                                className="h-8 text-xs bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-none px-2 font-mono"
+                                className="h-8 text-xs bg-[var(--canvas)] border border-[var(--line)] rounded-[5px] px-2 font-mono"
                             >
                                 <option value="">Semua Tahun</option>
                                 {years.map((y) => (
@@ -110,7 +110,7 @@ export const MySalaryPage: React.FC = () => {
                             <select
                                 value={monthFilter}
                                 onChange={(e) => setMonthFilter(e.target.value)}
-                                className="h-8 text-xs bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-none px-2 font-mono"
+                                className="h-8 text-xs bg-[var(--canvas)] border border-[var(--line)] rounded-[5px] px-2 font-mono"
                             >
                                 <option value="">Semua Bulan</option>
                                 {months.map((m) => (
@@ -123,7 +123,7 @@ export const MySalaryPage: React.FC = () => {
                                 variant="outline"
                                 size="sm"
                                 onClick={fetchSlips}
-                                className="h-8 w-8 p-0 rounded-none border border-neutral-200 dark:border-neutral-800"
+                                className="h-8 w-8 p-0 rounded-[5px] border border-[var(--line)]"
                                 title="Refresh data"
                             >
                                 <RefreshCw className={loading ? 'size-3.5 animate-spin' : 'size-3.5'} />
@@ -134,7 +134,7 @@ export const MySalaryPage: React.FC = () => {
                     {/* Table View */}
                     <div className="overflow-x-auto">
                         <table className="w-full text-left border-collapse text-xs">
-                            <thead className="bg-neutral-100 dark:bg-neutral-900 text-[10px] font-bold uppercase tracking-wider font-sans border-b border-neutral-200 dark:border-neutral-800">
+                            <thead className="bg-[var(--rail)] text-[10px] font-bold uppercase tracking-wider font-sans border-b border-[var(--line)]">
                                 <tr>
                                     <th className="py-2.5 px-3 text-center w-12">No</th>
                                     <th className="py-2.5 px-3">Periode Gaji</th>
@@ -145,14 +145,14 @@ export const MySalaryPage: React.FC = () => {
                                     <th className="py-2.5 px-3 w-44 text-center">Aksi</th>
                                 </tr>
                             </thead>
-                            <tbody className="divide-y divide-neutral-100 dark:divide-neutral-900 font-mono">
+                            <tbody className="divide-y divide-[var(--line)] font-mono">
                                 {slips.length > 0 ? (
                                     slips.map((row, idx) => (
                                         <tr key={row.id || idx} className="hover:bg-neutral-50/70 dark:hover:bg-neutral-900/50">
                                             <td className="py-2 px-3 text-center text-neutral-400">
                                                 {idx + 1}
                                             </td>
-                                            <td className="py-2 px-3 font-sans font-bold text-neutral-900 dark:text-white">
+                                            <td className="py-2 px-3 font-sans font-bold text-[var(--ink)]">
                                                 {row.salary_batch?.period_display || `Bulan ${row.salary_batch?.period_month} ${row.salary_batch?.period_year}`}
                                             </td>
                                             <td className="py-2 px-3 text-neutral-500 font-mono">
@@ -174,10 +174,10 @@ export const MySalaryPage: React.FC = () => {
                                                             <Button
                                                                 variant="outline"
                                                                 size="sm"
-                                                                className="h-7 text-xs border border-neutral-200 dark:border-neutral-800 rounded-none gap-1.5 px-2.5 shadow-none hover:bg-neutral-100 dark:hover:bg-neutral-800"
+                                                                className="h-7 text-xs border border-[var(--line)] rounded-[5px] gap-1.5 px-2.5 shadow-none hover:bg-neutral-100 dark:hover:bg-neutral-800"
                                                                 title="Buka rincian lengkap gaji"
                                                             >
-                                                                <Eye className="size-3.5 text-neutral-600 dark:text-neutral-400" />
+                                                                <Eye className="size-3.5 text-[var(--ink-2)]" />
                                                                 <span>Detail</span>
                                                             </Button>
                                                         </Link>
@@ -190,7 +190,7 @@ export const MySalaryPage: React.FC = () => {
                                                             <Button
                                                                 variant="outline"
                                                                 size="sm"
-                                                                className="h-7 text-xs border border-neutral-200 dark:border-neutral-800 rounded-none gap-1 px-2 shadow-none text-emerald-700 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/40"
+                                                                className="h-7 text-xs border border-[var(--line)] rounded-[5px] gap-1 px-2 shadow-none text-emerald-700 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/40"
                                                             >
                                                                 <Download className="size-3.5" />
                                                                 <span>PDF</span>

@@ -59,7 +59,7 @@ export const BarcodeCard: React.FC<BarcodeCardProps> = ({
     };
 
     return (
-        <div className="p-4 border-b border-neutral-200 dark:border-neutral-800 bg-neutral-50/40 dark:bg-neutral-900/20 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="p-4 border-b border-[var(--line)] bg-[var(--subtle)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-center gap-4">
                 <div className="p-2 bg-white border border-neutral-300 dark:border-neutral-700 shrink-0">
                     <QRCodeSVG value={fullUrl} size={96} level="M" />
@@ -69,10 +69,10 @@ export const BarcodeCard: React.FC<BarcodeCardProps> = ({
                         <QrCode className="size-3.5" />
                         <span>{title}</span>
                     </div>
-                    <div className="font-mono font-bold text-sm text-neutral-900 dark:text-white break-all">
+                    <div className="font-mono font-bold text-sm text-[var(--ink)] break-all">
                         {code}
                     </div>
-                    <div className="font-semibold text-neutral-700 dark:text-neutral-300">
+                    <div className="font-semibold text-[var(--ink-2)]">
                         {name}
                     </div>
                     {subtitle && (
@@ -92,7 +92,7 @@ export const BarcodeCard: React.FC<BarcodeCardProps> = ({
                         type="button"
                         variant="outline"
                         size="sm"
-                        className="h-8 rounded-none border border-neutral-200 dark:border-neutral-800 text-xs px-3 gap-1.5 shadow-none"
+                        className="h-8 rounded-[5px] border border-[var(--line)] text-xs px-3 gap-1.5 shadow-none"
                     >
                         <ExternalLink className="size-3.5" />
                         <span>Buka Halaman Scan</span>
@@ -103,7 +103,7 @@ export const BarcodeCard: React.FC<BarcodeCardProps> = ({
                     size="sm"
                     disabled={printing}
                     onClick={handlePrint}
-                    className="h-8 rounded-none bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 hover:bg-neutral-800 text-xs px-3 gap-1.5 shadow-none"
+                    className="h-8 rounded-[5px] bg-[var(--wa)] text-white hover:bg-[var(--wa-hover)] text-xs px-3 gap-1.5 shadow-none"
                 >
                     <Printer className="size-3.5" />
                     <span>{printing ? 'Menyiapkan PDF...' : 'Cetak Label (A4 4×6)'}</span>

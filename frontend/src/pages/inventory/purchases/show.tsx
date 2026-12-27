@@ -254,22 +254,22 @@ export const InventoryPurchaseShow: React.FC = () => {
     return (
         <AppLayout>
             <div className="w-full max-w-full space-y-4">
-                <div className="w-full border border-neutral-200 dark:border-neutral-800 rounded-none bg-white dark:bg-neutral-950 overflow-hidden shadow-none">
+                <div className="w-full border border-[var(--line)] rounded-[6px] bg-[var(--canvas)] overflow-hidden shadow-none">
 
                     {/* 1. Header Bar: Title on Left, Action Buttons on Right */}
-                    <div className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950">
+                    <div className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--line)] bg-[var(--canvas)]">
                         <div className="flex items-center gap-2.5">
                             <Link to="/inventory/purchases">
-                                <Button variant="outline" size="sm" className="size-8 p-0 rounded-none border border-neutral-200 dark:border-neutral-800">
+                                <Button variant="outline" size="sm" className="size-8 p-0 rounded-[5px] border border-[var(--line)]">
                                     <ArrowLeft className="size-4" />
                                 </Button>
                             </Link>
-                            <div className="size-8 bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 flex items-center justify-center font-bold text-sm shrink-0">
+                            <div className="size-8 rounded-[6px] bg-[var(--wa-tint)] text-[var(--wa)] border border-[var(--wa)]/15 flex items-center justify-center font-bold text-sm shrink-0">
                                 <ShoppingCart className="size-4" />
                             </div>
                             <div>
                                 <div className="flex items-center gap-2">
-                                    <h1 className="text-sm font-bold uppercase tracking-tight text-neutral-900 dark:text-white font-mono">
+                                    <h1 className="text-sm font-bold uppercase tracking-tight text-[var(--ink)] font-mono">
                                         {purchase.purchase_number}
                                     </h1>
                                     <span className={`px-2 py-0.5 text-xs font-semibold uppercase tracking-wider ${purchase.status === 'received' || purchase.status === 'completed'
@@ -297,7 +297,7 @@ export const InventoryPurchaseShow: React.FC = () => {
                                             <Button
                                                 size="sm"
                                                 variant="outline"
-                                                className="rounded-none h-8 text-xs font-medium border-neutral-300 dark:border-neutral-700"
+                                                className="rounded-[5px] h-8 text-xs font-medium border-neutral-300 dark:border-neutral-700"
                                             >
                                                 <Edit className="size-3.5 mr-1.5" />
                                                 Edit PO
@@ -308,7 +308,7 @@ export const InventoryPurchaseShow: React.FC = () => {
                                         <Button
                                             size="sm"
                                             onClick={() => setShowApproveConfirm(true)}
-                                            className="rounded-none h-8 text-xs font-medium bg-blue-600 hover:bg-blue-700 text-white"
+                                            className="rounded-[5px] h-8 text-xs font-medium bg-blue-600 hover:bg-blue-700 text-white"
                                         >
                                             <CheckCircle2 className="size-3.5 mr-1.5" />
                                             Setujui PO (Order)
@@ -322,7 +322,7 @@ export const InventoryPurchaseShow: React.FC = () => {
                                     <Button
                                         size="sm"
                                         onClick={() => setShowReceiveModal(true)}
-                                        className="rounded-none h-8 text-xs font-medium bg-emerald-600 hover:bg-emerald-700 text-white"
+                                        className="rounded-[5px] h-8 text-xs font-medium bg-emerald-600 hover:bg-emerald-700 text-white"
                                     >
                                         <Truck className="size-3.5 mr-1.5" />
                                         Penerimaan Barang (Gudang)
@@ -335,7 +335,7 @@ export const InventoryPurchaseShow: React.FC = () => {
                                     <Button
                                         size="sm"
                                         onClick={() => setShowJournalModal(true)}
-                                        className="rounded-none h-8 text-xs font-medium bg-neutral-900 hover:bg-neutral-800 text-white dark:bg-neutral-100 dark:text-neutral-900"
+                                        className="rounded-[5px] h-8 text-xs font-medium bg-neutral-900 hover:bg-neutral-800 text-white dark:bg-neutral-100 dark:text-neutral-900"
                                     >
                                         <BookOpenCheck className="size-3.5 mr-1.5" />
                                         Posting ke Jurnal
@@ -349,7 +349,7 @@ export const InventoryPurchaseShow: React.FC = () => {
                                         size="sm"
                                         variant="outline"
                                         onClick={() => setShowPaymentModal(true)}
-                                        className="rounded-none h-8 text-xs font-medium border-neutral-300"
+                                        className="rounded-[5px] h-8 text-xs font-medium border-neutral-300"
                                     >
                                         <CreditCard className="size-3.5 mr-1.5" />
                                         Bayar Hutang
@@ -360,14 +360,14 @@ export const InventoryPurchaseShow: React.FC = () => {
                     </div>
 
                     {/* Metadata Strip */}
-                    <div className="grid grid-cols-2 md:grid-cols-4 p-4 sm:px-6 border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950 gap-4 text-xs">
+                    <div className="grid grid-cols-2 md:grid-cols-4 p-4 sm:px-6 border-b border-[var(--line)] bg-[var(--canvas)] gap-4 text-xs">
                         <div>
                             <span className="text-neutral-400 uppercase text-[11px] font-semibold block mb-0.5">Syarat Pembayaran</span>
-                            <span className="font-medium text-neutral-800 dark:text-neutral-200">{purchase.payment_terms || 'Tempo'}</span>
+                            <span className="font-medium text-[var(--ink)]">{purchase.payment_terms || 'Tempo'}</span>
                         </div>
                         <div>
                             <span className="text-neutral-400 uppercase text-[11px] font-semibold block mb-0.5">Target Pengiriman</span>
-                            <span className="font-mono text-neutral-800 dark:text-neutral-200">{purchase.expected_delivery_date ? purchase.expected_delivery_date.split('T')[0] : '-'}</span>
+                            <span className="font-mono text-[var(--ink)]">{purchase.expected_delivery_date ? purchase.expected_delivery_date.split('T')[0] : '-'}</span>
                         </div>
                         <div>
                             <span className="text-neutral-400 uppercase text-[11px] font-semibold block mb-0.5">Status Akuntansi</span>
@@ -380,7 +380,7 @@ export const InventoryPurchaseShow: React.FC = () => {
                         <div>
                             <span className="text-neutral-400 uppercase text-[11px] font-semibold block mb-0.5">Sisa Hutang (AP)</span>
                             {purchase.status === 'draft' ? (
-                                <span className="font-mono font-bold text-neutral-500 dark:text-neutral-400 text-sm">
+                                <span className="font-mono font-bold text-[var(--ink-3)] text-sm">
                                     {formatCurrency(0)}
                                 </span>
                             ) : (
@@ -392,16 +392,16 @@ export const InventoryPurchaseShow: React.FC = () => {
                     </div>
 
                     {/* Items Table */}
-                    <div className="w-full max-w-full divide-y divide-neutral-200 dark:divide-neutral-800">
+                    <div className="w-full max-w-full divide-y divide-[var(--line)]">
                         <div className="px-4 py-2.5 bg-neutral-50 dark:bg-neutral-900/50">
-                            <h2 className="text-xs font-bold uppercase tracking-wider text-neutral-800 dark:text-neutral-200">
+                            <h2 className="text-xs font-bold uppercase tracking-wider text-[var(--ink)]">
                                 Daftar Rincian Item Barang
                             </h2>
                         </div>
 
                         <div className="overflow-x-auto">
                             <table className="w-full text-xs text-left">
-                                <thead className="bg-neutral-100/75 dark:bg-neutral-900/75 text-xs font-bold text-neutral-700 dark:text-neutral-300 uppercase tracking-wider border-b border-neutral-200 dark:border-neutral-800">
+                                <thead className="bg-neutral-100/75 dark:bg-neutral-900/75 text-xs font-bold text-[var(--ink-2)] uppercase tracking-wider border-b border-[var(--line)]">
                                     <tr>
                                         <th className="py-2.5 px-3 w-12 text-center">No</th>
                                         <th className="py-2.5 px-3">Kode SKU</th>
@@ -415,7 +415,7 @@ export const InventoryPurchaseShow: React.FC = () => {
                                         <th className="py-2.5 px-3 text-center">Status Item</th>
                                     </tr>
                                 </thead>
-                                <tbody className="divide-y divide-neutral-100 dark:divide-neutral-900">
+                                <tbody className="divide-y divide-[var(--line)]">
                                     {purchase.items && purchase.items.length > 0 ? (
                                         purchase.items.map((it, idx) => {
                                             const ordered = Number(it.quantity_ordered);
@@ -440,14 +440,14 @@ export const InventoryPurchaseShow: React.FC = () => {
                                                         {idx + 1}
                                                     </td>
                                                     <td className="py-2 px-3">
-                                                        <span className="font-mono text-xs font-bold px-2 py-0.5 bg-neutral-100 text-neutral-800 dark:bg-neutral-800 dark:text-neutral-200 border border-neutral-300 dark:border-neutral-700 rounded-none inline-block">
+                                                        <span className="font-mono text-xs font-bold px-2 py-0.5 bg-neutral-100 text-neutral-800 dark:bg-neutral-800 dark:text-neutral-200 border border-neutral-300 dark:border-neutral-700 rounded-[5px] inline-block">
                                                             {it.item?.code || '-'}
                                                         </span>
                                                     </td>
-                                                    <td className="py-2 px-3 font-semibold text-neutral-900 dark:text-neutral-100">
+                                                    <td className="py-2 px-3 font-semibold text-[var(--ink)]">
                                                         {it.item?.name}
                                                     </td>
-                                                    <td className="py-2 px-3 text-right font-mono text-neutral-700 dark:text-neutral-300">
+                                                    <td className="py-2 px-3 text-right font-mono text-[var(--ink-2)]">
                                                         <span className="font-semibold">{Number(it.item?.total_stock ?? 0)}</span> {it.item?.unit_of_measure || ''}
                                                     </td>
                                                     <td className="py-2 px-3 text-right font-mono font-semibold">
@@ -459,10 +459,10 @@ export const InventoryPurchaseShow: React.FC = () => {
                                                     <td className="py-2 px-3 text-right font-mono text-amber-600 dark:text-amber-500">
                                                         {remaining} {it.item?.unit_of_measure}
                                                     </td>
-                                                    <td className="py-2 px-3 text-right font-mono text-neutral-700 dark:text-neutral-300">
+                                                    <td className="py-2 px-3 text-right font-mono text-[var(--ink-2)]">
                                                         {formatCurrency(it.unit_price)}
                                                     </td>
-                                                    <td className="py-2 px-3 text-right font-mono font-bold text-neutral-900 dark:text-neutral-100">
+                                                    <td className="py-2 px-3 text-right font-mono font-bold text-[var(--ink)]">
                                                         {formatCurrency(it.total_price)}
                                                     </td>
                                                     <td className="py-2 px-3 text-center">
@@ -492,23 +492,23 @@ export const InventoryPurchaseShow: React.FC = () => {
                         {/* Financial Totals */}
                         <div className="flex justify-end p-4 bg-neutral-50/30 dark:bg-neutral-900/20">
                             <div className="w-72 space-y-2 text-xs">
-                                <div className="flex justify-between text-neutral-600 dark:text-neutral-400">
+                                <div className="flex justify-between text-[var(--ink-2)]">
                                     <span>Subtotal:</span>
                                     <span className="font-mono font-semibold">{formatCurrency(purchase.subtotal)}</span>
                                 </div>
-                                <div className="flex justify-between text-neutral-600 dark:text-neutral-400">
+                                <div className="flex justify-between text-[var(--ink-2)]">
                                     <span>PPN (Pajak):</span>
                                     <span className="font-mono">{formatCurrency(purchase.tax_amount)}</span>
                                 </div>
-                                <div className="flex justify-between text-neutral-600 dark:text-neutral-400">
+                                <div className="flex justify-between text-[var(--ink-2)]">
                                     <span>Biaya Kirim:</span>
                                     <span className="font-mono">{formatCurrency(purchase.shipping_cost)}</span>
                                 </div>
-                                <div className="flex justify-between text-neutral-600 dark:text-neutral-400">
+                                <div className="flex justify-between text-[var(--ink-2)]">
                                     <span>Diskon:</span>
                                     <span className="font-mono text-red-500">-{formatCurrency(purchase.discount_amount)}</span>
                                 </div>
-                                <div className="pt-2 border-t border-neutral-200 dark:border-neutral-800 flex justify-between font-bold text-sm text-neutral-900 dark:text-neutral-100">
+                                <div className="pt-2 border-t border-[var(--line)] flex justify-between font-bold text-sm text-[var(--ink)]">
                                     <span>Total Tagihan:</span>
                                     <span className="font-mono text-blue-600 dark:text-blue-400">{formatCurrency(purchase.total_amount)}</span>
                                 </div>
@@ -524,15 +524,15 @@ export const InventoryPurchaseShow: React.FC = () => {
                         setReceiveInputs((prev) => prev.map((r, i) => (i === idx ? { ...r, ...patch } : r)));
                     return (
                         <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
-                            <div className="bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-none w-full max-w-4xl max-h-[90vh] flex flex-col shadow-xl overflow-hidden">
+                            <div className="bg-[var(--canvas)] border border-[var(--line)] rounded-[5px] w-full max-w-4xl max-h-[90vh] flex flex-col shadow-xl overflow-hidden">
                                 {/* Header Bar */}
-                                <div className="px-4 py-3 flex items-center justify-between gap-3 border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950">
+                                <div className="px-4 py-3 flex items-center justify-between gap-3 border-b border-[var(--line)] bg-[var(--canvas)]">
                                     <div className="flex items-center gap-2.5">
-                                        <div className="size-8 bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 flex items-center justify-center shrink-0">
+                                        <div className="size-8 rounded-[6px] bg-[var(--wa-tint)] text-[var(--wa)] border border-[var(--wa)]/15 flex items-center justify-center shrink-0">
                                             <Truck className="size-4" />
                                         </div>
                                         <div>
-                                            <h2 className="text-sm font-bold uppercase tracking-tight text-neutral-900 dark:text-white">
+                                            <h2 className="text-sm font-bold uppercase tracking-tight text-[var(--ink)]">
                                                 Proses Penerimaan Barang Gudang
                                             </h2>
                                             <p className="text-[11px] text-neutral-500 font-mono">
@@ -545,7 +545,7 @@ export const InventoryPurchaseShow: React.FC = () => {
                                         variant="outline"
                                         size="sm"
                                         onClick={() => setShowReceiveModal(false)}
-                                        className="size-8 p-0 rounded-none border-neutral-200 dark:border-neutral-800 shadow-none"
+                                        className="size-8 p-0 rounded-[5px] border-[var(--line)] shadow-none"
                                     >
                                         <X className="size-4" />
                                     </Button>
@@ -554,7 +554,7 @@ export const InventoryPurchaseShow: React.FC = () => {
                                 <form onSubmit={handleReceiveSubmit} className="flex flex-col min-h-0 flex-1">
                                     <div className="flex-1 overflow-x-auto overflow-y-auto">
                                         <table className="w-full text-xs text-left border-collapse">
-                                            <thead className="bg-neutral-100/80 dark:bg-neutral-900/80 text-[11px] font-bold text-neutral-700 dark:text-neutral-300 uppercase tracking-wider border-b border-neutral-200 dark:border-neutral-800 sticky top-0 z-10">
+                                            <thead className="bg-neutral-100/80 dark:bg-neutral-900/80 text-[11px] font-bold text-[var(--ink-2)] uppercase tracking-wider border-b border-[var(--line)] sticky top-0 z-10">
                                                 <tr>
                                                     <th className="py-2.5 px-3 w-10 text-center whitespace-nowrap">No</th>
                                                     <th className="py-2.5 px-3 min-w-[180px] whitespace-nowrap">Nama Barang</th>
@@ -566,7 +566,7 @@ export const InventoryPurchaseShow: React.FC = () => {
                                                     <th className="py-2.5 px-3 w-44 whitespace-nowrap">Tgl. Expired</th>
                                                 </tr>
                                             </thead>
-                                            <tbody className="divide-y divide-neutral-200 dark:divide-neutral-800">
+                                            <tbody className="divide-y divide-[var(--line)]">
                                                 {receiveInputs.map((r, idx) => {
                                                     const remaining = Math.max(0, r.ordered - r.already_received);
                                                     const overLimit = Number(r.quantity_received) > remaining;
@@ -575,7 +575,7 @@ export const InventoryPurchaseShow: React.FC = () => {
                                                             <td className="py-2.5 px-3 text-center font-mono text-neutral-500">
                                                                 {idx + 1}
                                                             </td>
-                                                            <td className="py-2.5 px-3 font-semibold text-neutral-900 dark:text-neutral-100">
+                                                            <td className="py-2.5 px-3 font-semibold text-[var(--ink)]">
                                                                 {r.name}
                                                             </td>
                                                             <td className="py-2.5 px-3 text-right font-mono font-semibold whitespace-nowrap">
@@ -594,7 +594,7 @@ export const InventoryPurchaseShow: React.FC = () => {
                                                                     max={remaining}
                                                                     value={r.quantity_received}
                                                                     onChange={(e) => updateRow(idx, { quantity_received: Number(e.target.value) })}
-                                                                    className={`h-8 text-xs text-right font-mono rounded-none shadow-none ${overLimit ? 'border-red-500 focus-visible:ring-red-500' : ''}`}
+                                                                    className={`h-8 text-xs text-right font-mono rounded-[5px] shadow-none ${overLimit ? 'border-red-500 focus-visible:ring-red-500' : ''}`}
                                                                 />
                                                             </td>
                                                             <td className="py-2.5 px-3">
@@ -602,7 +602,7 @@ export const InventoryPurchaseShow: React.FC = () => {
                                                                     placeholder="Contoh: BATCH-01"
                                                                     value={r.batch_number}
                                                                     onChange={(e) => updateRow(idx, { batch_number: e.target.value })}
-                                                                    className="h-8 text-xs rounded-none font-mono shadow-none"
+                                                                    className="h-8 text-xs rounded-[5px] font-mono shadow-none"
                                                                 />
                                                             </td>
                                                             <td className="py-2.5 px-3">
@@ -610,7 +610,7 @@ export const InventoryPurchaseShow: React.FC = () => {
                                                                     type="date"
                                                                     value={r.expiry_date}
                                                                     onChange={(e) => updateRow(idx, { expiry_date: e.target.value })}
-                                                                    className="h-8 text-xs rounded-none font-mono shadow-none"
+                                                                    className="h-8 text-xs rounded-[5px] font-mono shadow-none"
                                                                 />
                                                             </td>
                                                         </tr>
@@ -621,20 +621,20 @@ export const InventoryPurchaseShow: React.FC = () => {
                                     </div>
 
                                     {/* Footer Bar */}
-                                    <div className="px-4 py-3 border-t border-neutral-200 dark:border-neutral-800 bg-neutral-50/50 dark:bg-neutral-900/30 flex items-center justify-end gap-2">
+                                    <div className="px-4 py-3 border-t border-[var(--line)] bg-[var(--subtle)] flex items-center justify-end gap-2">
                                         <Button
                                             type="button"
                                             variant="outline"
                                             size="sm"
                                             onClick={() => setShowReceiveModal(false)}
-                                            className="rounded-none h-8 px-4 text-xs shadow-none"
+                                            className="rounded-[5px] h-8 px-4 text-xs shadow-none"
                                         >
                                             Batal
                                         </Button>
                                         <Button
                                             type="submit"
                                             size="sm"
-                                            className="rounded-none h-8 px-4 text-xs bg-neutral-900 hover:bg-neutral-800 text-white dark:bg-white dark:text-neutral-900 shadow-none"
+                                            className="rounded-[5px] h-8 px-4 text-xs bg-neutral-900 hover:bg-neutral-800 text-white dark:bg-white dark:text-neutral-900 shadow-none"
                                         >
                                             Konfirmasi Terima Barang &amp; Update Stok
                                         </Button>
@@ -648,14 +648,14 @@ export const InventoryPurchaseShow: React.FC = () => {
                 {/* MODAL 2: Posting Jurnal Integrasi Akuntansi */}
                 {showJournalModal && (
                     <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
-                        <div className="bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-none w-full max-w-lg shadow-xl overflow-hidden">
-                            <div className="px-4 py-3 flex items-center justify-between gap-3 border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950">
+                        <div className="bg-[var(--canvas)] border border-[var(--line)] rounded-[5px] w-full max-w-lg shadow-xl overflow-hidden">
+                            <div className="px-4 py-3 flex items-center justify-between gap-3 border-b border-[var(--line)] bg-[var(--canvas)]">
                                 <div className="flex items-center gap-2.5">
-                                    <div className="size-8 bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 flex items-center justify-center shrink-0">
+                                    <div className="size-8 rounded-[6px] bg-[var(--wa-tint)] text-[var(--wa)] border border-[var(--wa)]/15 flex items-center justify-center shrink-0">
                                         <BookOpenCheck className="size-4" />
                                     </div>
                                     <div>
-                                        <h2 className="text-sm font-bold uppercase tracking-tight text-neutral-900 dark:text-white">
+                                        <h2 className="text-sm font-bold uppercase tracking-tight text-[var(--ink)]">
                                             Posting Jurnal Pengadaan Barang
                                         </h2>
                                         <p className="text-[11px] text-neutral-500 font-mono">
@@ -668,13 +668,13 @@ export const InventoryPurchaseShow: React.FC = () => {
                                     variant="outline"
                                     size="sm"
                                     onClick={() => setShowJournalModal(false)}
-                                    className="size-8 p-0 rounded-none border-neutral-200 dark:border-neutral-800 shadow-none"
+                                    className="size-8 p-0 rounded-[5px] border-[var(--line)] shadow-none"
                                 >
                                     <X className="size-4" />
                                 </Button>
                             </div>
 
-                            <form onSubmit={handleJournalSubmit} className="divide-y divide-neutral-200 dark:divide-neutral-800">
+                            <form onSubmit={handleJournalSubmit} className="divide-y divide-[var(--line)]">
                                 <div className="p-4 space-y-4">
                                     <div>
                                         <label className="text-xs font-semibold uppercase text-neutral-500 block mb-1">
@@ -684,7 +684,7 @@ export const InventoryPurchaseShow: React.FC = () => {
                                             required
                                             value={debitAccountId}
                                             onChange={(e) => setDebitAccountId(e.target.value)}
-                                            className="w-full h-8 px-2 text-xs bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-none focus:outline-none"
+                                            className="w-full h-8 px-2 text-xs bg-[var(--canvas)] border border-[var(--line)] rounded-[5px] focus:outline-none"
                                         >
                                             <option value="">Pilih Akun Persediaan (113... / 114...)</option>
                                             {accounts.map((acc) => (
@@ -703,7 +703,7 @@ export const InventoryPurchaseShow: React.FC = () => {
                                             required
                                             value={creditAccountId}
                                             onChange={(e) => setCreditAccountId(e.target.value)}
-                                            className="w-full h-8 px-2 text-xs bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-none focus:outline-none"
+                                            className="w-full h-8 px-2 text-xs bg-[var(--canvas)] border border-[var(--line)] rounded-[5px] focus:outline-none"
                                         >
                                             <option value="">Pilih Akun Hutang Dagang (211...)</option>
                                             {accounts.map((acc) => (
@@ -714,21 +714,21 @@ export const InventoryPurchaseShow: React.FC = () => {
                                         </NativeSearchableSelect>
                                     </div>
 
-                                    <div className="p-3 bg-neutral-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 text-xs flex items-center justify-between">
-                                        <span className="font-semibold text-neutral-600 dark:text-neutral-400 uppercase text-[11px]">
+                                    <div className="p-3 bg-neutral-50 dark:bg-neutral-900 border border-[var(--line)] text-xs flex items-center justify-between">
+                                        <span className="font-semibold text-[var(--ink-2)] uppercase text-[11px]">
                                             Nominal Jurnal yang Diposting:
                                         </span>
-                                        <span className="text-sm font-bold font-mono text-neutral-900 dark:text-white">
+                                        <span className="text-sm font-bold font-mono text-[var(--ink)]">
                                             {formatCurrency(purchase.total_amount)}
                                         </span>
                                     </div>
                                 </div>
 
-                                <div className="px-4 py-3 bg-neutral-50/50 dark:bg-neutral-900/30 flex justify-end gap-2">
-                                    <Button type="button" variant="outline" size="sm" onClick={() => setShowJournalModal(false)} className="rounded-none h-8 px-4 text-xs shadow-none">
+                                <div className="px-4 py-3 bg-[var(--subtle)] flex justify-end gap-2">
+                                    <Button type="button" variant="outline" size="sm" onClick={() => setShowJournalModal(false)} className="rounded-[5px] h-8 px-4 text-xs shadow-none">
                                         Batal
                                     </Button>
-                                    <Button type="submit" size="sm" className="rounded-none h-8 px-4 text-xs bg-neutral-900 hover:bg-neutral-800 text-white dark:bg-white dark:text-neutral-900 shadow-none">
+                                    <Button type="submit" size="sm" className="rounded-[5px] h-8 px-4 text-xs bg-neutral-900 hover:bg-neutral-800 text-white dark:bg-white dark:text-neutral-900 shadow-none">
                                         Posting ke Jurnal Umum
                                     </Button>
                                 </div>
@@ -740,14 +740,14 @@ export const InventoryPurchaseShow: React.FC = () => {
                 {/* MODAL 3: Pembayaran Hutang PO */}
                 {showPaymentModal && (
                     <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
-                        <div className="bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-none w-full max-w-lg shadow-xl overflow-hidden">
-                            <div className="px-4 py-3 flex items-center justify-between gap-3 border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950">
+                        <div className="bg-[var(--canvas)] border border-[var(--line)] rounded-[5px] w-full max-w-lg shadow-xl overflow-hidden">
+                            <div className="px-4 py-3 flex items-center justify-between gap-3 border-b border-[var(--line)] bg-[var(--canvas)]">
                                 <div className="flex items-center gap-2.5">
-                                    <div className="size-8 bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 flex items-center justify-center shrink-0">
+                                    <div className="size-8 rounded-[6px] bg-[var(--wa-tint)] text-[var(--wa)] border border-[var(--wa)]/15 flex items-center justify-center shrink-0">
                                         <CreditCard className="size-4" />
                                     </div>
                                     <div>
-                                        <h2 className="text-sm font-bold uppercase tracking-tight text-neutral-900 dark:text-white">
+                                        <h2 className="text-sm font-bold uppercase tracking-tight text-[var(--ink)]">
                                             Pembayaran Hutang Pengadaan PO
                                         </h2>
                                         <p className="text-[11px] text-neutral-500 font-mono">
@@ -760,13 +760,13 @@ export const InventoryPurchaseShow: React.FC = () => {
                                     variant="outline"
                                     size="sm"
                                     onClick={() => setShowPaymentModal(false)}
-                                    className="size-8 p-0 rounded-none border-neutral-200 dark:border-neutral-800 shadow-none"
+                                    className="size-8 p-0 rounded-[5px] border-[var(--line)] shadow-none"
                                 >
                                     <X className="size-4" />
                                 </Button>
                             </div>
 
-                            <form onSubmit={handlePaymentSubmit} className="divide-y divide-neutral-200 dark:divide-neutral-800">
+                            <form onSubmit={handlePaymentSubmit} className="divide-y divide-[var(--line)]">
                                 <div className="p-4 space-y-3">
                                     <div>
                                         <label className="text-xs font-semibold uppercase text-neutral-500 block mb-1">
@@ -779,7 +779,7 @@ export const InventoryPurchaseShow: React.FC = () => {
                                             max={Number(purchase.ap_outstanding || 0)}
                                             value={paymentAmount}
                                             onChange={(e) => setPaymentAmount(Number(e.target.value))}
-                                            className="h-8 text-xs font-mono rounded-none shadow-none"
+                                            className="h-8 text-xs font-mono rounded-[5px] shadow-none"
                                         />
                                         <div className="text-[10px] text-neutral-500 mt-1 font-mono">
                                             Maksimal sisa hutang: {formatCurrency(purchase.ap_outstanding)}
@@ -793,7 +793,7 @@ export const InventoryPurchaseShow: React.FC = () => {
                                         <NativeSearchableSelect
                                             value={paymentMethod}
                                             onChange={(e) => setPaymentMethod(e.target.value)}
-                                            className="w-full h-8 px-2 text-xs bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-none"
+                                            className="w-full h-8 px-2 text-xs bg-[var(--canvas)] border border-[var(--line)] rounded-[5px]"
                                         >
                                             <option value="Transfer Bank">Transfer Bank</option>
                                             <option value="Kas Tunai">Kas Tunai</option>
@@ -808,7 +808,7 @@ export const InventoryPurchaseShow: React.FC = () => {
                                         <NativeSearchableSelect
                                             value={kasAccountId}
                                             onChange={(e) => setKasAccountId(e.target.value)}
-                                            className="w-full h-8 px-2 text-xs bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-none"
+                                            className="w-full h-8 px-2 text-xs bg-[var(--canvas)] border border-[var(--line)] rounded-[5px]"
                                         >
                                             <option value="">Pilih Akun Kas/Bank (111... / 112...)</option>
                                             {accounts.map((acc) => (
@@ -827,16 +827,16 @@ export const InventoryPurchaseShow: React.FC = () => {
                                             value={refNumber}
                                             onChange={(e) => setRefNumber(e.target.value)}
                                             placeholder="Contoh: BKK/2026/10/012"
-                                            className="h-8 text-xs rounded-none font-mono shadow-none"
+                                            className="h-8 text-xs rounded-[5px] font-mono shadow-none"
                                         />
                                     </div>
                                 </div>
 
-                                <div className="px-4 py-3 bg-neutral-50/50 dark:bg-neutral-900/30 flex justify-end gap-2">
-                                    <Button type="button" variant="outline" size="sm" onClick={() => setShowPaymentModal(false)} className="rounded-none h-8 px-4 text-xs shadow-none">
+                                <div className="px-4 py-3 bg-[var(--subtle)] flex justify-end gap-2">
+                                    <Button type="button" variant="outline" size="sm" onClick={() => setShowPaymentModal(false)} className="rounded-[5px] h-8 px-4 text-xs shadow-none">
                                         Batal
                                     </Button>
-                                    <Button type="submit" size="sm" className="rounded-none h-8 px-4 text-xs bg-neutral-900 hover:bg-neutral-800 text-white dark:bg-white dark:text-neutral-900 shadow-none">
+                                    <Button type="submit" size="sm" className="rounded-[5px] h-8 px-4 text-xs bg-neutral-900 hover:bg-neutral-800 text-white dark:bg-white dark:text-neutral-900 shadow-none">
                                         Simpan Pembayaran
                                     </Button>
                                 </div>

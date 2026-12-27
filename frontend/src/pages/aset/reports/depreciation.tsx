@@ -77,16 +77,16 @@ export const AssetDepreciationReport: React.FC = () => {
     return (
         <AppLayout breadcrumbs={breadcrumbs}>
             <div className="w-full max-w-full space-y-4">
-                <div className="w-full border border-neutral-200 dark:border-neutral-800 rounded-none bg-white dark:bg-neutral-950 overflow-hidden shadow-none print:border-none print:shadow-none">
+                <div className="w-full border border-[var(--line)] rounded-[6px] bg-[var(--canvas)] overflow-hidden shadow-none print:border-none print:shadow-none">
                     
                     {/* Header Bar */}
-                    <div className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950 print:hidden">
+                    <div className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--line)] bg-[var(--canvas)] print:hidden">
                         <div className="flex items-center gap-2.5">
-                            <div className="size-8 bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 flex items-center justify-center font-bold text-sm shrink-0">
+                            <div className="size-8 rounded-[6px] bg-[var(--wa-tint)] text-[var(--wa)] border border-[var(--wa)]/15 flex items-center justify-center font-bold text-sm shrink-0">
                                 <FileBarChart className="size-4" />
                             </div>
                             <div>
-                                <h1 className="text-sm font-bold uppercase tracking-tight text-neutral-900 dark:text-white">
+                                <h1 className="text-sm font-bold uppercase tracking-tight text-[var(--ink)]">
                                     Laporan Penyusutan & Amortisasi Aset
                                 </h1>
                                 <p className="text-xs text-neutral-500 font-mono flex items-center gap-1.5 mt-0.5">
@@ -103,7 +103,7 @@ export const AssetDepreciationReport: React.FC = () => {
                                     variant="outline"
                                     size="sm"
                                     onClick={handlePrint}
-                                    className="h-8 rounded-none border border-neutral-200 dark:border-neutral-800 text-xs px-2.5 gap-1.5 shadow-none"
+                                    className="h-8 rounded-[5px] border border-[var(--line)] text-xs px-2.5 gap-1.5 shadow-none"
                                 >
                                     <Printer className="size-3.5" />
                                     <span>Cetak Laporan</span>
@@ -113,17 +113,17 @@ export const AssetDepreciationReport: React.FC = () => {
                     </div>
 
                     {/* Filter Strip */}
-                    <div className="border-b border-neutral-200 dark:border-neutral-800 bg-neutral-50/70 dark:bg-neutral-900/40 px-4 py-2.5 print:hidden flex flex-wrap items-center justify-between gap-3">
+                    <div className="border-b border-[var(--line)] bg-neutral-50/70 dark:bg-neutral-900/40 px-4 py-2.5 print:hidden flex flex-wrap items-center justify-between gap-3">
                         <div className="flex items-center gap-3">
                             <div className="flex items-center gap-2">
-                                <span className="text-xs text-neutral-600 dark:text-neutral-400 font-bold uppercase tracking-wider">
+                                <span className="text-xs text-[var(--ink-2)] font-bold uppercase tracking-wider">
                                     Pilih Periode:
                                 </span>
                                 <Input
                                     type="month"
                                     value={periodFilter}
                                     onChange={(e) => setPeriodFilter(e.target.value)}
-                                    className="h-8 text-xs rounded-none font-mono bg-white dark:bg-neutral-950 w-44"
+                                    className="h-8 text-xs rounded-[5px] font-mono bg-[var(--canvas)] w-44"
                                 />
                             </div>
 
@@ -133,7 +133,7 @@ export const AssetDepreciationReport: React.FC = () => {
                                     variant="ghost"
                                     size="sm"
                                     onClick={() => setPeriodFilter('')}
-                                    className="h-8 text-xs text-neutral-500 hover:text-neutral-900 dark:hover:text-neutral-100 gap-1 px-2 rounded-none"
+                                    className="h-8 text-xs text-neutral-500 hover:text-neutral-900 dark:hover:text-neutral-100 gap-1 px-2 rounded-[5px]"
                                 >
                                     <RotateCcw className="size-3.5" />
                                     <span>Semua Periode</span>
@@ -143,7 +143,7 @@ export const AssetDepreciationReport: React.FC = () => {
                     </div>
 
                     {/* Print Header */}
-                    <div className="p-4 border-b border-neutral-200 dark:border-neutral-800 hidden print:block text-center space-y-1">
+                    <div className="p-4 border-b border-[var(--line)] hidden print:block text-center space-y-1">
                         <h2 className="text-base font-bold uppercase tracking-wider">
                             LAPORAN PENYUSUTAN ASET TETAP
                         </h2>
@@ -156,7 +156,7 @@ export const AssetDepreciationReport: React.FC = () => {
                     <div className="overflow-x-auto">
                         <table className="w-full text-left text-xs border-collapse">
                             <thead>
-                                <tr className="bg-neutral-100/70 dark:bg-neutral-900/60 border-b border-neutral-200 dark:border-neutral-800 font-bold uppercase tracking-wider text-neutral-600 dark:text-neutral-400">
+                                <tr className="bg-neutral-100/70 dark:bg-neutral-900/60 border-b border-[var(--line)] font-bold uppercase tracking-wider text-[var(--ink-2)]">
                                     <th className="py-2.5 px-3">No</th>
                                     <th className="py-2.5 px-3">Periode</th>
                                     <th className="py-2.5 px-3">Kode Aset</th>
@@ -169,7 +169,7 @@ export const AssetDepreciationReport: React.FC = () => {
                                     <th className="py-2.5 px-3 text-center">Ref. Jurnal</th>
                                 </tr>
                             </thead>
-                            <tbody className="divide-y divide-neutral-200 dark:divide-neutral-800 font-mono">
+                            <tbody className="divide-y divide-[var(--line)] font-mono">
                                 {depreciations.length === 0 ? (
                                     <tr>
                                         <td colSpan={10} className="text-center py-8 text-neutral-400 font-sans">
@@ -182,16 +182,16 @@ export const AssetDepreciationReport: React.FC = () => {
                                             <td className="py-2.5 px-3 text-neutral-400 text-center">
                                                 {idx + 1}
                                             </td>
-                                            <td className="py-2.5 px-3 text-neutral-700 dark:text-neutral-300">
+                                            <td className="py-2.5 px-3 text-[var(--ink-2)]">
                                                 {d.period_date?.slice(0, 7)}
                                             </td>
-                                            <td className="py-2.5 px-3 font-bold text-neutral-900 dark:text-white">
+                                            <td className="py-2.5 px-3 font-bold text-[var(--ink)]">
                                                 {d.asset?.code || `AST-${d.asset_id}`}
                                             </td>
-                                            <td className="py-2.5 px-3 font-sans font-medium text-neutral-900 dark:text-white">
+                                            <td className="py-2.5 px-3 font-sans font-medium text-[var(--ink)]">
                                                 {d.asset?.name || '-'}
                                             </td>
-                                            <td className="py-2.5 px-3 font-sans text-neutral-600 dark:text-neutral-400">
+                                            <td className="py-2.5 px-3 font-sans text-[var(--ink-2)]">
                                                 {d.asset?.category?.name || '-'}
                                             </td>
                                             <td className="py-2.5 px-3 text-right">
@@ -200,7 +200,7 @@ export const AssetDepreciationReport: React.FC = () => {
                                             <td className="py-2.5 px-3 text-right font-semibold text-rose-600 dark:text-rose-400">
                                                 {formatCurrency(d.depreciation_amount)}
                                             </td>
-                                            <td className="py-2.5 px-3 text-right text-neutral-700 dark:text-neutral-300">
+                                            <td className="py-2.5 px-3 text-right text-[var(--ink-2)]">
                                                 {formatCurrency(d.accumulated_depreciation)}
                                             </td>
                                             <td className="py-2.5 px-3 text-right font-bold text-emerald-600 dark:text-emerald-400">
@@ -223,7 +223,7 @@ export const AssetDepreciationReport: React.FC = () => {
                                         <td className="py-2.5 px-3 text-right font-bold text-rose-600 dark:text-rose-400">
                                             {formatCurrency(totalDepPeriod)}
                                         </td>
-                                        <td className="py-2.5 px-3 text-right font-bold text-neutral-700 dark:text-neutral-300">
+                                        <td className="py-2.5 px-3 text-right font-bold text-[var(--ink-2)]">
                                             {formatCurrency(totalAccDep)}
                                         </td>
                                         <td className="py-2.5 px-3 text-right font-bold text-emerald-600 dark:text-emerald-400">

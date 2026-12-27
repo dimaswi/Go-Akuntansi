@@ -112,7 +112,7 @@ export const StockRequestCreate: React.FC = () => {
     if (loading) {
         return (
             <AppLayout>
-                <div className="w-full border border-neutral-200 dark:border-neutral-800 rounded-none bg-white dark:bg-neutral-950 p-12 text-center text-xs text-neutral-500 font-mono">
+                <div className="w-full border border-[var(--line)] rounded-[6px] bg-[var(--canvas)] p-12 text-center text-xs text-neutral-500 font-mono">
                     Memuat data amprahan stok...
                 </div>
             </AppLayout>
@@ -122,28 +122,28 @@ export const StockRequestCreate: React.FC = () => {
     return (
         <AppLayout>
             <div className="w-full max-w-full space-y-4">
-                <form onSubmit={handleSubmit} className="w-full border border-neutral-200 dark:border-neutral-800 rounded-none bg-white dark:bg-neutral-950 overflow-hidden shadow-none">
+                <form onSubmit={handleSubmit} className="w-full border border-[var(--line)] rounded-[6px] bg-[var(--canvas)] overflow-hidden shadow-none">
 
                     {/* Header Bar */}
-                    <div className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950">
+                    <div className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--line)] bg-[var(--canvas)]">
                         <div className="flex items-center gap-3">
                             <Button
                                 type="button"
                                 variant="outline"
                                 size="sm"
                                 onClick={() => navigate('/inventory/stock-requests')}
-                                className="h-8 w-8 p-0 rounded-none border border-neutral-200 dark:border-neutral-800 shadow-none text-neutral-700 dark:text-neutral-300"
+                                className="h-8 w-8 p-0 rounded-[5px] border border-[var(--line)] shadow-none text-[var(--ink-2)]"
                                 title="Kembali"
                             >
                                 <ArrowLeft className="size-4" />
                             </Button>
 
                             <div className="flex items-center gap-2.5">
-                                <div className="size-8 bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 flex items-center justify-center font-bold text-sm shrink-0">
+                                <div className="size-8 rounded-[6px] bg-[var(--wa-tint)] text-[var(--wa)] border border-[var(--wa)]/15 flex items-center justify-center font-bold text-sm shrink-0">
                                     <ClipboardList className="size-4" />
                                 </div>
                                 <div>
-                                    <h1 className="text-sm font-bold uppercase tracking-tight text-neutral-900 dark:text-white">
+                                    <h1 className="text-sm font-bold uppercase tracking-tight text-[var(--ink)]">
                                         Buat Permintaan Stok Unit (Amprahan)
                                     </h1>
                                     <p className="text-xs text-neutral-500 font-mono flex items-center gap-1.5 mt-0.5">
@@ -155,16 +155,16 @@ export const StockRequestCreate: React.FC = () => {
                     </div>
 
                     {/* Form Content */}
-                    <div className="w-full max-w-full divide-y divide-neutral-200 dark:divide-neutral-800">
+                    <div className="w-full max-w-full divide-y divide-[var(--line)]">
                         <div className="p-4 grid grid-cols-1 md:grid-cols-3 gap-4">
                             <div>
-                                <Label className="text-xs font-semibold text-neutral-700 dark:text-neutral-300">
+                                <Label className="text-xs font-semibold text-[var(--ink-2)]">
                                     Unit Kerja Pemohon <span className="text-red-500">*</span>
                                 </Label>
                                 <NativeSearchableSelect
                                     value={departmentId}
                                     onChange={(e) => setDepartmentId(Number(e.target.value))}
-                                    className="w-full mt-1.5 h-8 text-xs border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 rounded-none px-2 focus:outline-none"
+                                    className="w-full mt-1.5 h-8 text-xs border border-[var(--line)] bg-[var(--canvas)] rounded-[5px] px-2 focus:outline-none"
                                     required
                                 >
                                     <option value="">-- Pilih Departemen --</option>
@@ -177,13 +177,13 @@ export const StockRequestCreate: React.FC = () => {
                             </div>
 
                             <div>
-                                <Label className="text-xs font-semibold text-neutral-700 dark:text-neutral-300">
+                                <Label className="text-xs font-semibold text-[var(--ink-2)]">
                                     Tingkat Prioritas
                                 </Label>
                                 <NativeSearchableSelect
                                     value={priority}
                                     onChange={(e) => setPriority(e.target.value)}
-                                    className="w-full mt-1.5 h-8 text-xs border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 rounded-none px-2 focus:outline-none"
+                                    className="w-full mt-1.5 h-8 text-xs border border-[var(--line)] bg-[var(--canvas)] rounded-[5px] px-2 focus:outline-none"
                                 >
                                     <option value="low">Rendah (Low)</option>
                                     <option value="normal">Normal</option>
@@ -193,22 +193,22 @@ export const StockRequestCreate: React.FC = () => {
                             </div>
 
                             <div>
-                                <Label className="text-xs font-semibold text-neutral-700 dark:text-neutral-300">
+                                <Label className="text-xs font-semibold text-[var(--ink-2)]">
                                     Tujuan / Keperluan Amprahan
                                 </Label>
                                 <Input
                                     value={purpose}
                                     onChange={(e) => setPurpose(e.target.value)}
                                     placeholder="Contoh: Stok operasional mingguan, tindakan operasi..."
-                                    className="mt-1.5 h-8 text-xs rounded-none border-neutral-200 dark:border-neutral-800 shadow-none"
+                                    className="mt-1.5 h-8 text-xs rounded-[5px] border-[var(--line)] shadow-none"
                                 />
                             </div>
                         </div>
 
                         {/* Items Table */}
                         <div className="w-full">
-                            <div className="px-4 py-2.5 bg-neutral-50 dark:bg-neutral-900/50 border-b border-neutral-200 dark:border-neutral-800 flex items-center justify-between">
-                                <h3 className="text-xs font-bold uppercase tracking-wider text-neutral-800 dark:text-neutral-200">
+                            <div className="px-4 py-2.5 bg-neutral-50 dark:bg-neutral-900/50 border-b border-[var(--line)] flex items-center justify-between">
+                                <h3 className="text-xs font-bold uppercase tracking-wider text-[var(--ink)]">
                                     Daftar Barang yang Diminta
                                 </h3>
                                 <Button
@@ -216,7 +216,7 @@ export const StockRequestCreate: React.FC = () => {
                                     variant="outline"
                                     size="sm"
                                     onClick={addLine}
-                                    className="h-7 text-[11px] rounded-none border-neutral-200 dark:border-neutral-800 gap-1"
+                                    className="h-7 text-[11px] rounded-[5px] border-[var(--line)] gap-1"
                                 >
                                     <Plus className="size-3" /> Tambah Barang
                                 </Button>
@@ -225,7 +225,7 @@ export const StockRequestCreate: React.FC = () => {
                             <div className="overflow-x-auto">
                                 <table className="w-full text-left text-xs border-collapse">
                                     <thead>
-                                        <tr className="border-b border-neutral-200 dark:border-neutral-800 bg-neutral-100/50 dark:bg-neutral-900/70 font-semibold text-neutral-600 dark:text-neutral-400 uppercase text-[11px]">
+                                        <tr className="border-b border-[var(--line)] bg-neutral-100/50 dark:bg-neutral-900/70 font-semibold text-[var(--ink-2)] uppercase text-[11px]">
                                             <th className="py-2 px-4 w-10 text-center">#</th>
                                             <th className="py-2 px-4">Nama Barang / Obat</th>
                                             <th className="py-2 px-4 w-32 text-right">Sisa Stok Gudang</th>
@@ -234,7 +234,7 @@ export const StockRequestCreate: React.FC = () => {
                                             <th className="py-2 px-4 w-12 text-center">Hapus</th>
                                         </tr>
                                     </thead>
-                                    <tbody className="divide-y divide-neutral-200 dark:divide-neutral-800">
+                                    <tbody className="divide-y divide-[var(--line)]">
                                         {lines.map((l, idx) => {
                                             const selItem = items.find((it) => it.id === Number(l.item_id));
                                             const stockVal = Number(selItem?.total_stock || 0);
@@ -247,7 +247,7 @@ export const StockRequestCreate: React.FC = () => {
                                                         <NativeSearchableSelect
                                                             value={l.item_id}
                                                             onChange={(e) => updateLine(idx, 'item_id', Number(e.target.value))}
-                                                            className="w-full h-8 text-xs border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 rounded-none px-2 focus:outline-none"
+                                                            className="w-full h-8 text-xs border border-[var(--line)] bg-[var(--canvas)] rounded-[5px] px-2 focus:outline-none"
                                                             required
                                                         >
                                                             <option value={0}>-- Pilih Barang --</option>
@@ -260,7 +260,7 @@ export const StockRequestCreate: React.FC = () => {
                                                     </td>
                                                     <td className="py-2 px-4 text-right font-mono">
                                                         {selItem ? (
-                                                            <span className={`font-semibold px-1.5 py-0.5 text-xs ${isLow ? 'text-rose-600 bg-rose-50 dark:bg-rose-950/40 border border-rose-200' : 'text-neutral-800 dark:text-neutral-200'}`}>
+                                                            <span className={`font-semibold px-1.5 py-0.5 text-xs ${isLow ? 'text-rose-600 bg-rose-50 dark:bg-rose-950/40 border border-rose-200' : 'text-[var(--ink)]'}`}>
                                                                 {stockVal} {selItem.unit_of_measure}
                                                             </span>
                                                         ) : (
@@ -273,7 +273,7 @@ export const StockRequestCreate: React.FC = () => {
                                                             min="1"
                                                             value={l.quantity_requested}
                                                             onChange={(e) => updateLine(idx, 'quantity_requested', Number(e.target.value))}
-                                                            className="h-8 text-xs text-right rounded-none border-neutral-200 dark:border-neutral-800 shadow-none font-mono"
+                                                            className="h-8 text-xs text-right rounded-[5px] border-[var(--line)] shadow-none font-mono"
                                                             required
                                                         />
                                                     </td>
@@ -282,7 +282,7 @@ export const StockRequestCreate: React.FC = () => {
                                                             value={l.notes || ''}
                                                             onChange={(e) => updateLine(idx, 'notes', e.target.value)}
                                                             placeholder="Keterangan per baris..."
-                                                            className="h-8 text-xs rounded-none border-neutral-200 dark:border-neutral-800 shadow-none"
+                                                            className="h-8 text-xs rounded-[5px] border-[var(--line)] shadow-none"
                                                         />
                                                     </td>
                                                     <td className="py-2 px-4 text-center">
@@ -291,7 +291,7 @@ export const StockRequestCreate: React.FC = () => {
                                                             variant="ghost"
                                                             size="sm"
                                                             onClick={() => removeLine(idx)}
-                                                            className="h-7 w-7 p-0 text-red-500 hover:text-red-700 hover:bg-red-50 rounded-none"
+                                                            className="h-7 w-7 p-0 text-red-500 hover:text-red-700 hover:bg-red-50 rounded-[5px]"
                                                         >
                                                             <Trash2 className="size-3.5" />
                                                         </Button>
@@ -306,13 +306,13 @@ export const StockRequestCreate: React.FC = () => {
                     </div>
 
                     {/* Card Footer: Actions */}
-                    <div className="px-4 py-3 bg-neutral-50/60 dark:bg-neutral-900/40 border-t border-neutral-200 dark:border-neutral-800 flex items-center justify-end gap-2">
+                    <div className="px-4 py-3 bg-[var(--rail)] border-t border-[var(--line)] flex items-center justify-end gap-2">
                         <Button
                             type="button"
                             variant="outline"
                             size="sm"
                             onClick={() => navigate('/inventory/stock-requests')}
-                            className="h-8 rounded-none border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 text-xs px-3 shadow-none"
+                            className="h-8 rounded-[5px] border border-[var(--line)] bg-[var(--canvas)] text-xs px-3 shadow-none"
                         >
                             Batal
                         </Button>
@@ -321,7 +321,7 @@ export const StockRequestCreate: React.FC = () => {
                                 type="submit"
                                 size="sm"
                                 disabled={saving}
-                                className="bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 hover:bg-neutral-800 rounded-none h-8 px-4 text-xs font-semibold gap-1.5 shadow-none"
+                                className="bg-[var(--wa)] text-white hover:bg-[var(--wa-hover)] rounded-[5px] h-8 px-4 text-xs font-semibold gap-1.5 shadow-none"
                             >
                                 <Save className="size-3.5" />
                                 <span>{saving ? 'Mengirim...' : 'Kirim Pengajuan Amprahan'}</span>

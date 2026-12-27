@@ -65,7 +65,7 @@ export const AssetCategoryShow: React.FC = () => {
     if (loading) {
         return (
             <AppLayout breadcrumbs={breadcrumbs}>
-                <div className="w-full border border-neutral-200 dark:border-neutral-800 rounded-none bg-white dark:bg-neutral-950 p-12 text-center text-xs text-neutral-500 font-mono">
+                <div className="w-full border border-[var(--line)] rounded-[6px] bg-[var(--canvas)] p-12 text-center text-xs text-neutral-500 font-mono">
                     <RefreshCw className="size-4 animate-spin mx-auto mb-2" />
                     Memuat rincian kategori aset...
                 </div>
@@ -90,31 +90,31 @@ export const AssetCategoryShow: React.FC = () => {
     return (
         <AppLayout breadcrumbs={breadcrumbs}>
             <div className="w-full max-w-full space-y-4">
-                <div className="w-full border border-neutral-200 dark:border-neutral-800 rounded-none bg-white dark:bg-neutral-950 overflow-hidden shadow-none">
+                <div className="w-full border border-[var(--line)] rounded-[6px] bg-[var(--canvas)] overflow-hidden shadow-none">
                     {/* Header Bar */}
-                    <div className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950">
+                    <div className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--line)] bg-[var(--canvas)]">
                         <div className="flex items-center gap-2.5">
                             <Link to="/aset/categories">
                                 <Button
                                     variant="outline"
                                     size="sm"
-                                    className="h-8 w-8 p-0 rounded-none border border-neutral-200 dark:border-neutral-800 shadow-none text-neutral-700 dark:text-neutral-300"
+                                    className="h-8 w-8 p-0 rounded-[5px] border border-[var(--line)] shadow-none text-[var(--ink-2)]"
                                     title="Kembali"
                                 >
                                     <ArrowLeft className="size-4" />
                                 </Button>
                             </Link>
-                            <div className="size-8 bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 flex items-center justify-center font-bold text-sm shrink-0">
+                            <div className="size-8 rounded-[6px] bg-[var(--wa-tint)] text-[var(--wa)] border border-[var(--wa)]/15 flex items-center justify-center font-bold text-sm shrink-0">
                                 <Tag className="size-4" />
                             </div>
                             <div>
                                 <div className="flex items-center gap-2">
-                                    <h1 className="text-sm font-bold uppercase tracking-tight text-neutral-900 dark:text-white">
+                                    <h1 className="text-sm font-bold uppercase tracking-tight text-[var(--ink)]">
                                         {category.name}
                                     </h1>
                                     <span
                                         className={cn(
-                                            'px-2 py-0.5 text-[10px] font-mono font-semibold uppercase tracking-wider rounded-none border',
+                                            'px-2 py-0.5 text-[10px] font-mono font-semibold uppercase tracking-wider rounded-[5px] border',
                                             category.is_active
                                                 ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400 border-emerald-300 dark:border-emerald-800'
                                                 : 'bg-neutral-100 text-neutral-600 dark:bg-neutral-800 dark:text-neutral-400 border-neutral-300 dark:border-neutral-700'
@@ -135,7 +135,7 @@ export const AssetCategoryShow: React.FC = () => {
                                     <Button
                                         variant="outline"
                                         size="sm"
-                                        className="h-8 rounded-none border border-neutral-200 dark:border-neutral-800 text-xs px-2.5 gap-1.5 shadow-none"
+                                        className="h-8 rounded-[5px] border border-[var(--line)] text-xs px-2.5 gap-1.5 shadow-none"
                                     >
                                         <Edit className="size-3.5" />
                                         <span>Ubah Kategori</span>
@@ -149,8 +149,8 @@ export const AssetCategoryShow: React.FC = () => {
                     <div className="p-4 space-y-6 text-xs">
                         {/* Section 1: Parameter Depresiasi */}
                         <div>
-                            <div className="border-b border-neutral-200 dark:border-neutral-800 pb-2 mb-4">
-                                <h2 className="text-xs font-bold uppercase tracking-wider text-neutral-900 dark:text-white flex items-center gap-1.5">
+                            <div className="border-b border-[var(--line)] pb-2 mb-4">
+                                <h2 className="text-xs font-bold uppercase tracking-wider text-[var(--ink)] flex items-center gap-1.5">
                                     <Sliders className="size-3.5 text-neutral-600" />
                                     <span>1. Standar Parameter & Kebijakan Depresiasi</span>
                                 </h2>
@@ -161,7 +161,7 @@ export const AssetCategoryShow: React.FC = () => {
                                     <span className="text-[10px] uppercase font-bold text-neutral-400 block">
                                         Masa Manfaat / Umur Ekonomis
                                     </span>
-                                    <div className="font-semibold text-neutral-900 dark:text-white font-mono text-sm">
+                                    <div className="font-semibold text-[var(--ink)] font-mono text-sm">
                                         {years > 0 ? `${years} Tahun (${months} Bulan)` : months > 0 ? `${months} Bulan` : '-'}
                                     </div>
                                 </div>
@@ -169,7 +169,7 @@ export const AssetCategoryShow: React.FC = () => {
                                     <span className="text-[10px] uppercase font-bold text-neutral-400 block">
                                         Metode Penyusutan
                                     </span>
-                                    <div className="font-semibold text-neutral-900 dark:text-white font-mono text-sm">
+                                    <div className="font-semibold text-[var(--ink)] font-mono text-sm">
                                         {formatMethod(category.default_depreciation_method || category.depreciation_method)}
                                     </div>
                                 </div>
@@ -177,18 +177,18 @@ export const AssetCategoryShow: React.FC = () => {
                                     <span className="text-[10px] uppercase font-bold text-neutral-400 block">
                                         Tarif & Nilai Residu
                                     </span>
-                                    <div className="font-semibold text-neutral-900 dark:text-white font-mono text-sm">
+                                    <div className="font-semibold text-[var(--ink)] font-mono text-sm">
                                         {rate ? `${rate}% / Tahun` : '-'} (Residu: {Number(category.default_salvage_percentage || 0)}%)
                                     </div>
                                 </div>
                             </div>
 
                             {category.description && (
-                                <div className="mt-4 pt-3 border-t border-neutral-100 dark:border-neutral-900">
+                                <div className="mt-4 pt-3 border-t border-[var(--line)]">
                                     <span className="text-[10px] uppercase font-bold text-neutral-400 block mb-1">
                                         Keterangan
                                     </span>
-                                    <p className="text-neutral-700 dark:text-neutral-300">
+                                    <p className="text-[var(--ink-2)]">
                                         {category.description}
                                     </p>
                                 </div>
@@ -197,8 +197,8 @@ export const AssetCategoryShow: React.FC = () => {
 
                         {/* Section 2: Integrasi Chart of Accounts */}
                         <div>
-                            <div className="border-b border-neutral-200 dark:border-neutral-800 pb-2 mb-4">
-                                <h2 className="text-xs font-bold uppercase tracking-wider text-neutral-900 dark:text-white flex items-center gap-1.5">
+                            <div className="border-b border-[var(--line)] pb-2 mb-4">
+                                <h2 className="text-xs font-bold uppercase tracking-wider text-[var(--ink)] flex items-center gap-1.5">
                                     <BookOpen className="size-3.5 text-neutral-600" />
                                     <span>2. Akun Terhubung Buku Besar (COA)</span>
                                 </h2>
@@ -209,7 +209,7 @@ export const AssetCategoryShow: React.FC = () => {
                                     <span className="text-[10px] uppercase font-bold text-neutral-400 block">
                                         Akun Aset Tetap
                                     </span>
-                                    <div className="font-mono text-neutral-900 dark:text-white font-medium">
+                                    <div className="font-mono text-[var(--ink)] font-medium">
                                         {category.account_asset ? (
                                             <div>
                                                 <span className="font-bold">{category.account_asset.kode_akun}</span>
@@ -225,7 +225,7 @@ export const AssetCategoryShow: React.FC = () => {
                                     <span className="text-[10px] uppercase font-bold text-neutral-400 block">
                                         Akun Akumulasi Penyusutan
                                     </span>
-                                    <div className="font-mono text-neutral-900 dark:text-white font-medium">
+                                    <div className="font-mono text-[var(--ink)] font-medium">
                                         {category.account_depreciation ? (
                                             <div>
                                                 <span className="font-bold">{category.account_depreciation.kode_akun}</span>
@@ -241,7 +241,7 @@ export const AssetCategoryShow: React.FC = () => {
                                     <span className="text-[10px] uppercase font-bold text-neutral-400 block">
                                         Akun Beban Penyusutan
                                     </span>
-                                    <div className="font-mono text-neutral-900 dark:text-white font-medium">
+                                    <div className="font-mono text-[var(--ink)] font-medium">
                                         {category.account_expense ? (
                                             <div>
                                                 <span className="font-bold">{category.account_expense.kode_akun}</span>

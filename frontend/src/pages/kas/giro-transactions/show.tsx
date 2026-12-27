@@ -82,7 +82,7 @@ export default function GiroTransactionShow() {
         return (
             <AppLayout breadcrumbs={breadcrumbs}>
                 <div className="w-full max-w-full">
-                    <div className="w-full border border-neutral-200 dark:border-neutral-800 rounded-none bg-white dark:bg-neutral-950 p-12 text-center text-xs text-neutral-500 font-mono">
+                    <div className="w-full border border-[var(--line)] rounded-[6px] bg-[var(--canvas)] p-12 text-center text-xs text-neutral-500 font-mono">
                         Memuat data bilyet giro...
                     </div>
                 </div>
@@ -99,27 +99,27 @@ export default function GiroTransactionShow() {
         <AppLayout breadcrumbs={breadcrumbs}>
             <div className="w-full max-w-full">
                 {/* Satu Kontainer Card Utuh */}
-                <div className="w-full border border-neutral-200 dark:border-neutral-800 rounded-none bg-white dark:bg-neutral-950 overflow-hidden shadow-none">
+                <div className="w-full border border-[var(--line)] rounded-[6px] bg-[var(--canvas)] overflow-hidden shadow-none">
                     {/* Header Bar */}
-                    <div className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950">
+                    <div className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--line)] bg-[var(--canvas)]">
                         <div className="flex items-center gap-3">
                             <Button
                                 type="button"
                                 variant="outline"
                                 size="sm"
                                 onClick={() => navigate('/kas/giro-transactions')}
-                                className="h-8 w-8 p-0 rounded-none border border-neutral-200 dark:border-neutral-800 shadow-none text-neutral-700 dark:text-neutral-300"
+                                className="h-8 w-8 p-0 rounded-[5px] border border-[var(--line)] shadow-none text-[var(--ink-2)]"
                                 title="Kembali"
                             >
                                 <ArrowLeft className="size-4" />
                             </Button>
 
                             <div className="flex items-center gap-2.5">
-                                <div className="size-8 bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 flex items-center justify-center font-bold text-sm shrink-0">
+                                <div className="size-8 rounded-[6px] bg-[var(--wa-tint)] text-[var(--wa)] border border-[var(--wa)]/15 flex items-center justify-center font-bold text-sm shrink-0">
                                     <FileSpreadsheet className="size-4" />
                                 </div>
                                 <div>
-                                    <h1 className="text-sm font-bold uppercase tracking-tight text-neutral-900 dark:text-white">
+                                    <h1 className="text-sm font-bold uppercase tracking-tight text-[var(--ink)]">
                                         Rincian Warkat Giro: {transaksi.nomor_giro}
                                     </h1>
                                     <p className="text-[11px] text-neutral-500 font-mono">
@@ -136,7 +136,7 @@ export default function GiroTransactionShow() {
                                     <Button
                                         size="sm"
                                         onClick={() => setActionTarget('submit')}
-                                        className="h-8 text-xs font-semibold rounded-none bg-blue-600 hover:bg-blue-700 text-white px-3 gap-1.5 shadow-none"
+                                        className="h-8 text-xs font-semibold rounded-[5px] bg-blue-600 hover:bg-blue-700 text-white px-3 gap-1.5 shadow-none"
                                     >
                                         <Send className="size-3.5" />
                                         <span>Serahkan ke Bank</span>
@@ -150,7 +150,7 @@ export default function GiroTransactionShow() {
                                         <Button
                                             size="sm"
                                             onClick={() => setActionTarget('cair')}
-                                            className="h-8 text-xs font-semibold rounded-none bg-emerald-600 hover:bg-emerald-700 text-white px-3 gap-1.5 shadow-none"
+                                            className="h-8 text-xs font-semibold rounded-[5px] bg-emerald-600 hover:bg-emerald-700 text-white px-3 gap-1.5 shadow-none"
                                         >
                                             <CheckCheck className="size-3.5" />
                                             <span>Cairkan Giro</span>
@@ -161,7 +161,7 @@ export default function GiroTransactionShow() {
                                             variant="outline"
                                             size="sm"
                                             onClick={() => setActionTarget('tolak')}
-                                            className="h-8 text-xs font-semibold rounded-none border border-rose-300 dark:border-rose-800 text-rose-600 hover:bg-rose-50 px-3 gap-1.5 shadow-none"
+                                            className="h-8 text-xs font-semibold rounded-[5px] border border-rose-300 dark:border-rose-800 text-rose-600 hover:bg-rose-50 px-3 gap-1.5 shadow-none"
                                         >
                                             <Ban className="size-3.5" />
                                             <span>Tolak Giro</span>
@@ -178,7 +178,7 @@ export default function GiroTransactionShow() {
                                                 variant="outline"
                                                 size="sm"
                                                 onClick={() => navigate(`/kas/giro-transactions/${transaksi.id}/edit`)}
-                                                className="h-8 rounded-none border border-neutral-200 dark:border-neutral-800 text-xs px-2.5 shadow-none gap-1.5"
+                                                className="h-8 rounded-[5px] border border-[var(--line)] text-xs px-2.5 shadow-none gap-1.5"
                                             >
                                                 <Edit3 className="size-3.5" />
                                                 <span>Edit</span>
@@ -189,7 +189,7 @@ export default function GiroTransactionShow() {
                                         <Button
                                             size="sm"
                                             onClick={() => navigate(`/kas/giro-transactions/${transaksi.id}/post-to-journal`)}
-                                            className="h-8 text-xs font-semibold rounded-none bg-neutral-900 hover:bg-neutral-800 text-white dark:bg-white dark:hover:bg-neutral-200 dark:text-neutral-900 px-3 gap-1.5 shadow-none"
+                                            className="h-8 text-xs font-semibold rounded-[5px] bg-neutral-900 hover:bg-neutral-800 text-white dark:bg-white dark:hover:bg-neutral-200 dark:text-neutral-900 px-3 gap-1.5 shadow-none"
                                         >
                                             <CheckCircle2 className="size-3.5" />
                                             <span>Posting ke Jurnal</span>
@@ -202,7 +202,7 @@ export default function GiroTransactionShow() {
                                         asChild
                                         variant="outline"
                                         size="sm"
-                                        className="h-8 rounded-none border border-neutral-200 dark:border-neutral-800 text-xs px-2.5 shadow-none gap-1.5"
+                                        className="h-8 rounded-[5px] border border-[var(--line)] text-xs px-2.5 shadow-none gap-1.5"
                                     >
                                         <Link to={`/kas/giro-transactions/${transaksi.id}/post-to-journal`}>
                                             <FileCheck2 className="size-3.5 text-emerald-600" />
@@ -215,23 +215,23 @@ export default function GiroTransactionShow() {
                     </div>
 
                     {/* Detail Grid */}
-                    <div className="p-4 border-b border-neutral-200 dark:border-neutral-800 bg-neutral-50/70 dark:bg-neutral-900/40">
+                    <div className="p-4 border-b border-[var(--line)] bg-neutral-50/70 dark:bg-neutral-900/40">
                         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                             <div>
-                                <span className="text-xs uppercase font-semibold text-neutral-500 dark:text-neutral-400 tracking-wider block mb-1">Nomor Bilyet Giro</span>
-                                <span className="font-bold font-mono text-neutral-900 dark:text-white text-base">{transaksi.nomor_giro}</span>
+                                <span className="text-xs uppercase font-semibold text-[var(--ink-3)] tracking-wider block mb-1">Nomor Bilyet Giro</span>
+                                <span className="font-bold font-mono text-[var(--ink)] text-base">{transaksi.nomor_giro}</span>
                             </div>
 
                             <div>
-                                <span className="text-xs uppercase font-semibold text-neutral-500 dark:text-neutral-400 tracking-wider block mb-1">Jenis Transaksi Giro</span>
-                                <span className="font-semibold uppercase text-neutral-900 dark:text-white text-sm">
+                                <span className="text-xs uppercase font-semibold text-[var(--ink-3)] tracking-wider block mb-1">Jenis Transaksi Giro</span>
+                                <span className="font-semibold uppercase text-[var(--ink)] text-sm">
                                     {transaksi.jenis_giro === 'masuk' ? 'Giro Masuk (Penerimaan)' : 'Giro Keluar (Penerbitan)'}
                                 </span>
                             </div>
 
                             <div>
-                                <span className="text-xs uppercase font-semibold text-neutral-500 dark:text-neutral-400 tracking-wider block mb-1">Tanggal Jatuh Tempo</span>
-                                <span className="font-semibold text-neutral-900 dark:text-white text-sm">
+                                <span className="text-xs uppercase font-semibold text-[var(--ink-3)] tracking-wider block mb-1">Tanggal Jatuh Tempo</span>
+                                <span className="font-semibold text-[var(--ink)] text-sm">
                                     {transaksi.tanggal_jatuh_tempo
                                         ? new Date(transaksi.tanggal_jatuh_tempo).toLocaleDateString('id-ID', {
                                             day: 'numeric',
@@ -243,7 +243,7 @@ export default function GiroTransactionShow() {
                             </div>
 
                             <div>
-                                <span className="text-xs uppercase font-semibold text-neutral-500 dark:text-neutral-400 tracking-wider block mb-1">Nominal Warkat Giro</span>
+                                <span className="text-xs uppercase font-semibold text-[var(--ink-3)] tracking-wider block mb-1">Nominal Warkat Giro</span>
                                 <span className={cn('font-bold font-mono text-lg', transaksi.jenis_giro === 'keluar' ? 'text-rose-600' : 'text-emerald-700 dark:text-emerald-400')}>
                                     {formatRupiah(Number(transaksi.jumlah) || 0)}
                                 </span>
@@ -252,28 +252,28 @@ export default function GiroTransactionShow() {
                     </div>
 
                     {/* Detail Rows */}
-                    <div className="p-4 border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950">
+                    <div className="p-4 border-b border-[var(--line)] bg-[var(--canvas)]">
                         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                             <div>
-                                <span className="text-xs uppercase font-semibold text-neutral-500 dark:text-neutral-400 tracking-wider block mb-1">Rekening Bank Tujuan</span>
-                                <span className="font-semibold text-neutral-900 dark:text-white text-sm">
+                                <span className="text-xs uppercase font-semibold text-[var(--ink-3)] tracking-wider block mb-1">Rekening Bank Tujuan</span>
+                                <span className="font-semibold text-[var(--ink)] text-sm">
                                     {transaksi.bank_account?.nama_bank} - {transaksi.bank_account?.nomor_rekening}
                                 </span>
                             </div>
 
                             <div>
-                                <span className="text-xs uppercase font-semibold text-neutral-500 dark:text-neutral-400 tracking-wider block mb-1">Pihak Penerbit</span>
-                                <span className="text-neutral-900 dark:text-white font-medium text-sm">{transaksi.penerbit || transaksi.nama_penerbit || '-'}</span>
+                                <span className="text-xs uppercase font-semibold text-[var(--ink-3)] tracking-wider block mb-1">Pihak Penerbit</span>
+                                <span className="text-[var(--ink)] font-medium text-sm">{transaksi.penerbit || transaksi.nama_penerbit || '-'}</span>
                             </div>
 
                             <div>
-                                <span className="text-xs uppercase font-semibold text-neutral-500 dark:text-neutral-400 tracking-wider block mb-1">Pihak Penerima</span>
-                                <span className="text-neutral-900 dark:text-white font-medium text-sm">{transaksi.penerima || '-'}</span>
+                                <span className="text-xs uppercase font-semibold text-[var(--ink-3)] tracking-wider block mb-1">Pihak Penerima</span>
+                                <span className="text-[var(--ink)] font-medium text-sm">{transaksi.penerima || '-'}</span>
                             </div>
 
                             <div>
-                                <span className="text-xs uppercase font-semibold text-neutral-500 dark:text-neutral-400 tracking-wider block mb-1">Status Kliring Warkat</span>
-                                <span className="font-semibold uppercase text-neutral-900 dark:text-white text-sm">
+                                <span className="text-xs uppercase font-semibold text-[var(--ink-3)] tracking-wider block mb-1">Status Kliring Warkat</span>
+                                <span className="font-semibold uppercase text-[var(--ink)] text-sm">
                                     {transaksi.status_giro.replace(/_/g, ' ')}
                                 </span>
                             </div>
@@ -281,15 +281,15 @@ export default function GiroTransactionShow() {
                     </div>
 
                     {/* Keterangan & Audit */}
-                    <div className="p-4 bg-neutral-50/40 dark:bg-neutral-900/30">
+                    <div className="p-4 bg-[var(--subtle)]">
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
-                                <span className="text-xs uppercase font-semibold text-neutral-500 dark:text-neutral-400 tracking-wider block mb-1.5">Catatan / Uraian Keperluan</span>
-                                <p className="text-neutral-800 dark:text-neutral-200 text-sm leading-relaxed">{transaksi.keterangan || 'Tidak ada catatan.'}</p>
+                                <span className="text-xs uppercase font-semibold text-[var(--ink-3)] tracking-wider block mb-1.5">Catatan / Uraian Keperluan</span>
+                                <p className="text-[var(--ink)] text-sm leading-relaxed">{transaksi.keterangan || 'Tidak ada catatan.'}</p>
                             </div>
                             <div>
-                                <span className="text-xs uppercase font-semibold text-neutral-500 dark:text-neutral-400 tracking-wider block mb-1.5">Akun COA Kliring Buku Besar</span>
-                                <p className="text-neutral-800 dark:text-neutral-200 text-sm">
+                                <span className="text-xs uppercase font-semibold text-[var(--ink-3)] tracking-wider block mb-1.5">Akun COA Kliring Buku Besar</span>
+                                <p className="text-[var(--ink)] text-sm">
                                     {transaksi.daftar_akun ? `${transaksi.daftar_akun.kode_akun} - ${transaksi.daftar_akun.nama_akun}` : 'Belum dihubungkan ke akun buku besar'}
                                 </p>
                             </div>

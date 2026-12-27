@@ -132,7 +132,7 @@ export const StockOpnameShow: React.FC = () => {
     if (loading || !opname) {
         return (
             <AppLayout>
-                <div className="w-full border border-neutral-200 dark:border-neutral-800 rounded-none bg-white dark:bg-neutral-950 p-12 text-center text-xs text-neutral-500 font-mono">
+                <div className="w-full border border-[var(--line)] rounded-[6px] bg-[var(--canvas)] p-12 text-center text-xs text-neutral-500 font-mono">
                     Memuat lembar kerja perhitungan fisik opname...
                 </div>
             </AppLayout>
@@ -150,29 +150,29 @@ export const StockOpnameShow: React.FC = () => {
     return (
         <AppLayout>
             <div className="w-full max-w-full space-y-4">
-                <div className="w-full border border-neutral-200 dark:border-neutral-800 rounded-none bg-white dark:bg-neutral-950 overflow-hidden shadow-none">
+                <div className="w-full border border-[var(--line)] rounded-[6px] bg-[var(--canvas)] overflow-hidden shadow-none">
                     
                     {/* Header Bar */}
-                    <div className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950">
+                    <div className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--line)] bg-[var(--canvas)]">
                         <div className="flex items-center gap-3">
                             <Button
                                 type="button"
                                 variant="outline"
                                 size="sm"
                                 onClick={() => navigate('/inventory/stock-opnames')}
-                                className="h-8 w-8 p-0 rounded-none border border-neutral-200 dark:border-neutral-800 shadow-none text-neutral-700 dark:text-neutral-300"
+                                className="h-8 w-8 p-0 rounded-[5px] border border-[var(--line)] shadow-none text-[var(--ink-2)]"
                                 title="Kembali"
                             >
                                 <ArrowLeft className="size-4" />
                             </Button>
 
                             <div className="flex items-center gap-2.5">
-                                <div className="size-8 bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 flex items-center justify-center font-bold text-sm shrink-0">
+                                <div className="size-8 rounded-[6px] bg-[var(--wa-tint)] text-[var(--wa)] border border-[var(--wa)]/15 flex items-center justify-center font-bold text-sm shrink-0">
                                     <CheckSquare className="size-4" />
                                 </div>
                                 <div>
                                     <div className="flex items-center gap-2">
-                                        <h1 className="text-sm font-bold uppercase tracking-tight text-neutral-900 dark:text-white font-mono">
+                                        <h1 className="text-sm font-bold uppercase tracking-tight text-[var(--ink)] font-mono">
                                             {opname.opname_number}
                                         </h1>
                                         <span className={`px-2 py-0.5 text-xs font-semibold uppercase tracking-wider ${
@@ -201,7 +201,7 @@ export const StockOpnameShow: React.FC = () => {
                                         size="sm"
                                         onClick={() => setShowCompleteConfirm(true)}
                                         disabled={completing}
-                                        className="bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 hover:bg-neutral-800 rounded-none h-8 px-3 text-xs font-semibold gap-1.5 shadow-none"
+                                        className="bg-[var(--wa)] text-white hover:bg-[var(--wa-hover)] rounded-[5px] h-8 px-3 text-xs font-semibold gap-1.5 shadow-none"
                                     >
                                         <CheckCircle2 className="size-3.5" />
                                         <span>{completing ? 'Menyimpan...' : 'Selesaikan & Sesuaikan Fisik'}</span>
@@ -212,14 +212,14 @@ export const StockOpnameShow: React.FC = () => {
                     </div>
 
                     {/* Summary Stats */}
-                    <div className="p-4 grid grid-cols-1 md:grid-cols-3 gap-4 border-b border-neutral-200 dark:border-neutral-800 bg-neutral-50/50 dark:bg-neutral-900/30 text-xs">
+                    <div className="p-4 grid grid-cols-1 md:grid-cols-3 gap-4 border-b border-[var(--line)] bg-[var(--subtle)] text-xs">
                         <div>
                             <span className="text-neutral-500 block text-[11px]">Total Item Dihitung:</span>
-                            <span className="font-mono font-bold text-sm text-neutral-900 dark:text-white">{counts.length} SKU</span>
+                            <span className="font-mono font-bold text-sm text-[var(--ink)]">{counts.length} SKU</span>
                         </div>
                         <div>
                             <span className="text-neutral-500 block text-[11px]">Instruksi / Catatan:</span>
-                            <span className="font-medium text-neutral-800 dark:text-neutral-200">{opname.notes || '-'}</span>
+                            <span className="font-medium text-[var(--ink)]">{opname.notes || '-'}</span>
                         </div>
                         <div>
                             <span className="text-neutral-500 block text-[11px]">Total Selisih Finansial:</span>
@@ -233,7 +233,7 @@ export const StockOpnameShow: React.FC = () => {
                     <div className="w-full overflow-x-auto">
                         <table className="w-full text-left text-xs border-collapse">
                             <thead>
-                                <tr className="border-b border-neutral-200 dark:border-neutral-800 bg-neutral-100/75 dark:bg-neutral-900/75 text-xs font-bold text-neutral-700 dark:text-neutral-300 uppercase tracking-wider">
+                                <tr className="border-b border-[var(--line)] bg-neutral-100/75 dark:bg-neutral-900/75 text-xs font-bold text-[var(--ink-2)] uppercase tracking-wider">
                                     <th className="py-2.5 px-3 w-12 text-center">No</th>
                                     <th className="py-2.5 px-3 w-36">Kode SKU</th>
                                     <th className="py-2.5 px-3">Nama Barang</th>
@@ -244,7 +244,7 @@ export const StockOpnameShow: React.FC = () => {
                                     <th className="py-2.5 px-3">Keterangan</th>
                                 </tr>
                             </thead>
-                            <tbody className="divide-y divide-neutral-100 dark:divide-neutral-900">
+                            <tbody className="divide-y divide-[var(--line)]">
                                 {counts.map((c, idx) => {
                                     const diff = c.physical_stock - c.system_stock;
                                     const valDiff = diff * c.unit_cost;
@@ -252,12 +252,12 @@ export const StockOpnameShow: React.FC = () => {
                                         <tr key={c.item_id || idx} className="hover:bg-neutral-50/70 dark:hover:bg-neutral-900/50">
                                             <td className="py-2 px-3 text-center text-neutral-500 font-mono text-xs">{idx + 1}</td>
                                             <td className="py-2 px-3">
-                                                <span className="font-mono text-xs font-bold px-2 py-0.5 bg-neutral-100 text-neutral-800 dark:bg-neutral-800 dark:text-neutral-200 border border-neutral-300 dark:border-neutral-700 rounded-none inline-block">
+                                                <span className="font-mono text-xs font-bold px-2 py-0.5 bg-neutral-100 text-neutral-800 dark:bg-neutral-800 dark:text-neutral-200 border border-neutral-300 dark:border-neutral-700 rounded-[5px] inline-block">
                                                     {c.code}
                                                 </span>
                                             </td>
-                                            <td className="py-2 px-3 font-semibold text-neutral-900 dark:text-white">{c.name}</td>
-                                            <td className="py-2 px-4 text-right font-mono text-neutral-600 dark:text-neutral-400">
+                                            <td className="py-2 px-3 font-semibold text-[var(--ink)]">{c.name}</td>
+                                            <td className="py-2 px-4 text-right font-mono text-[var(--ink-2)]">
                                                 {c.system_stock} {c.unit}
                                             </td>
                                             <td className="py-2 px-4 text-right">
@@ -268,7 +268,7 @@ export const StockOpnameShow: React.FC = () => {
                                                         type="number"
                                                         value={c.physical_stock}
                                                         onChange={(e) => handleCountChange(idx, Number(e.target.value))}
-                                                        className="h-8 text-xs text-right font-mono font-bold rounded-none border-neutral-200 dark:border-neutral-800 shadow-none"
+                                                        className="h-8 text-xs text-right font-mono font-bold rounded-[5px] border-[var(--line)] shadow-none"
                                                     />
                                                 )}
                                             </td>
@@ -290,7 +290,7 @@ export const StockOpnameShow: React.FC = () => {
                                                         value={c.notes || ''}
                                                         onChange={(e) => handleNotesChange(idx, e.target.value)}
                                                         placeholder="Catatan..."
-                                                        className="h-8 text-xs rounded-none border-neutral-200 dark:border-neutral-800 shadow-none"
+                                                        className="h-8 text-xs rounded-[5px] border-[var(--line)] shadow-none"
                                                     />
                                                 )}
                                             </td>

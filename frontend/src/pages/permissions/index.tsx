@@ -97,7 +97,7 @@ export default function PermissionIndexPage() {
             className: 'min-w-[260px]',
             render: (row) => (
                 <div>
-                    <div className="font-semibold text-neutral-900 dark:text-neutral-100 text-sm">
+                    <div className="font-semibold text-[var(--ink)] text-sm">
                         {row.display_name || row.name}
                     </div>
                     <div className="font-mono text-xs text-neutral-500 font-medium">
@@ -109,10 +109,10 @@ export default function PermissionIndexPage() {
         {
             key: 'module',
             label: 'Modul',
-            className: 'w-48',
+            className: 'whitespace-nowrap',
             render: (row) => (
-                <span className="inline-flex items-center gap-1.5 px-2 py-0.5 text-xs font-medium border border-neutral-300 dark:border-neutral-700 bg-neutral-50 dark:bg-neutral-900 text-neutral-700 dark:text-neutral-300 rounded-none">
-                    <Layers className="size-3 text-neutral-500" />
+                <span className="inline-flex items-center gap-1.5 whitespace-nowrap px-2 py-0.5 text-[11px] font-medium border border-[var(--line)] bg-[var(--rail)] text-[var(--ink-2)] rounded-[4px]">
+                    <Layers className="size-3 text-[var(--ink-3)] shrink-0" />
                     {row.module || 'Umum'}
                 </span>
             ),
@@ -120,7 +120,7 @@ export default function PermissionIndexPage() {
         {
             key: 'description',
             label: 'Deskripsi Hak Akses',
-            className: 'min-w-[280px] text-sm text-neutral-600 dark:text-neutral-400',
+            className: 'min-w-[280px] text-sm text-[var(--ink-2)]',
             render: (row) => row.description || <span className="text-neutral-400 italic">-</span>,
         },
         {
@@ -135,7 +135,7 @@ export default function PermissionIndexPage() {
                         <Button
                             variant="outline"
                             size="icon"
-                            className="size-8 rounded-none border border-blue-200 text-blue-500 bg-blue-50/20 hover:bg-blue-100/50 hover:text-blue-600 p-0 shadow-none"
+                            className="size-8 rounded-[5px] border border-blue-200 text-blue-500 bg-blue-50/20 hover:bg-blue-100/50 hover:text-blue-600 p-0 shadow-none"
                             title="Lihat Detail Permission"
                             onClick={() => navigate(`/permissions/${row.id}`)}
                         >
@@ -148,7 +148,7 @@ export default function PermissionIndexPage() {
                         <Button
                             variant="outline"
                             size="icon"
-                            className="size-8 rounded-none border border-amber-200 text-amber-600 bg-amber-50/20 hover:bg-amber-100/50 hover:text-amber-700 p-0 shadow-none"
+                            className="size-8 rounded-[5px] border border-amber-200 text-amber-600 bg-amber-50/20 hover:bg-amber-100/50 hover:text-amber-700 p-0 shadow-none"
                             title="Edit Permission"
                             onClick={() => navigate(`/permissions/${row.id}/edit`)}
                         >
@@ -161,7 +161,7 @@ export default function PermissionIndexPage() {
                         <Button
                             variant="outline"
                             size="icon"
-                            className="size-8 rounded-none border border-rose-200 text-rose-500 bg-rose-50/20 hover:bg-rose-100/50 hover:text-rose-600 p-0 shadow-none"
+                            className="size-8 rounded-[5px] border border-rose-200 text-rose-500 bg-rose-50/20 hover:bg-rose-100/50 hover:text-rose-600 p-0 shadow-none"
                             title="Hapus Permission"
                             onClick={() => handleDelete(row.id, row.name)}
                         >
@@ -177,7 +177,7 @@ export default function PermissionIndexPage() {
         <Can permission={['permission.create', 'permissions.create']}>
             <Button
                 size="sm"
-                className="bg-black text-white hover:bg-neutral-800 rounded-none h-9 px-3.5 text-xs sm:text-sm font-semibold gap-1.5 shadow-none"
+                className="bg-black text-white hover:bg-neutral-800 rounded-[5px] h-9 px-3.5 text-xs sm:text-sm font-semibold gap-1.5 shadow-none"
                 onClick={() => navigate('/permissions/create')}
             >
                 <Plus className="size-4" />
@@ -205,7 +205,7 @@ export default function PermissionIndexPage() {
                         setPage(1);
                     }}
                     rowKey={(row) => row.id}
-                    cardIcon={<KeyRound className="h-5 w-5 text-neutral-800 dark:text-neutral-200" />}
+                    cardIcon={<KeyRound className="h-5 w-5 text-[var(--ink)]" />}
                     cardTitle="Daftar Hak Akses (Permissions)"
                     searchPlaceholder="Cari nama, kode atau deskripsi permission..."
                     headerActions={headerActions}
@@ -220,7 +220,7 @@ export default function PermissionIndexPage() {
                     description={
                         <span>
                             Apakah Anda yakin ingin menghapus hak akses{' '}
-                            <strong className="text-neutral-900 dark:text-neutral-100 font-semibold">
+                            <strong className="text-[var(--ink)] font-semibold">
                                 "{deleteTarget?.name}"
                             </strong>
                             ? Fitur yang bergantung pada izin ini mungkin tidak dapat diakses pengguna.

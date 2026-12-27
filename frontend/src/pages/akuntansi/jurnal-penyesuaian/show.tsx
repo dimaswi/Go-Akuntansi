@@ -118,27 +118,27 @@ export default function JurnalPenyesuaianShow() {
         <AppLayout breadcrumbs={breadcrumbs}>
             <div className="w-full max-w-full">
                 {/* ─── Satu Kontainer Card Utuh (Single Unified Card Container) ──── */}
-                <div className="w-full border border-neutral-200 dark:border-neutral-800 rounded-none bg-white dark:bg-neutral-950 overflow-hidden shadow-none">
+                <div className="w-full border border-[var(--line)] rounded-[6px] bg-[var(--canvas)] overflow-hidden shadow-none">
                     {/* 1. Header Bar: Icon-Only Back Button + Title on Left, Empty beside Title */}
-                    <div className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950">
+                    <div className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--line)] bg-[var(--canvas)]">
                         <div className="flex items-center gap-3">
                             <Button
                                 type="button"
                                 variant="outline"
                                 size="sm"
                                 onClick={() => navigate('/akuntansi/jurnal-penyesuaian')}
-                                className="h-8 w-8 p-0 rounded-none border border-neutral-200 dark:border-neutral-800 shadow-none text-neutral-700 dark:text-neutral-300"
+                                className="h-8 w-8 p-0 rounded-[5px] border border-[var(--line)] shadow-none text-[var(--ink-2)]"
                                 title="Kembali"
                             >
                                 <ArrowLeft className="size-4" />
                             </Button>
 
                             <div className="flex items-center gap-2.5">
-                                <div className="size-8 bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 flex items-center justify-center font-bold text-sm shrink-0">
+                                <div className="size-8 rounded-[6px] bg-[var(--wa-tint)] text-[var(--wa)] border border-[var(--wa)]/15 flex items-center justify-center font-bold text-sm shrink-0">
                                     <BookOpenCheck className="size-4" />
                                 </div>
                                 <div>
-                                    <h1 className="text-sm font-bold uppercase tracking-tight text-neutral-900 dark:text-white">
+                                    <h1 className="text-sm font-bold uppercase tracking-tight text-[var(--ink)]">
                                         {journal.nomor_jurnal}
                                     </h1>
                                     <p className="text-[11px] text-neutral-500 font-mono flex items-center gap-2">
@@ -170,7 +170,7 @@ export default function JurnalPenyesuaianShow() {
                                             asChild
                                             variant="outline"
                                             size="sm"
-                                            className="h-8 rounded-none border border-neutral-200 dark:border-neutral-800 text-xs px-3 gap-1.5 shadow-none"
+                                            className="h-8 rounded-[5px] border border-[var(--line)] text-xs px-3 gap-1.5 shadow-none"
                                         >
                                             <Link to={`/akuntansi/jurnal-penyesuaian/${journal.id}/edit`}>
                                                 <Edit3 className="size-3.5 text-blue-600 dark:text-blue-400" />
@@ -185,7 +185,7 @@ export default function JurnalPenyesuaianShow() {
                                             variant="outline"
                                             size="sm"
                                             onClick={() => setActionDialog({ type: 'delete', open: true, loading: false })}
-                                            className="h-8 rounded-none border border-neutral-200 dark:border-neutral-800 text-xs px-3 gap-1.5 text-rose-600 hover:text-rose-700 hover:bg-rose-50 shadow-none"
+                                            className="h-8 rounded-[5px] border border-[var(--line)] text-xs px-3 gap-1.5 text-rose-600 hover:text-rose-700 hover:bg-rose-50 shadow-none"
                                         >
                                             <Trash2 className="size-3.5" />
                                             <span>Hapus</span>
@@ -197,7 +197,7 @@ export default function JurnalPenyesuaianShow() {
                                             type="button"
                                             size="sm"
                                             onClick={() => setActionDialog({ type: 'post', open: true, loading: false })}
-                                            className="h-8 rounded-none bg-emerald-600 hover:bg-emerald-700 text-white text-xs px-3.5 gap-1.5 shadow-none"
+                                            className="h-8 rounded-[5px] bg-emerald-600 hover:bg-emerald-700 text-white text-xs px-3.5 gap-1.5 shadow-none"
                                         >
                                             <CheckCircle2 className="size-3.5" />
                                             <span>Posting Sekarang</span>
@@ -214,7 +214,7 @@ export default function JurnalPenyesuaianShow() {
                                             variant="outline"
                                             size="sm"
                                             onClick={() => setActionDialog({ type: 'unpost', open: true, loading: false })}
-                                            className="h-8 rounded-none border border-neutral-200 dark:border-neutral-800 text-xs px-3 gap-1.5 shadow-none text-neutral-700 dark:text-neutral-300"
+                                            className="h-8 rounded-[5px] border border-[var(--line)] text-xs px-3 gap-1.5 shadow-none text-[var(--ink-2)]"
                                             title="Kembalikan status ke draft agar dapat diedit"
                                         >
                                             <Undo2 className="size-3.5" />
@@ -228,7 +228,7 @@ export default function JurnalPenyesuaianShow() {
                                             variant="outline"
                                             size="sm"
                                             onClick={() => setActionDialog({ type: 'reverse', open: true, loading: false })}
-                                            className="h-8 rounded-none border border-rose-200 dark:border-rose-900 text-xs px-3 gap-1.5 shadow-none text-rose-600 hover:text-rose-700 hover:bg-rose-50"
+                                            className="h-8 rounded-[5px] border border-rose-200 dark:border-rose-900 text-xs px-3 gap-1.5 shadow-none text-rose-600 hover:text-rose-700 hover:bg-rose-50"
                                             title="Buat jurnal pembalik (reversing entry) otomatis"
                                         >
                                             <RotateCcw className="size-3.5" />
@@ -241,13 +241,13 @@ export default function JurnalPenyesuaianShow() {
                     </div>
 
                     {/* 2. Metadata Strip */}
-                    <div className="p-4 border-b border-neutral-200 dark:border-neutral-800 bg-neutral-50/70 dark:bg-neutral-900/40">
+                    <div className="p-4 border-b border-[var(--line)] bg-neutral-50/70 dark:bg-neutral-900/40">
                         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
                             <div>
                                 <span className="text-[11px] text-neutral-500 font-semibold uppercase tracking-wider block">
                                     No. Referensi / Memo:
                                 </span>
-                                <span className="font-mono text-neutral-800 dark:text-neutral-200 font-medium">
+                                <span className="font-mono text-[var(--ink)] font-medium">
                                     {journal.nomor_referensi || '—'}
                                 </span>
                             </div>
@@ -256,7 +256,7 @@ export default function JurnalPenyesuaianShow() {
                                 <span className="text-[11px] text-neutral-500 font-semibold uppercase tracking-wider block">
                                     Jenis Referensi:
                                 </span>
-                                <span className="capitalize text-neutral-800 dark:text-neutral-200 font-medium">
+                                <span className="capitalize text-[var(--ink)] font-medium">
                                     {journal.jenis_referensi || 'manual'}
                                 </span>
                             </div>
@@ -265,7 +265,7 @@ export default function JurnalPenyesuaianShow() {
                                 <span className="text-[11px] text-neutral-500 font-semibold uppercase tracking-wider block">
                                     Total Mutasi Debet/Kredit:
                                 </span>
-                                <span className="font-mono font-bold text-neutral-900 dark:text-white">
+                                <span className="font-mono font-bold text-[var(--ink)]">
                                     {formatRupiah(journal.total_debit)}
                                 </span>
                             </div>
@@ -274,7 +274,7 @@ export default function JurnalPenyesuaianShow() {
                                 <span className="text-[11px] text-neutral-500 font-semibold uppercase tracking-wider block">
                                     Kategori Jurnal:
                                 </span>
-                                <span className="uppercase font-mono font-bold text-neutral-800 dark:text-neutral-200">
+                                <span className="uppercase font-mono font-bold text-[var(--ink)]">
                                     {journal.jenis_jurnal}
                                 </span>
                             </div>
@@ -284,7 +284,7 @@ export default function JurnalPenyesuaianShow() {
                             <span className="text-[11px] text-neutral-500 font-semibold uppercase tracking-wider block mb-0.5">
                                 Keterangan Transaksi:
                             </span>
-                            <p className="text-neutral-800 dark:text-neutral-200">
+                            <p className="text-[var(--ink)]">
                                 {journal.keterangan || '—'}
                             </p>
                         </div>
@@ -294,7 +294,7 @@ export default function JurnalPenyesuaianShow() {
                     <div className="overflow-x-auto">
                         <table className="w-full text-xs border-collapse">
                             <thead>
-                                <tr className="border-b border-neutral-200 dark:border-neutral-800 bg-neutral-100/70 dark:bg-neutral-900/80 text-[11px] font-semibold text-neutral-600 dark:text-neutral-400 uppercase tracking-wider">
+                                <tr className="border-b border-[var(--line)] bg-neutral-100/70 dark:bg-neutral-900/80 text-[11px] font-semibold text-[var(--ink-2)] uppercase tracking-wider">
                                     <th className="py-2.5 px-3 text-left w-10">No</th>
                                     <th className="py-2.5 px-3 text-left w-32">Kode Akun</th>
                                     <th className="py-2.5 px-3 text-left w-64">Nama Rekening</th>
@@ -303,32 +303,32 @@ export default function JurnalPenyesuaianShow() {
                                     <th className="py-2.5 px-3 text-right w-36">Kredit (Rp)</th>
                                 </tr>
                             </thead>
-                            <tbody className="divide-y divide-neutral-100 dark:divide-neutral-900">
+                            <tbody className="divide-y divide-[var(--line)]">
                                 {journal.details?.map((detail, idx) => (
                                     <tr key={idx} className="hover:bg-neutral-50/50 dark:hover:bg-neutral-900/40">
                                         <td className="py-2.5 px-3 font-mono text-neutral-500 text-center">
                                             {idx + 1}
                                         </td>
-                                        <td className="py-2.5 px-3 font-mono font-bold text-neutral-900 dark:text-neutral-100">
+                                        <td className="py-2.5 px-3 font-mono font-bold text-[var(--ink)]">
                                             {detail.daftar_akun?.kode_akun || detail.daftar_akun_id}
                                         </td>
-                                        <td className="py-2.5 px-3 font-medium text-neutral-800 dark:text-neutral-200">
+                                        <td className="py-2.5 px-3 font-medium text-[var(--ink)]">
                                             {detail.daftar_akun?.nama_akun || '—'}
                                         </td>
-                                        <td className="py-2.5 px-3 text-neutral-600 dark:text-neutral-400">
+                                        <td className="py-2.5 px-3 text-[var(--ink-2)]">
                                             {detail.keterangan || journal.keterangan || '—'}
                                         </td>
-                                        <td className="py-2.5 px-3 text-right font-mono tabular-nums text-neutral-900 dark:text-neutral-100">
+                                        <td className="py-2.5 px-3 text-right font-mono tabular-nums text-[var(--ink)]">
                                             {Number(detail.jumlah_debit) > 0 ? formatRupiah(detail.jumlah_debit) : '—'}
                                         </td>
-                                        <td className="py-2.5 px-3 text-right font-mono tabular-nums text-neutral-900 dark:text-neutral-100">
+                                        <td className="py-2.5 px-3 text-right font-mono tabular-nums text-[var(--ink)]">
                                             {Number(detail.jumlah_kredit) > 0 ? formatRupiah(detail.jumlah_kredit) : '—'}
                                         </td>
                                     </tr>
                                 ))}
                             </tbody>
                             <tfoot>
-                                <tr className="border-t-2 border-neutral-300 dark:border-neutral-700 bg-neutral-100/70 dark:bg-neutral-900 font-bold text-neutral-900 dark:text-white">
+                                <tr className="border-t-2 border-neutral-300 dark:border-neutral-700 bg-neutral-100/70 dark:bg-neutral-900 font-bold text-[var(--ink)]">
                                     <td colSpan={4} className="py-3 px-3 text-right uppercase tracking-wider text-[11px]">
                                         Total Mutasi:
                                     </td>

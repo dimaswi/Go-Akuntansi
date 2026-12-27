@@ -351,15 +351,15 @@ export default function DaftarAkunIndex() {
         <AppLayout breadcrumbs={breadcrumbs}>
             <div className="w-full max-w-full space-y-4">
                 {/* ─── Satu Kontainer Card Utuh (Single Unified Card Container) ──── */}
-                <div className="w-full border border-neutral-200 dark:border-neutral-800 rounded-none bg-white dark:bg-neutral-950 overflow-hidden shadow-none">
+                <div className="w-full border border-[var(--line)] rounded-[6px] bg-[var(--canvas)] overflow-hidden shadow-none">
                     {/* 1. Header Bar: Title on Left, Action Buttons on Right */}
-                    <div className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950">
+                    <div className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--line)] bg-[var(--canvas)]">
                         <div className="flex items-center gap-2.5">
-                            <div className="size-8 bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 flex items-center justify-center font-bold text-sm shrink-0">
+                            <div className="size-8 rounded-[6px] bg-[var(--wa-tint)] text-[var(--wa)] border border-[var(--wa)]/15 flex items-center justify-center font-bold text-sm shrink-0">
                                 <FolderTree className="size-4" />
                             </div>
                             <div>
-                                <h1 className="text-sm font-bold uppercase tracking-tight text-neutral-900 dark:text-white">
+                                <h1 className="text-sm font-bold uppercase tracking-tight text-[var(--ink)]">
                                     Daftar Akun (Chart of Accounts)
                                 </h1>
                                 <p className="text-[11px] text-neutral-500 font-mono flex items-center gap-1.5">
@@ -381,7 +381,7 @@ export default function DaftarAkunIndex() {
                                 size="sm"
                                 onClick={fetchAccounts}
                                 disabled={loading}
-                                className="h-8 rounded-none border border-neutral-200 dark:border-neutral-800 text-xs px-2.5 shadow-none"
+                                className="h-8 rounded-[5px] border border-[var(--line)] text-xs px-2.5 shadow-none"
                                 title="Segarkan Data"
                             >
                                 <RefreshCw className={cn('size-3.5', loading && 'animate-spin')} />
@@ -390,7 +390,7 @@ export default function DaftarAkunIndex() {
                             <Can permission="akuntansi.daftar-akun.create">
                                 <Button
                                     size="sm"
-                                    className="bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 hover:bg-neutral-800 rounded-none h-8 px-3 text-xs font-semibold gap-1.5 shadow-none"
+                                    className="bg-[var(--wa)] text-white hover:bg-[var(--wa-hover)] rounded-[5px] h-8 px-3 text-xs font-semibold gap-1.5 shadow-none"
                                     onClick={() => navigate('/akuntansi/daftar-akun/create')}
                                 >
                                     <Plus className="size-3.5" />
@@ -401,7 +401,7 @@ export default function DaftarAkunIndex() {
                     </div>
 
                     {/* ─── Category Filter Tabs ───────────────────────────────────── */}
-                    <div className="flex items-center overflow-x-auto border-b border-neutral-200 dark:border-neutral-800 bg-neutral-50/70 dark:bg-neutral-900/40 px-3 py-2 gap-1.5">
+                    <div className="flex items-center overflow-x-auto border-b border-[var(--line)] bg-neutral-50/70 dark:bg-neutral-900/40 px-3 py-2 gap-1.5">
                         {[
                             { key: 'all', label: 'Semua Akun', count: stats.total },
                             { key: 'aset', label: '1 • Aset', count: stats.totalAset },
@@ -414,19 +414,19 @@ export default function DaftarAkunIndex() {
                                 key={tab.key}
                                 onClick={() => setSelectedCategory(tab.key)}
                                 className={cn(
-                                    'px-3 py-1 text-xs font-semibold rounded-none whitespace-nowrap transition-colors flex items-center gap-1.5',
+                                    'px-3 py-1 text-xs font-semibold rounded-[5px] whitespace-nowrap transition-colors flex items-center gap-1.5',
                                     selectedCategory === tab.key
                                         ? 'bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 shadow-none'
-                                        : 'bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800',
+                                        : 'bg-[var(--canvas)] border border-[var(--line)] text-[var(--ink-2)] hover:bg-neutral-100 dark:hover:bg-neutral-800',
                                 )}
                             >
                                 <span>{tab.label}</span>
                                 <span
                                     className={cn(
-                                        'text-[11px] font-mono px-1.5 py-0.2 rounded-none',
+                                        'text-[11px] font-mono px-1.5 py-0.2 rounded-[5px]',
                                         selectedCategory === tab.key
                                             ? 'bg-neutral-800 text-neutral-200 dark:bg-neutral-200 dark:text-neutral-800'
-                                            : 'bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-400',
+                                            : 'bg-neutral-100 dark:bg-neutral-800 text-[var(--ink-2)]',
                                     )}
                                 >
                                     {tab.count}
@@ -436,7 +436,7 @@ export default function DaftarAkunIndex() {
                     </div>
 
                     {/* ─── Tree Controls & Filter Bar ─────────────────────────────── */}
-                    <div className="p-3 border-b border-neutral-200 dark:border-neutral-800 flex flex-wrap items-center justify-between gap-2.5 bg-white dark:bg-neutral-950">
+                    <div className="p-3 border-b border-[var(--line)] flex flex-wrap items-center justify-between gap-2.5 bg-[var(--canvas)]">
                         {/* Search Input */}
                         <div className="relative flex-1 min-w-[240px] max-w-md">
                             <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 size-3.5 text-neutral-400 pointer-events-none" />
@@ -444,7 +444,7 @@ export default function DaftarAkunIndex() {
                                 placeholder="Cari kode akun atau nama akun..."
                                 value={searchQuery}
                                 onChange={(e) => setSearchQuery(e.target.value)}
-                                className="h-8 pl-8 pr-8 text-xs rounded-none border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-none focus-visible:ring-1 focus-visible:ring-neutral-400"
+                                className="h-8 pl-8 pr-8 text-xs rounded-[5px] border border-[var(--line)] bg-[var(--canvas)] shadow-none focus-visible:ring-1 focus-visible:ring-neutral-400"
                             />
                             {searchQuery && (
                                 <button
@@ -491,12 +491,12 @@ export default function DaftarAkunIndex() {
                             </div>
 
                             {/* Expand All / Collapse All */}
-                            <div className="flex items-center border border-neutral-200 dark:border-neutral-800">
+                            <div className="flex items-center border border-[var(--line)]">
                                 <Button
                                     variant="ghost"
                                     size="sm"
                                     onClick={expandAll}
-                                    className="h-8 px-2.5 rounded-none text-xs gap-1 text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-900"
+                                    className="h-8 px-2.5 rounded-[5px] text-xs gap-1 text-[var(--ink-2)] hover:bg-neutral-100 dark:hover:bg-neutral-900"
                                     title="Buka Seluruh Cabang Akun"
                                 >
                                     <ChevronsDown className="size-3.5" />
@@ -507,7 +507,7 @@ export default function DaftarAkunIndex() {
                                     variant="ghost"
                                     size="sm"
                                     onClick={expandLevel2}
-                                    className="h-8 px-2 rounded-none text-xs text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-900"
+                                    className="h-8 px-2 rounded-[5px] text-xs text-[var(--ink-2)] hover:bg-neutral-100 dark:hover:bg-neutral-900"
                                     title="Tampilkan sampai Level 2"
                                 >
                                     <span>Lv. 2</span>
@@ -517,7 +517,7 @@ export default function DaftarAkunIndex() {
                                     variant="ghost"
                                     size="sm"
                                     onClick={collapseAll}
-                                    className="h-8 px-2.5 rounded-none text-xs gap-1 text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-900"
+                                    className="h-8 px-2.5 rounded-[5px] text-xs gap-1 text-[var(--ink-2)] hover:bg-neutral-100 dark:hover:bg-neutral-900"
                                     title="Tutup Seluruh Cabang Akun"
                                 >
                                     <ChevronsUp className="size-3.5" />
@@ -531,7 +531,7 @@ export default function DaftarAkunIndex() {
                     <div className="overflow-x-auto">
                         <table className="w-full text-left text-xs border-collapse">
                             <thead>
-                                <tr className="border-b border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900/80 text-[11px] font-semibold uppercase tracking-wider text-neutral-600 dark:text-neutral-400 select-none">
+                                <tr className="border-b border-[var(--line)] bg-neutral-50 dark:bg-neutral-900/80 text-[11px] font-semibold uppercase tracking-wider text-[var(--ink-2)] select-none">
                                     <th className="py-2.5 px-3 w-40">Kode Akun</th>
                                     <th className="py-2.5 px-3 min-w-[320px]">Nama Akun (Hierarki)</th>
                                     <th className="py-2.5 px-3 w-32 text-center">Tipe Akun</th>
@@ -574,14 +574,14 @@ export default function DaftarAkunIndex() {
                                                         ? 'bg-neutral-100/80 dark:bg-neutral-900 border-t-2 border-neutral-300 dark:border-neutral-700 font-bold hover:bg-neutral-200/60'
                                                         : isParent
                                                             ? 'bg-neutral-50/40 dark:bg-neutral-950/60 hover:bg-neutral-100/50'
-                                                            : 'bg-white dark:bg-neutral-950 hover:bg-blue-50/20 dark:hover:bg-neutral-900/40',
+                                                            : 'bg-[var(--canvas)] hover:bg-blue-50/20 dark:hover:bg-neutral-900/40',
                                                 )}
                                             >
                                                 {/* Kode Akun */}
                                                 <td className="py-2 px-3 whitespace-nowrap">
                                                     <span
                                                         className={cn(
-                                                            'font-mono text-xs inline-block rounded-none tracking-wide',
+                                                            'font-mono text-xs inline-block rounded-[5px] tracking-wide',
                                                             row.level === 1
                                                                 ? 'font-bold bg-neutral-900 text-white dark:bg-white dark:text-black px-2.5 py-1 shadow-sm'
                                                                 : row.level === 2
@@ -623,11 +623,11 @@ export default function DaftarAkunIndex() {
                                                         {/* Icon + Label based on Level */}
                                                         {row.level === 1 ? (
                                                             <div className="flex items-center gap-2">
-                                                                <Folder className="size-4 text-neutral-900 dark:text-neutral-100 fill-neutral-900/15 shrink-0" />
+                                                                <Folder className="size-4 text-[var(--ink)] fill-neutral-900/15 shrink-0" />
                                                                 <span className="font-bold text-neutral-900 dark:text-neutral-50 tracking-wide uppercase text-xs sm:text-sm">
                                                                     {row.nama_akun}
                                                                 </span>
-                                                                <span className="text-[11px] font-bold uppercase tracking-wider px-1.5 py-0.5 border border-neutral-300 dark:border-neutral-700 bg-neutral-200/80 dark:bg-neutral-800 text-neutral-800 dark:text-neutral-200 rounded-none">
+                                                                <span className="text-[11px] font-bold uppercase tracking-wider px-1.5 py-0.5 border border-neutral-300 dark:border-neutral-700 bg-neutral-200/80 dark:bg-neutral-800 text-[var(--ink)] rounded-[5px]">
                                                                     Kategori Utama
                                                                 </span>
                                                                 {hasChildren && (
@@ -639,11 +639,11 @@ export default function DaftarAkunIndex() {
                                                         ) : isParent ? (
                                                             <div className="flex items-center gap-2">
                                                                 {isExpanded ? (
-                                                                    <FolderOpen className="size-3.5 text-neutral-700 dark:text-neutral-300 shrink-0" />
+                                                                    <FolderOpen className="size-3.5 text-[var(--ink-2)] shrink-0" />
                                                                 ) : (
-                                                                    <Folder className="size-3.5 text-neutral-600 dark:text-neutral-400 shrink-0" />
+                                                                    <Folder className="size-3.5 text-[var(--ink-2)] shrink-0" />
                                                                 )}
-                                                                <span className="font-semibold text-neutral-800 dark:text-neutral-200">
+                                                                <span className="font-semibold text-[var(--ink)]">
                                                                     {row.nama_akun}
                                                                 </span>
                                                                 {hasChildren && (
@@ -654,8 +654,8 @@ export default function DaftarAkunIndex() {
                                                             </div>
                                                         ) : (
                                                             <div className="flex items-center gap-2">
-                                                                <FileSpreadsheet className="size-3.5 text-neutral-400 dark:text-neutral-500 shrink-0" />
-                                                                <span className="font-normal text-neutral-700 dark:text-neutral-300">
+                                                                <FileSpreadsheet className="size-3.5 text-[var(--ink-3)] shrink-0" />
+                                                                <span className="font-normal text-[var(--ink-2)]">
                                                                     {row.nama_akun}
                                                                 </span>
                                                             </div>
@@ -666,15 +666,15 @@ export default function DaftarAkunIndex() {
                                                 {/* Tipe Akun */}
                                                 <td className="py-2 px-3 text-center whitespace-nowrap">
                                                     {row.level === 1 ? (
-                                                        <span className="inline-block px-2 py-0.5 text-[11px] font-bold border border-neutral-300 bg-neutral-100 text-neutral-800 rounded-none">
+                                                        <span className="inline-block px-2 py-0.5 text-[11px] font-bold border border-neutral-300 bg-neutral-100 text-neutral-800 rounded-[5px]">
                                                             Header
                                                         </span>
                                                     ) : isParent ? (
-                                                        <span className="inline-block px-2 py-0.5 text-[11px] font-medium border border-neutral-200 bg-neutral-50 text-neutral-600 rounded-none">
+                                                        <span className="inline-block px-2 py-0.5 text-[11px] font-medium border border-neutral-200 bg-neutral-50 text-neutral-600 rounded-[5px]">
                                                             Sub-Induk
                                                         </span>
                                                     ) : (
-                                                        <span className="inline-block px-2 py-0.5 text-[11px] font-medium border border-sky-200 bg-sky-50/50 text-sky-700 rounded-none">
+                                                        <span className="inline-block px-2 py-0.5 text-[11px] font-medium border border-sky-200 bg-sky-50/50 text-sky-700 rounded-[5px]">
                                                             Transaksi
                                                         </span>
                                                     )}
@@ -697,7 +697,7 @@ export default function DaftarAkunIndex() {
                                                 <td className="py-2 px-3 text-center whitespace-nowrap">
                                                     <span
                                                         className={cn(
-                                                            'font-mono text-[11px] font-semibold px-2 py-0.5 rounded-none border',
+                                                            'font-mono text-[11px] font-semibold px-2 py-0.5 rounded-[5px] border',
                                                             row.saldo_normal === 'debit'
                                                                 ? 'border-emerald-200 bg-emerald-50/50 text-emerald-700 dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300'
                                                                 : 'border-purple-200 bg-purple-50/50 text-purple-700 dark:border-purple-800 dark:bg-purple-950/40 dark:text-purple-300',
@@ -721,7 +721,7 @@ export default function DaftarAkunIndex() {
                                                                 <Button
                                                                     variant="outline"
                                                                     size="icon"
-                                                                    className="size-7 rounded-none border border-emerald-200 text-emerald-600 bg-emerald-50/30 hover:bg-emerald-100/60 hover:text-emerald-700 p-0 shadow-none"
+                                                                    className="size-7 rounded-[5px] border border-emerald-200 text-emerald-600 bg-emerald-50/30 hover:bg-emerald-100/60 hover:text-emerald-700 p-0 shadow-none"
                                                                     title={`Tambah Sub-Akun di bawah "${row.nama_akun}"`}
                                                                     onClick={() =>
                                                                         navigate(
@@ -738,7 +738,7 @@ export default function DaftarAkunIndex() {
                                                         <Button
                                                             variant="outline"
                                                             size="icon"
-                                                            className="size-7 rounded-none border border-neutral-300 text-neutral-700 bg-white hover:bg-neutral-100 hover:text-black p-0 shadow-none"
+                                                            className="size-7 rounded-[5px] border border-neutral-300 text-neutral-700 bg-white hover:bg-neutral-100 hover:text-black p-0 shadow-none"
                                                             title="Lihat Detail Akun"
                                                             onClick={() =>
                                                                 navigate(`/akuntansi/daftar-akun/${row.id}`)
@@ -752,7 +752,7 @@ export default function DaftarAkunIndex() {
                                                             <Button
                                                                 variant="outline"
                                                                 size="icon"
-                                                                className="size-7 rounded-none border border-blue-200 text-blue-600 bg-blue-50/30 hover:bg-blue-100/60 hover:text-blue-700 p-0 shadow-none"
+                                                                className="size-7 rounded-[5px] border border-blue-200 text-blue-600 bg-blue-50/30 hover:bg-blue-100/60 hover:text-blue-700 p-0 shadow-none"
                                                                 title="Lihat Buku Besar"
                                                                 onClick={() =>
                                                                     navigate(`/akuntansi/buku-besar/${row.id}`)
@@ -767,7 +767,7 @@ export default function DaftarAkunIndex() {
                                                             <Button
                                                                 variant="outline"
                                                                 size="icon"
-                                                                className="size-7 rounded-none border border-neutral-300 text-neutral-700 bg-white hover:bg-neutral-100 hover:text-black p-0 shadow-none"
+                                                                className="size-7 rounded-[5px] border border-neutral-300 text-neutral-700 bg-white hover:bg-neutral-100 hover:text-black p-0 shadow-none"
                                                                 title="Edit Akun"
                                                                 onClick={() =>
                                                                     navigate(
@@ -784,7 +784,7 @@ export default function DaftarAkunIndex() {
                                                             <Button
                                                                 variant="outline"
                                                                 size="icon"
-                                                                className="size-7 rounded-none border border-rose-200 text-rose-600 bg-rose-50/30 hover:bg-rose-100/60 hover:text-rose-700 p-0 shadow-none"
+                                                                className="size-7 rounded-[5px] border border-rose-200 text-rose-600 bg-rose-50/30 hover:bg-rose-100/60 hover:text-rose-700 p-0 shadow-none"
                                                                 title="Hapus Akun"
                                                                 onClick={() =>
                                                                     handleDelete(row.id, row.nama_akun)
@@ -804,14 +804,14 @@ export default function DaftarAkunIndex() {
                     </div>
 
                     {/* Footer Info */}
-                    <div className="px-4 py-2.5 border-t border-neutral-200 dark:border-neutral-800 bg-neutral-50/50 dark:bg-neutral-900/50 text-xs text-neutral-500 flex items-center justify-between">
+                    <div className="px-4 py-2.5 border-t border-[var(--line)] bg-neutral-50/50 dark:bg-neutral-900/50 text-xs text-neutral-500 flex items-center justify-between">
                         <div>
                             Menampilkan{' '}
-                            <span className="font-semibold text-neutral-800 dark:text-neutral-200 font-mono">
+                            <span className="font-semibold text-[var(--ink)] font-mono">
                                 {visibleRows.length.toLocaleString('id-ID')}
                             </span>{' '}
                             dari{' '}
-                            <span className="font-semibold text-neutral-800 dark:text-neutral-200 font-mono">
+                            <span className="font-semibold text-[var(--ink)] font-mono">
                                 {stats.total.toLocaleString('id-ID')}
                             </span>{' '}
                             akun
@@ -829,7 +829,7 @@ export default function DaftarAkunIndex() {
                     description={
                         <span>
                             Apakah Anda yakin ingin menghapus akun{' '}
-                            <strong className="text-neutral-900 dark:text-neutral-100 font-semibold">
+                            <strong className="text-[var(--ink)] font-semibold">
                                 "{deleteTarget?.nama}"
                             </strong>
                             ? Akun yang memiliki sub-akun atau saldo transaksi tidak dapat dihapus.

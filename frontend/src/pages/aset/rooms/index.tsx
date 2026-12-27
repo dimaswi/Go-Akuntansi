@@ -98,15 +98,15 @@ export const AssetRoomsIndex: React.FC = () => {
     return (
         <AppLayout breadcrumbs={breadcrumbs}>
             <div className="w-full max-w-full space-y-4">
-                <div className="w-full border border-neutral-200 dark:border-neutral-800 rounded-none bg-white dark:bg-neutral-950 overflow-hidden shadow-none">
+                <div className="w-full border border-[var(--line)] rounded-[6px] bg-[var(--canvas)] overflow-hidden shadow-none">
                     {/* Header Bar */}
-                    <div className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950">
+                    <div className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--line)] bg-[var(--canvas)]">
                         <div className="flex items-center gap-2.5">
-                            <div className="size-8 bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 flex items-center justify-center font-bold text-sm shrink-0">
+                            <div className="size-8 rounded-[6px] bg-[var(--wa-tint)] text-[var(--wa)] border border-[var(--wa)]/15 flex items-center justify-center font-bold text-sm shrink-0">
                                 <DoorOpen className="size-4" />
                             </div>
                             <div>
-                                <h1 className="text-sm font-bold uppercase tracking-tight text-neutral-900 dark:text-white">
+                                <h1 className="text-sm font-bold uppercase tracking-tight text-[var(--ink)]">
                                     Master Ruangan / Lokasi Aset
                                 </h1>
                                 <p className="text-xs text-neutral-500 font-mono mt-0.5">
@@ -121,7 +121,7 @@ export const AssetRoomsIndex: React.FC = () => {
                                 variant="outline"
                                 size="sm"
                                 onClick={fetchRooms}
-                                className="h-8 rounded-none border border-neutral-200 dark:border-neutral-800 text-xs px-2.5 shadow-none"
+                                className="h-8 rounded-[5px] border border-[var(--line)] text-xs px-2.5 shadow-none"
                                 title="Segarkan Data"
                             >
                                 <RefreshCw className={`size-3.5 ${loading ? 'animate-spin' : ''}`} />
@@ -131,7 +131,7 @@ export const AssetRoomsIndex: React.FC = () => {
                                 <Button
                                     size="sm"
                                     onClick={() => navigate('/rooms/create')}
-                                    className="bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 hover:bg-neutral-800 rounded-none h-8 px-3 text-xs font-semibold gap-1.5 shadow-none"
+                                    className="bg-[var(--wa)] text-white hover:bg-[var(--wa-hover)] rounded-[5px] h-8 px-3 text-xs font-semibold gap-1.5 shadow-none"
                                 >
                                     <Plus className="size-3.5" />
                                     <span>Tambah Ruangan</span>
@@ -143,7 +143,7 @@ export const AssetRoomsIndex: React.FC = () => {
                     {/* Filter Bar */}
                     <form
                         onSubmit={handleSearch}
-                        className="p-3 border-b border-neutral-200 dark:border-neutral-800 bg-neutral-50/40 dark:bg-neutral-900/20 flex flex-wrap items-center gap-2"
+                        className="p-3 border-b border-[var(--line)] bg-[var(--subtle)] flex flex-wrap items-center gap-2"
                     >
                         <div className="relative flex-1 min-w-[220px]">
                             <Search className="size-3.5 text-neutral-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
@@ -151,7 +151,7 @@ export const AssetRoomsIndex: React.FC = () => {
                                 value={search}
                                 onChange={(e) => setSearch(e.target.value)}
                                 placeholder="Cari kode, nama ruangan, gedung, atau lantai..."
-                                className="h-8 pl-8 text-xs rounded-none border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950 shadow-none"
+                                className="h-8 pl-8 text-xs rounded-[5px] border-[var(--line)] bg-[var(--canvas)] shadow-none"
                             />
                         </div>
 
@@ -161,7 +161,7 @@ export const AssetRoomsIndex: React.FC = () => {
                                 onValueChange={(val) => setDepartmentFilter(val || '')}
                                 options={departmentOptions}
                                 placeholder="Semua Unit / Departemen"
-                                className="h-8 text-xs rounded-none"
+                                className="h-8 text-xs rounded-[5px]"
                             />
                         </div>
 
@@ -169,7 +169,7 @@ export const AssetRoomsIndex: React.FC = () => {
                             type="submit"
                             size="sm"
                             variant="outline"
-                            className="h-8 px-3 rounded-none border-neutral-200 dark:border-neutral-800 text-xs font-semibold shadow-none"
+                            className="h-8 px-3 rounded-[5px] border-[var(--line)] text-xs font-semibold shadow-none"
                         >
                             Cari
                         </Button>
@@ -183,7 +183,7 @@ export const AssetRoomsIndex: React.FC = () => {
                                     setSearch('');
                                     setDepartmentFilter('');
                                 }}
-                                className="h-8 px-2.5 rounded-none text-xs text-neutral-500 hover:text-neutral-900 gap-1"
+                                className="h-8 px-2.5 rounded-[5px] text-xs text-neutral-500 hover:text-neutral-900 gap-1"
                             >
                                 <RotateCcw className="size-3" />
                                 <span>Reset</span>
@@ -195,7 +195,7 @@ export const AssetRoomsIndex: React.FC = () => {
                     <div className="overflow-x-auto">
                         <table className="w-full text-left text-xs border-collapse">
                             <thead>
-                                <tr className="border-b border-neutral-200 dark:border-neutral-800 bg-neutral-100/75 dark:bg-neutral-900/75 text-[11px] font-bold text-neutral-700 dark:text-neutral-300 uppercase tracking-wider">
+                                <tr className="border-b border-[var(--line)] bg-neutral-100/75 dark:bg-neutral-900/75 text-[11px] font-bold text-[var(--ink-2)] uppercase tracking-wider">
                                     <th className="py-2.5 px-3">Kode</th>
                                     <th className="py-2.5 px-3">Nama Ruangan</th>
                                     <th className="py-2.5 px-3">Gedung / Lantai</th>
@@ -205,7 +205,7 @@ export const AssetRoomsIndex: React.FC = () => {
                                     <th className="py-2.5 px-3 text-right">Aksi</th>
                                 </tr>
                             </thead>
-                            <tbody className="divide-y divide-neutral-100 dark:divide-neutral-900">
+                            <tbody className="divide-y divide-[var(--line)]">
                                 {loading ? (
                                     <tr>
                                         <td colSpan={7} className="py-10 text-center text-neutral-500 font-mono">
@@ -225,11 +225,11 @@ export const AssetRoomsIndex: React.FC = () => {
                                             key={room.id}
                                             className="hover:bg-neutral-50/70 dark:hover:bg-neutral-900/50 transition-colors"
                                         >
-                                            <td className="py-2.5 px-3 font-mono font-bold text-neutral-900 dark:text-white whitespace-nowrap">
+                                            <td className="py-2.5 px-3 font-mono font-bold text-[var(--ink)] whitespace-nowrap">
                                                 {room.code}
                                             </td>
                                             <td className="py-2.5 px-3">
-                                                <div className="font-semibold text-neutral-900 dark:text-white">
+                                                <div className="font-semibold text-[var(--ink)]">
                                                     {room.name}
                                                 </div>
                                                 {room.description && (
@@ -238,10 +238,10 @@ export const AssetRoomsIndex: React.FC = () => {
                                                     </div>
                                                 )}
                                             </td>
-                                            <td className="py-2.5 px-3 text-neutral-700 dark:text-neutral-300 font-mono">
+                                            <td className="py-2.5 px-3 text-[var(--ink-2)] font-mono">
                                                 {[room.building, room.floor].filter(Boolean).join(' • ') || '-'}
                                             </td>
-                                            <td className="py-2.5 px-3 text-neutral-700 dark:text-neutral-300">
+                                            <td className="py-2.5 px-3 text-[var(--ink-2)]">
                                                 {room.department?.name || '-'}
                                             </td>
                                             <td className="py-2.5 px-3 text-center font-mono font-bold">
@@ -257,7 +257,7 @@ export const AssetRoomsIndex: React.FC = () => {
                                                             variant="outline"
                                                             size="icon"
                                                             onClick={() => navigate(`/rooms/${room.id}`)}
-                                                            className="size-7 rounded-none border border-neutral-200 dark:border-neutral-800 p-0 shadow-none"
+                                                            className="size-7 rounded-[5px] border border-[var(--line)] p-0 shadow-none"
                                                             title="Lihat Detail"
                                                         >
                                                             <Eye className="size-3.5" />
@@ -268,7 +268,7 @@ export const AssetRoomsIndex: React.FC = () => {
                                                             variant="outline"
                                                             size="icon"
                                                             onClick={() => navigate(`/rooms/${room.id}/edit`)}
-                                                            className="size-7 rounded-none border border-neutral-200 dark:border-neutral-800 p-0 shadow-none"
+                                                            className="size-7 rounded-[5px] border border-[var(--line)] p-0 shadow-none"
                                                             title="Edit Ruangan"
                                                         >
                                                             <Edit3 className="size-3.5" />
@@ -279,7 +279,7 @@ export const AssetRoomsIndex: React.FC = () => {
                                                             variant="outline"
                                                             size="icon"
                                                             onClick={() => setDeleteId(room.id)}
-                                                            className="size-7 rounded-none border border-rose-200 text-rose-600 hover:bg-rose-50 hover:text-rose-700 p-0 shadow-none"
+                                                            className="size-7 rounded-[5px] border border-rose-200 text-rose-600 hover:bg-rose-50 hover:text-rose-700 p-0 shadow-none"
                                                             title="Hapus Ruangan"
                                                         >
                                                             <Trash2 className="size-3.5" />

@@ -77,7 +77,7 @@ export default function DaftarAkunShow() {
     if (loading || !account) {
         return (
             <AppLayout breadcrumbs={breadcrumbs}>
-                <div className="w-full border border-neutral-200 dark:border-neutral-800 rounded-none bg-white dark:bg-neutral-950 p-12 text-center text-sm text-neutral-500 font-mono shadow-none">
+                <div className="w-full border border-[var(--line)] rounded-[6px] bg-[var(--canvas)] p-12 text-center text-sm text-neutral-500 font-mono shadow-none">
                     <RefreshCw className="size-5 animate-spin mx-auto mb-2 text-neutral-400" />
                     Memuat data detail akun...
                 </div>
@@ -91,27 +91,27 @@ export default function DaftarAkunShow() {
         <AppLayout breadcrumbs={breadcrumbs}>
             <div className="w-full max-w-full space-y-4">
                 {/* ─── Satu Kontainer Card Utuh (Single Unified Card Container) ──── */}
-                <div className="w-full border border-neutral-200 dark:border-neutral-800 rounded-none bg-white dark:bg-neutral-950 overflow-hidden shadow-none">
+                <div className="w-full border border-[var(--line)] rounded-[6px] bg-[var(--canvas)] overflow-hidden shadow-none">
                     {/* 1. Header Bar: Title on Left, Action Buttons on Right */}
-                    <div className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950">
+                    <div className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--line)] bg-[var(--canvas)]">
                         <div className="flex items-center gap-3">
                             <Button
                                 type="button"
                                 variant="outline"
                                 size="sm"
                                 onClick={() => navigate('/akuntansi/daftar-akun')}
-                                className="h-8 w-8 p-0 rounded-none border border-neutral-200 dark:border-neutral-800 shadow-none text-neutral-700 dark:text-neutral-300"
+                                className="h-8 w-8 p-0 rounded-[5px] border border-[var(--line)] shadow-none text-[var(--ink-2)]"
                                 title="Kembali"
                             >
                                 <ArrowLeft className="size-4" />
                             </Button>
 
                             <div className="flex items-center gap-2.5">
-                                <div className="size-8 bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 flex items-center justify-center font-bold text-sm shrink-0">
+                                <div className="size-8 rounded-[6px] bg-[var(--wa-tint)] text-[var(--wa)] border border-[var(--wa)]/15 flex items-center justify-center font-bold text-sm shrink-0">
                                     <FolderTree className="size-4" />
                                 </div>
                                 <div>
-                                    <h1 className="text-sm font-bold uppercase tracking-tight text-neutral-900 dark:text-white">
+                                    <h1 className="text-sm font-bold uppercase tracking-tight text-[var(--ink)]">
                                         Detail Akun: {account.kode_akun}
                                     </h1>
                                     <p className="text-[11px] text-neutral-500 font-mono flex items-center gap-1.5">
@@ -131,7 +131,7 @@ export default function DaftarAkunShow() {
                                     variant="outline"
                                     size="sm"
                                     onClick={() => navigate(`/akuntansi/buku-besar/${account.id}`)}
-                                    className="h-8 rounded-none border border-neutral-200 dark:border-neutral-800 text-xs px-2.5 font-semibold gap-1.5 shadow-none"
+                                    className="h-8 rounded-[5px] border border-[var(--line)] text-xs px-2.5 font-semibold gap-1.5 shadow-none"
                                 >
                                     <BookOpen className="size-3.5" />
                                     <span>Buku Besar</span>
@@ -141,7 +141,7 @@ export default function DaftarAkunShow() {
                             <Can permission="akuntansi.daftar-akun.edit">
                                 <Button
                                     size="sm"
-                                    className="bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 hover:bg-neutral-800 rounded-none h-8 px-3 text-xs font-semibold gap-1.5 shadow-none"
+                                    className="bg-[var(--wa)] text-white hover:bg-[var(--wa-hover)] rounded-[5px] h-8 px-3 text-xs font-semibold gap-1.5 shadow-none"
                                     onClick={() => navigate(`/akuntansi/daftar-akun/${account.id}/edit`)}
                                 >
                                     <Edit3 className="size-3.5" />
@@ -152,12 +152,12 @@ export default function DaftarAkunShow() {
                     </div>
 
                     {/* 2. KPI Metrics Strip */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-b border-neutral-200 dark:border-neutral-800 divide-y sm:divide-y-0 sm:divide-x divide-neutral-200 dark:divide-neutral-800 bg-white dark:bg-neutral-950">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-b border-[var(--line)] divide-y sm:divide-y-0 sm:divide-x divide-[var(--line)] bg-[var(--canvas)]">
                         <div className="p-3.5">
-                            <span className="text-[11px] uppercase font-semibold text-neutral-500 dark:text-neutral-400 tracking-wider block">
+                            <span className="text-[11px] uppercase font-semibold text-[var(--ink-3)] tracking-wider block">
                                 Saldo Berjalan
                             </span>
-                            <div className="text-base font-bold font-mono text-neutral-900 dark:text-white mt-1">
+                            <div className="text-base font-bold font-mono text-[var(--ink)] mt-1">
                                 {formatRupiah(saldoNum)}
                             </div>
                             <div className="text-[11px] text-neutral-500 font-mono mt-0.5">
@@ -166,10 +166,10 @@ export default function DaftarAkunShow() {
                         </div>
 
                         <div className="p-3.5">
-                            <span className="text-[11px] uppercase font-semibold text-neutral-500 dark:text-neutral-400 tracking-wider block">
+                            <span className="text-[11px] uppercase font-semibold text-[var(--ink-3)] tracking-wider block">
                                 Kategori Akun
                             </span>
-                            <div className="text-base font-bold text-neutral-900 dark:text-white mt-1 capitalize">
+                            <div className="text-base font-bold text-[var(--ink)] mt-1 capitalize">
                                 {account.jenis_akun}
                             </div>
                             <div className="text-[11px] text-neutral-500 font-mono mt-0.5">
@@ -178,10 +178,10 @@ export default function DaftarAkunShow() {
                         </div>
 
                         <div className="p-3.5">
-                            <span className="text-[11px] uppercase font-semibold text-neutral-500 dark:text-neutral-400 tracking-wider block">
+                            <span className="text-[11px] uppercase font-semibold text-[var(--ink-3)] tracking-wider block">
                                 Tingkat Hierarki
                             </span>
-                            <div className="text-base font-bold font-mono text-neutral-900 dark:text-white mt-1">
+                            <div className="text-base font-bold font-mono text-[var(--ink)] mt-1">
                                 Level {account.level}
                             </div>
                             <div className="text-[11px] text-neutral-500 font-mono mt-0.5">
@@ -190,17 +190,17 @@ export default function DaftarAkunShow() {
                         </div>
 
                         <div className="p-3.5">
-                            <span className="text-[11px] uppercase font-semibold text-neutral-500 dark:text-neutral-400 tracking-wider block">
+                            <span className="text-[11px] uppercase font-semibold text-[var(--ink-3)] tracking-wider block">
                                 Status Operasional
                             </span>
                             <div className="flex items-center gap-2 mt-1">
                                 {account.is_aktif ? (
-                                    <Badge variant="outline" className="rounded-none bg-emerald-50 text-emerald-700 border-emerald-300 font-mono text-xs">
+                                    <Badge variant="outline" className="rounded-[5px] bg-emerald-50 text-emerald-700 border-emerald-300 font-mono text-xs">
                                         <CheckCircle2 className="size-3 mr-1" />
                                         Aktif
                                     </Badge>
                                 ) : (
-                                    <Badge variant="outline" className="rounded-none bg-rose-50 text-rose-700 border-rose-300 font-mono text-xs">
+                                    <Badge variant="outline" className="rounded-[5px] bg-rose-50 text-rose-700 border-rose-300 font-mono text-xs">
                                         <XCircle className="size-3 mr-1" />
                                         Nonaktif
                                     </Badge>
@@ -213,17 +213,17 @@ export default function DaftarAkunShow() {
                     </div>
 
                     {/* 3. Detail Specifications */}
-                    <div className="p-6 space-y-6 bg-white dark:bg-neutral-950">
+                    <div className="p-6 space-y-6 bg-[var(--canvas)]">
                         <div>
-                            <h2 className="text-xs font-bold uppercase tracking-wider text-neutral-500 dark:text-neutral-400 mb-3">
+                            <h2 className="text-xs font-bold uppercase tracking-wider text-[var(--ink-3)] mb-3">
                                 Parameter Bagan Akun
                             </h2>
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 border border-neutral-200 dark:border-neutral-800 p-4 bg-neutral-50/50 dark:bg-neutral-900/40 rounded-none">
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 border border-[var(--line)] p-4 bg-neutral-50/50 dark:bg-neutral-900/40 rounded-[5px]">
                                 <div>
                                     <label className="text-[11px] font-semibold text-neutral-500 uppercase tracking-wider block">
                                         Kode Akun
                                     </label>
-                                    <div className="text-sm font-bold font-mono text-neutral-900 dark:text-neutral-100 mt-0.5">
+                                    <div className="text-sm font-bold font-mono text-[var(--ink)] mt-0.5">
                                         {account.kode_akun}
                                     </div>
                                 </div>
@@ -232,7 +232,7 @@ export default function DaftarAkunShow() {
                                     <label className="text-[11px] font-semibold text-neutral-500 uppercase tracking-wider block">
                                         Nama Akun
                                     </label>
-                                    <div className="text-sm font-semibold text-neutral-900 dark:text-neutral-100 mt-0.5">
+                                    <div className="text-sm font-semibold text-[var(--ink)] mt-0.5">
                                         {account.nama_akun}
                                     </div>
                                 </div>
@@ -241,7 +241,7 @@ export default function DaftarAkunShow() {
                                     <label className="text-[11px] font-semibold text-neutral-500 uppercase tracking-wider block">
                                         Jenis / Klasifikasi
                                     </label>
-                                    <div className="text-sm font-medium text-neutral-900 dark:text-neutral-100 mt-0.5 capitalize">
+                                    <div className="text-sm font-medium text-[var(--ink)] mt-0.5 capitalize">
                                         {account.jenis_akun} {account.sub_jenis ? `(${account.sub_jenis})` : ''}
                                     </div>
                                 </div>
@@ -250,7 +250,7 @@ export default function DaftarAkunShow() {
                                     <label className="text-[11px] font-semibold text-neutral-500 uppercase tracking-wider block">
                                         Saldo Normal
                                     </label>
-                                    <div className="text-sm font-mono font-semibold text-neutral-900 dark:text-neutral-100 mt-0.5 uppercase">
+                                    <div className="text-sm font-mono font-semibold text-[var(--ink)] mt-0.5 uppercase">
                                         {account.saldo_normal}
                                     </div>
                                 </div>
@@ -259,11 +259,11 @@ export default function DaftarAkunShow() {
                                     <label className="text-[11px] font-semibold text-neutral-500 uppercase tracking-wider block">
                                         Akun Induk (Parent)
                                     </label>
-                                    <div className="text-sm font-medium text-neutral-900 dark:text-neutral-100 mt-0.5">
+                                    <div className="text-sm font-medium text-[var(--ink)] mt-0.5">
                                         {account.induk_akun ? (
                                             <Link
                                                 to={`/akuntansi/daftar-akun/${account.induk_akun.id}`}
-                                                className="text-neutral-900 dark:text-neutral-100 hover:underline font-mono"
+                                                className="text-[var(--ink)] hover:underline font-mono"
                                             >
                                                 {account.induk_akun.kode_akun} - {account.induk_akun.nama_akun}
                                             </Link>
@@ -277,7 +277,7 @@ export default function DaftarAkunShow() {
                                     <label className="text-[11px] font-semibold text-neutral-500 uppercase tracking-wider block">
                                         Keterangan / Catatan
                                     </label>
-                                    <div className="text-sm text-neutral-700 dark:text-neutral-300 mt-0.5">
+                                    <div className="text-sm text-[var(--ink-2)] mt-0.5">
                                         {account.keterangan || '-'}
                                     </div>
                                 </div>
@@ -286,12 +286,12 @@ export default function DaftarAkunShow() {
                     </div>
 
                     {/* 4. Footer Actions */}
-                    <div className="px-6 py-3.5 bg-neutral-50/70 dark:bg-neutral-900/40 border-t border-neutral-200 dark:border-neutral-800 flex items-center justify-between">
+                    <div className="px-6 py-3.5 bg-neutral-50/70 dark:bg-neutral-900/40 border-t border-[var(--line)] flex items-center justify-between">
                         <Button
                             type="button"
                             variant="outline"
                             onClick={() => navigate('/akuntansi/daftar-akun')}
-                            className="h-8 rounded-none border border-neutral-200 dark:border-neutral-800 text-xs px-3 shadow-none"
+                            className="h-8 rounded-[5px] border border-[var(--line)] text-xs px-3 shadow-none"
                         >
                             <ArrowLeft className="size-3.5 mr-1.5" />
                             Kembali ke Daftar Akun
@@ -303,7 +303,7 @@ export default function DaftarAkunShow() {
                                     type="button"
                                     variant="outline"
                                     onClick={() => navigate(`/akuntansi/buku-besar/${account.id}`)}
-                                    className="h-8 rounded-none border border-neutral-200 dark:border-neutral-800 text-xs font-semibold px-3 shadow-none"
+                                    className="h-8 rounded-[5px] border border-[var(--line)] text-xs font-semibold px-3 shadow-none"
                                 >
                                     <BookOpen className="size-3.5 mr-1.5" />
                                     Buku Besar
@@ -314,7 +314,7 @@ export default function DaftarAkunShow() {
                                 <Button
                                     type="button"
                                     onClick={() => navigate(`/akuntansi/daftar-akun/${account.id}/edit`)}
-                                    className="h-8 rounded-none bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 hover:bg-neutral-800 text-xs font-semibold px-3 shadow-none"
+                                    className="h-8 rounded-[5px] bg-[var(--wa)] text-white hover:bg-[var(--wa-hover)] text-xs font-semibold px-3 shadow-none"
                                 >
                                     <Edit3 className="size-3.5 mr-1.5" />
                                     Edit Akun

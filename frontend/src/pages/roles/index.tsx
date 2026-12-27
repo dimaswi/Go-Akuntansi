@@ -95,10 +95,10 @@ export default function RoleIndexPage() {
             className: 'min-w-[240px]',
             render: (row) => (
                 <div>
-                    <div className="font-semibold text-neutral-900 dark:text-neutral-100 text-sm flex items-center gap-2">
+                    <div className="font-semibold text-[var(--ink)] text-sm flex items-center gap-2">
                         {row.display_name || row.name}
                         {row.name === 'administrator' && (
-                            <span className="text-[11px] uppercase font-bold tracking-wider px-1.5 py-0.5 bg-neutral-900 text-white rounded-none">
+                            <span className="text-[11px] uppercase font-bold tracking-wider px-1.5 py-0.5 bg-neutral-900 text-white rounded-[5px]">
                                 Superadmin
                             </span>
                         )}
@@ -112,7 +112,7 @@ export default function RoleIndexPage() {
         {
             key: 'description',
             label: 'Deskripsi',
-            className: 'min-w-[280px] text-sm text-neutral-600 dark:text-neutral-400',
+            className: 'min-w-[280px] text-sm text-[var(--ink-2)]',
             render: (row) => row.description || <span className="text-neutral-400 italic">Tidak ada deskripsi</span>,
         },
         {
@@ -122,14 +122,14 @@ export default function RoleIndexPage() {
             render: (row) => {
                 if (row.name === 'administrator') {
                     return (
-                        <span className="inline-block px-2.5 py-0.5 rounded-none text-xs font-semibold border border-emerald-400 text-emerald-600 bg-emerald-50/30">
+                        <span className="inline-block px-2.5 py-0.5 rounded-[5px] text-xs font-semibold border border-emerald-400 text-emerald-600 bg-emerald-50/30">
                             Akses Penuh (Bypass)
                         </span>
                     );
                 }
                 const count = row.permissions ? row.permissions.length : 0;
                 return (
-                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-none text-xs font-medium border border-neutral-300 dark:border-neutral-700 bg-neutral-50 dark:bg-neutral-900 text-neutral-700 dark:text-neutral-300">
+                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-[5px] text-xs font-medium border border-neutral-300 dark:border-neutral-700 bg-neutral-50 dark:bg-neutral-900 text-[var(--ink-2)]">
                         <KeyRound className="size-3 text-neutral-500" />
                         {count} Hak Akses
                     </span>
@@ -148,7 +148,7 @@ export default function RoleIndexPage() {
                         <Button
                             variant="outline"
                             size="icon"
-                            className="size-8 rounded-none border border-blue-200 text-blue-500 bg-blue-50/20 hover:bg-blue-100/50 hover:text-blue-600 p-0 shadow-none"
+                            className="size-8 rounded-[5px] border border-blue-200 text-blue-500 bg-blue-50/20 hover:bg-blue-100/50 hover:text-blue-600 p-0 shadow-none"
                             title="Lihat Detail Role"
                             onClick={() => navigate(`/roles/${row.id}`)}
                         >
@@ -161,7 +161,7 @@ export default function RoleIndexPage() {
                         <Button
                             variant="outline"
                             size="icon"
-                            className="size-8 rounded-none border border-amber-200 text-amber-600 bg-amber-50/20 hover:bg-amber-100/50 hover:text-amber-700 p-0 shadow-none"
+                            className="size-8 rounded-[5px] border border-amber-200 text-amber-600 bg-amber-50/20 hover:bg-amber-100/50 hover:text-amber-700 p-0 shadow-none"
                             title="Edit Role & Permissions"
                             onClick={() => navigate(`/roles/${row.id}/edit`)}
                         >
@@ -175,7 +175,7 @@ export default function RoleIndexPage() {
                             <Button
                                 variant="outline"
                                 size="icon"
-                                className="size-8 rounded-none border border-rose-200 text-rose-500 bg-rose-50/20 hover:bg-rose-100/50 hover:text-rose-600 p-0 shadow-none"
+                                className="size-8 rounded-[5px] border border-rose-200 text-rose-500 bg-rose-50/20 hover:bg-rose-100/50 hover:text-rose-600 p-0 shadow-none"
                                 title="Hapus Role"
                                 onClick={() => handleDelete(row.id, row.name)}
                             >
@@ -192,7 +192,7 @@ export default function RoleIndexPage() {
         <Can permission={['role.create', 'roles.create']}>
             <Button
                 size="sm"
-                className="bg-black text-white hover:bg-neutral-800 rounded-none h-9 px-3.5 text-xs sm:text-sm font-semibold gap-1.5 shadow-none"
+                className="bg-black text-white hover:bg-neutral-800 rounded-[5px] h-9 px-3.5 text-xs sm:text-sm font-semibold gap-1.5 shadow-none"
                 onClick={() => navigate('/roles/create')}
             >
                 <Plus className="size-4" />
@@ -220,7 +220,7 @@ export default function RoleIndexPage() {
                         setPage(1);
                     }}
                     rowKey={(row) => row.id}
-                    cardIcon={<Shield className="h-5 w-5 text-neutral-800 dark:text-neutral-200" />}
+                    cardIcon={<Shield className="h-5 w-5 text-[var(--ink)]" />}
                     cardTitle="Daftar Role / Peran Pengguna"
                     searchPlaceholder="Cari nama role atau deskripsi..."
                     headerActions={headerActions}
@@ -235,7 +235,7 @@ export default function RoleIndexPage() {
                     description={
                         <span>
                             Apakah Anda yakin ingin menghapus role{' '}
-                            <strong className="text-neutral-900 dark:text-neutral-100 font-semibold">
+                            <strong className="text-[var(--ink)] font-semibold">
                                 "{deleteTarget?.name}"
                             </strong>
                             ? Pengguna yang menggunakan role ini mungkin akan kehilangan hak akses terkait.

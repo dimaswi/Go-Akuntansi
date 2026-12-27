@@ -95,16 +95,16 @@ export const InventoryReportsIndex: React.FC = () => {
     return (
         <AppLayout>
             <div className="w-full max-w-full space-y-4">
-                <div className="w-full border border-neutral-200 dark:border-neutral-800 rounded-none bg-white dark:bg-neutral-950 overflow-hidden shadow-none">
+                <div className="w-full border border-[var(--line)] rounded-[6px] bg-[var(--canvas)] overflow-hidden shadow-none">
 
                     {/* 1. Header Bar */}
-                    <div className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950">
+                    <div className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--line)] bg-[var(--canvas)]">
                         <div className="flex items-center gap-2.5">
-                            <div className="size-8 bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 flex items-center justify-center font-bold text-sm shrink-0">
+                            <div className="size-8 rounded-[6px] bg-[var(--wa-tint)] text-[var(--wa)] border border-[var(--wa)]/15 flex items-center justify-center font-bold text-sm shrink-0">
                                 <FileBarChart className="size-4" />
                             </div>
                             <div>
-                                <h1 className="text-sm font-bold uppercase tracking-tight text-neutral-900 dark:text-white">
+                                <h1 className="text-sm font-bold uppercase tracking-tight text-[var(--ink)]">
                                     Laporan Posisi & Nilai Aset Persediaan
                                 </h1>
                                 <p className="text-xs text-neutral-500 font-mono flex items-center gap-1.5 mt-0.5">
@@ -129,7 +129,7 @@ export const InventoryReportsIndex: React.FC = () => {
                                         setSelectedDept('');
                                         setPage(1);
                                     }}
-                                    className="h-8 text-xs text-neutral-500 hover:text-neutral-900 dark:hover:text-neutral-100 gap-1 px-2.5 rounded-none"
+                                    className="h-8 text-xs text-neutral-500 hover:text-neutral-900 dark:hover:text-neutral-100 gap-1 px-2.5 rounded-[5px]"
                                 >
                                     <RotateCcw className="size-3.5" />
                                     <span>Reset Filter</span>
@@ -142,7 +142,7 @@ export const InventoryReportsIndex: React.FC = () => {
                                 size="sm"
                                 onClick={fetchSummary}
                                 disabled={loading}
-                                className="h-8 rounded-none border border-neutral-200 dark:border-neutral-800 text-xs px-2.5 shadow-none"
+                                className="h-8 rounded-[5px] border border-[var(--line)] text-xs px-2.5 shadow-none"
                                 title="Segarkan Data"
                             >
                                 <RefreshCw className={cn('size-3.5', loading && 'animate-spin')} />
@@ -152,7 +152,7 @@ export const InventoryReportsIndex: React.FC = () => {
                                 <Button
                                     size="sm"
                                     onClick={handlePrint}
-                                    className="bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 hover:bg-neutral-800 rounded-none h-8 px-3 text-xs font-semibold gap-1.5 shadow-none"
+                                    className="bg-[var(--wa)] text-white hover:bg-[var(--wa-hover)] rounded-[5px] h-8 px-3 text-xs font-semibold gap-1.5 shadow-none"
                                 >
                                     <Printer className="size-3.5" />
                                     <span>Cetak Laporan</span>
@@ -162,10 +162,10 @@ export const InventoryReportsIndex: React.FC = () => {
                     </div>
 
                     {/* 2. Shaded Filter Strip */}
-                    <div className="border-b border-neutral-200 dark:border-neutral-800 bg-neutral-50/70 dark:bg-neutral-900/40 px-4 py-2.5">
+                    <div className="border-b border-[var(--line)] bg-neutral-50/70 dark:bg-neutral-900/40 px-4 py-2.5">
                         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                             <div>
-                                <label className="text-[11px] font-semibold text-neutral-600 dark:text-neutral-400 uppercase tracking-wider block mb-1">
+                                <label className="text-[11px] font-semibold text-[var(--ink-2)] uppercase tracking-wider block mb-1">
                                     Cari Kode SKU / Nama Barang
                                 </label>
                                 <div className="relative">
@@ -177,13 +177,13 @@ export const InventoryReportsIndex: React.FC = () => {
                                             setSearch(e.target.value);
                                             setPage(1);
                                         }}
-                                        className="h-8 pl-8 text-xs rounded-none border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-none"
+                                        className="h-8 pl-8 text-xs rounded-[5px] border-[var(--line)] bg-[var(--canvas)] shadow-none"
                                     />
                                 </div>
                             </div>
 
                             <div>
-                                <label className="text-[11px] font-semibold text-neutral-600 dark:text-neutral-400 uppercase tracking-wider block mb-1">
+                                <label className="text-[11px] font-semibold text-[var(--ink-2)] uppercase tracking-wider block mb-1">
                                     Lokasi Gudang / Departemen
                                 </label>
                                 <NativeSearchableSelect
@@ -192,7 +192,7 @@ export const InventoryReportsIndex: React.FC = () => {
                                         setSelectedDept(e.target.value);
                                         setPage(1);
                                     }}
-                                    className="h-8 w-full border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 px-2.5 text-xs text-neutral-900 dark:text-neutral-100 rounded-none shadow-none outline-none cursor-pointer font-medium"
+                                    className="h-8 w-full border border-[var(--line)] bg-[var(--canvas)] px-2.5 text-xs text-[var(--ink)] rounded-[5px] shadow-none outline-none cursor-pointer font-medium"
                                 >
                                     <option value="">Semua Lokasi / Gudang</option>
                                     <option value="0">Gudang Pusat Farmasi Saja</option>
@@ -210,7 +210,7 @@ export const InventoryReportsIndex: React.FC = () => {
                     <div className="overflow-x-auto">
                         <table className="w-full text-left text-xs border-collapse">
                             <thead>
-                                <tr className="border-b border-neutral-200 dark:border-neutral-800 bg-neutral-100/75 dark:bg-neutral-900/75 text-xs font-bold text-neutral-700 dark:text-neutral-300 uppercase tracking-wider">
+                                <tr className="border-b border-[var(--line)] bg-neutral-100/75 dark:bg-neutral-900/75 text-xs font-bold text-[var(--ink-2)] uppercase tracking-wider">
                                     <th className="py-2.5 px-3 w-12 text-center whitespace-nowrap">No</th>
                                     <th className="py-2.5 px-3 w-36 whitespace-nowrap">Kode SKU</th>
                                     <th className="py-2.5 px-3">Nama Barang</th>
@@ -222,7 +222,7 @@ export const InventoryReportsIndex: React.FC = () => {
                                     <th className="py-2.5 px-3 text-right w-20 whitespace-nowrap">Aksi</th>
                                 </tr>
                             </thead>
-                            <tbody className={cn("divide-y divide-neutral-100 dark:divide-neutral-900 transition-opacity duration-150", loading && "opacity-50 pointer-events-none")}>
+                            <tbody className={cn("divide-y divide-[var(--line)] transition-opacity duration-150", loading && "opacity-50 pointer-events-none")}>
                                 {loading && stocks.length === 0 ? (
                                     <tr>
                                         <td colSpan={9} className="py-12 text-center text-neutral-500 text-xs font-mono">
@@ -241,23 +241,23 @@ export const InventoryReportsIndex: React.FC = () => {
                                                 {(page - 1) * perPage + idx + 1}
                                             </td>
                                             <td className="py-2 px-3 whitespace-nowrap">
-                                                <span className="font-mono text-xs font-bold px-2 py-0.5 bg-neutral-100 text-neutral-800 dark:bg-neutral-800 dark:text-neutral-200 border border-neutral-300 dark:border-neutral-700 rounded-none inline-block">
+                                                <span className="font-mono text-xs font-bold px-2 py-0.5 bg-neutral-100 text-neutral-800 dark:bg-neutral-800 dark:text-neutral-200 border border-neutral-300 dark:border-neutral-700 rounded-[5px] inline-block">
                                                     {s.item?.code || '-'}
                                                 </span>
                                             </td>
-                                            <td className="py-2 px-3 font-semibold text-neutral-900 dark:text-neutral-100">
+                                            <td className="py-2 px-3 font-semibold text-[var(--ink)]">
                                                 {s.item?.name}
                                             </td>
-                                            <td className="py-2 px-3 text-neutral-600 dark:text-neutral-400">
+                                            <td className="py-2 px-3 text-[var(--ink-2)]">
                                                 {s.item?.category?.name || '-'}
                                             </td>
-                                            <td className="py-2 px-3 text-neutral-700 dark:text-neutral-300 font-medium">
+                                            <td className="py-2 px-3 text-[var(--ink-2)] font-medium">
                                                 {s.department?.name || 'Gudang Pusat Farmasi'}
                                             </td>
-                                            <td className="py-2 px-3 text-right font-mono font-bold text-neutral-900 dark:text-neutral-100 tabular-nums whitespace-nowrap">
+                                            <td className="py-2 px-3 text-right font-mono font-bold text-[var(--ink)] tabular-nums whitespace-nowrap">
                                                 {Number(s.quantity_on_hand).toLocaleString('id-ID')} {s.item?.unit_of_measure}
                                             </td>
-                                            <td className="py-2 px-3 text-right font-mono text-neutral-700 dark:text-neutral-300 tabular-nums whitespace-nowrap">
+                                            <td className="py-2 px-3 text-right font-mono text-[var(--ink-2)] tabular-nums whitespace-nowrap">
                                                 {formatCurrency(s.last_unit_cost || s.item?.standard_cost)}
                                             </td>
                                             <td className="py-2 px-3 text-right font-mono font-bold text-emerald-700 dark:text-emerald-400 tabular-nums whitespace-nowrap">
@@ -273,7 +273,7 @@ export const InventoryReportsIndex: React.FC = () => {
                                                             variant="outline"
                                                             size="icon"
                                                             onClick={() => navigate(`/inventory/items/${s.item_id}`)}
-                                                            className="size-7 rounded-none border border-blue-200 text-blue-500 bg-blue-50/20 hover:bg-blue-100/50 hover:text-blue-600 p-0 shadow-none"
+                                                            className="size-7 rounded-[5px] border border-blue-200 text-blue-500 bg-blue-50/20 hover:bg-blue-100/50 hover:text-blue-600 p-0 shadow-none"
                                                             title="Lihat Detail Barang"
                                                         >
                                                             <Eye className="size-3.5" />
@@ -291,12 +291,12 @@ export const InventoryReportsIndex: React.FC = () => {
                                     </tr>
                                 )}
                             </tbody>
-                            <tfoot className="bg-neutral-50/80 dark:bg-neutral-900/80 font-bold border-t border-neutral-200 dark:border-neutral-800 text-xs">
+                            <tfoot className="bg-neutral-50/80 dark:bg-neutral-900/80 font-bold border-t border-[var(--line)] text-xs">
                                 <tr>
-                                    <td colSpan={5} className="py-2.5 px-3 text-neutral-700 dark:text-neutral-300 uppercase tracking-wider">
+                                    <td colSpan={5} className="py-2.5 px-3 text-[var(--ink-2)] uppercase tracking-wider">
                                         Total Keseluruhan
                                     </td>
-                                    <td className="py-2.5 px-3 text-right font-mono text-neutral-900 dark:text-neutral-100 tabular-nums">
+                                    <td className="py-2.5 px-3 text-right font-mono text-[var(--ink)] tabular-nums">
                                         {totalQty.toLocaleString('id-ID')} Unit
                                     </td>
                                     <td></td>
@@ -310,7 +310,7 @@ export const InventoryReportsIndex: React.FC = () => {
                     </div>
 
                     {/* 5. Pagination Footer Bar */}
-                    <div className="p-3 border-t border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-neutral-600 dark:text-neutral-400">
+                    <div className="p-3 border-t border-[var(--line)] bg-[var(--canvas)] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-[var(--ink-2)]">
                         <div className="flex items-center gap-2">
                             <span>Baris per halaman:</span>
                             <NativeSearchableSelect
@@ -319,7 +319,7 @@ export const InventoryReportsIndex: React.FC = () => {
                                     setPerPage(Number(e.target.value));
                                     setPage(1);
                                 }}
-                                className="h-7 border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 px-2 text-xs rounded-none shadow-none cursor-pointer"
+                                className="h-7 border border-[var(--line)] bg-[var(--canvas)] px-2 text-xs rounded-[5px] shadow-none cursor-pointer"
                             >
                                 <option value={10}>10</option>
                                 <option value={20}>20</option>
@@ -339,7 +339,7 @@ export const InventoryReportsIndex: React.FC = () => {
                                 size="sm"
                                 onClick={() => setPage(1)}
                                 disabled={page <= 1}
-                                className="h-7 w-7 p-0 rounded-none border-neutral-200 dark:border-neutral-800 shadow-none disabled:opacity-40"
+                                className="h-7 w-7 p-0 rounded-[5px] border-[var(--line)] shadow-none disabled:opacity-40"
                             >
                                 <ChevronsLeft className="size-3.5" />
                             </Button>
@@ -349,11 +349,11 @@ export const InventoryReportsIndex: React.FC = () => {
                                 size="sm"
                                 onClick={() => setPage((p) => Math.max(1, p - 1))}
                                 disabled={page <= 1}
-                                className="h-7 w-7 p-0 rounded-none border-neutral-200 dark:border-neutral-800 shadow-none disabled:opacity-40"
+                                className="h-7 w-7 p-0 rounded-[5px] border-[var(--line)] shadow-none disabled:opacity-40"
                             >
                                 <ChevronLeft className="size-3.5" />
                             </Button>
-                            <span className="px-2 text-xs font-semibold text-neutral-900 dark:text-neutral-100">
+                            <span className="px-2 text-xs font-semibold text-[var(--ink)]">
                                 Hal {page} dari {totalPages}
                             </span>
                             <Button
@@ -362,7 +362,7 @@ export const InventoryReportsIndex: React.FC = () => {
                                 size="sm"
                                 onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
                                 disabled={page >= totalPages}
-                                className="h-7 w-7 p-0 rounded-none border-neutral-200 dark:border-neutral-800 shadow-none disabled:opacity-40"
+                                className="h-7 w-7 p-0 rounded-[5px] border-[var(--line)] shadow-none disabled:opacity-40"
                             >
                                 <ChevronRight className="size-3.5" />
                             </Button>
@@ -372,7 +372,7 @@ export const InventoryReportsIndex: React.FC = () => {
                                 size="sm"
                                 onClick={() => setPage(totalPages)}
                                 disabled={page >= totalPages}
-                                className="h-7 w-7 p-0 rounded-none border-neutral-200 dark:border-neutral-800 shadow-none disabled:opacity-40"
+                                className="h-7 w-7 p-0 rounded-[5px] border-[var(--line)] shadow-none disabled:opacity-40"
                             >
                                 <ChevronsRight className="size-3.5" />
                             </Button>

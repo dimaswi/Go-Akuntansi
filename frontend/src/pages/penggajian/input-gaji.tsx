@@ -136,15 +136,15 @@ const SalaryRow = React.memo<SalaryRowProps>(
         return (
             <tr className="hover:bg-neutral-50/80 dark:hover:bg-neutral-900/60 transition-colors">
                 {/* Column No - Sticky Left */}
-                <td className="sticky left-0 bg-white dark:bg-neutral-950 z-20 py-1.5 px-2 text-center text-neutral-400 border-r border-neutral-300 dark:border-neutral-700 w-12 min-w-[48px] max-w-[48px]">
+                <td className="sticky left-0 bg-[var(--canvas)] z-20 py-1.5 px-2 text-center text-neutral-400 border-r border-neutral-300 dark:border-neutral-700 w-12 min-w-[48px] max-w-[48px]">
                     {index + 1}
                 </td>
 
                 {/* Nama Pegawai & NIP - Sticky Left */}
-                <td className="sticky left-[48px] bg-white dark:bg-neutral-950 z-20 py-1.5 px-3 border-r border-neutral-300 dark:border-neutral-700 min-w-[280px] w-[280px]">
+                <td className="sticky left-[48px] bg-[var(--canvas)] z-20 py-1.5 px-3 border-r border-neutral-300 dark:border-neutral-700 min-w-[280px] w-[280px]">
                     {isReadOnly || (row.user_id && row.user_id > 0) ? (
                         <div>
-                            <div className="font-sans font-bold text-neutral-900 dark:text-white truncate max-w-[260px]">
+                            <div className="font-sans font-bold text-[var(--ink)] truncate max-w-[260px]">
                                 {row.nama_pegawai}
                             </div>
                             <div className="text-[10px] text-neutral-400 font-mono mt-0.5">
@@ -158,7 +158,7 @@ const SalaryRow = React.memo<SalaryRowProps>(
                                 value={row.nama_pegawai}
                                 onChange={(e) => onCellChange(index, 'nama_pegawai', e.target.value)}
                                 placeholder="Nama Pegawai..."
-                                className="w-full h-7 px-2 text-xs font-sans font-bold border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950 rounded-none focus:outline-none focus:ring-1 focus:ring-neutral-900"
+                                className="w-full h-7 px-2 text-xs font-sans font-bold border border-[var(--line)] bg-[var(--canvas)] rounded-[5px] focus:outline-none focus:ring-1 focus:ring-neutral-900"
                                 required
                             />
                             <input
@@ -166,7 +166,7 @@ const SalaryRow = React.memo<SalaryRowProps>(
                                 value={row.nip || ''}
                                 onChange={(e) => onCellChange(index, 'nip', e.target.value)}
                                 placeholder="NIP..."
-                                className="w-full h-6 px-2 text-[10px] font-mono border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950 rounded-none text-neutral-500 focus:outline-none"
+                                className="w-full h-6 px-2 text-[10px] font-mono border border-[var(--line)] bg-[var(--canvas)] rounded-[5px] text-neutral-500 focus:outline-none"
                             />
                         </div>
                     )}
@@ -176,10 +176,10 @@ const SalaryRow = React.memo<SalaryRowProps>(
                 {EDITABLE_FIELDS.slice(0, 11).map((field, colIdx) => (
                     <td
                         key={field}
-                        className="py-0 px-0 min-w-[130px] w-32 border-r border-neutral-200 dark:border-neutral-800 bg-blue-50/20 dark:bg-blue-950/10"
+                        className="py-0 px-0 min-w-[130px] w-32 border-r border-[var(--line)] bg-blue-50/20 dark:bg-blue-950/10"
                     >
                         {isReadOnly ? (
-                            <div className="px-3 py-1 text-right text-neutral-800 dark:text-neutral-200">
+                            <div className="px-3 py-1 text-right text-[var(--ink)]">
                                 {Number((row as any)[field] || 0) > 0
                                     ? Number((row as any)[field]).toLocaleString('id-ID')
                                     : '-'}
@@ -206,7 +206,7 @@ const SalaryRow = React.memo<SalaryRowProps>(
                 {EDITABLE_FIELDS.slice(11).map((field, colIdx) => (
                     <td
                         key={field}
-                        className="py-0 px-0 min-w-[130px] w-32 border-r border-neutral-200 dark:border-neutral-800 bg-rose-50/20 dark:bg-rose-950/10"
+                        className="py-0 px-0 min-w-[130px] w-32 border-r border-[var(--line)] bg-rose-50/20 dark:bg-rose-950/10"
                     >
                         {isReadOnly ? (
                             <div className="px-3 py-1 text-right text-rose-600 dark:text-rose-400">
@@ -264,14 +264,14 @@ const SalaryRow = React.memo<SalaryRowProps>(
 
                 {/* Aksi Delete Baris - Sticky Right */}
                 {!isReadOnly && (
-                    <td className="sticky right-0 z-20 bg-white dark:bg-neutral-950 py-1 px-1 text-center w-12 min-w-[48px] max-w-[48px]">
+                    <td className="sticky right-0 z-20 bg-[var(--canvas)] py-1 px-1 text-center w-12 min-w-[48px] max-w-[48px]">
                         <Can permission="penggajian.input-gaji">
                             <Button
                                 type="button"
                                 variant="ghost"
                                 size="sm"
                                 onClick={() => onDeleteRow(index)}
-                                className="h-7 w-7 p-0 text-neutral-400 hover:text-rose-600 hover:bg-rose-50 rounded-none"
+                                className="h-7 w-7 p-0 text-neutral-400 hover:text-rose-600 hover:bg-rose-50 rounded-[5px]"
                                 title="Hapus Baris Ini"
                             >
                                 <Trash2 className="size-3.5" />
@@ -743,7 +743,7 @@ export const SalaryInputGaji: React.FC = () => {
     if (loading && !batch) {
         return (
             <AppLayout breadcrumbs={breadcrumbs}>
-                <div className="w-full border border-neutral-200 dark:border-neutral-800 rounded-none bg-white dark:bg-neutral-950 p-12 text-center text-xs text-neutral-500 font-mono">
+                <div className="w-full border border-[var(--line)] rounded-[6px] bg-[var(--canvas)] p-12 text-center text-xs text-neutral-500 font-mono">
                     <RefreshCw className="size-4 animate-spin mx-auto mb-2" />
                     Memuat spreadsheet rincian gaji...
                 </div>
@@ -766,33 +766,33 @@ export const SalaryInputGaji: React.FC = () => {
             <div className="w-full max-w-full space-y-3">
                 <form
                     onSubmit={handleSubmitDb}
-                    className="w-full border border-neutral-200 dark:border-neutral-800 rounded-none bg-white dark:bg-neutral-950 overflow-hidden shadow-none"
+                    className="w-full border border-[var(--line)] rounded-[6px] bg-[var(--canvas)] overflow-hidden shadow-none"
                 >
                     {/* Header Bar - Clean title without action buttons */}
-                    <div className="px-4 py-3 flex items-center justify-between border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950">
+                    <div className="px-4 py-3 flex items-center justify-between border-b border-[var(--line)] bg-[var(--canvas)]">
                         <div className="flex items-center gap-2.5">
                             <Link to="/penggajian">
                                 <Button
                                     type="button"
                                     variant="outline"
                                     size="sm"
-                                    className="h-8 w-8 p-0 rounded-none border border-neutral-200 dark:border-neutral-800 shadow-none text-neutral-700 dark:text-neutral-300"
+                                    className="h-8 w-8 p-0 rounded-[5px] border border-[var(--line)] shadow-none text-[var(--ink-2)]"
                                     title="Kembali"
                                 >
                                     <ArrowLeft className="size-4" />
                                 </Button>
                             </Link>
-                            <div className="size-8 bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 flex items-center justify-center font-bold text-sm shrink-0">
+                            <div className="size-8 rounded-[6px] bg-[var(--wa-tint)] text-[var(--wa)] border border-[var(--wa)]/15 flex items-center justify-center font-bold text-sm shrink-0">
                                 <Banknote className="size-4" />
                             </div>
                             <div>
                                 <div className="flex items-center gap-2">
-                                    <h1 className="text-sm font-bold uppercase tracking-tight text-neutral-900 dark:text-white">
+                                    <h1 className="text-sm font-bold uppercase tracking-tight text-[var(--ink)]">
                                         Rincian Gaji: {batch.batch_number}
                                     </h1>
                                     <span
                                         className={cn(
-                                            'px-2 py-0.5 text-[10px] font-mono font-bold uppercase rounded-none border',
+                                            'px-2 py-0.5 text-[10px] font-mono font-bold uppercase rounded-[5px] border',
                                             batch.status === 'posted'
                                                 ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400 border-emerald-300 dark:border-emerald-800'
                                                 : batch.status === 'done'
@@ -837,11 +837,11 @@ export const SalaryInputGaji: React.FC = () => {
                     )}
 
                     {/* Toolbar & Live Metrics Strip */}
-                    <div className="bg-neutral-50/70 dark:bg-neutral-900/40 border-b border-neutral-200 dark:border-neutral-800 px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 text-xs">
+                    <div className="bg-neutral-50/70 dark:bg-neutral-900/40 border-b border-[var(--line)] px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 text-xs">
                         <div className="flex flex-wrap items-center gap-4 font-mono">
                             <div>
                                 <span className="text-neutral-500">Karyawan: </span>
-                                <span className="font-bold text-neutral-900 dark:text-white">{rows.length} Orang</span>
+                                <span className="font-bold text-[var(--ink)]">{rows.length} Orang</span>
                             </div>
                             <div className="h-3 w-px bg-neutral-300 dark:bg-neutral-700 hidden sm:block" />
                             <div>
@@ -869,7 +869,7 @@ export const SalaryInputGaji: React.FC = () => {
                                         size="sm"
                                         onClick={handleDownloadExcel}
                                         disabled={downloadingExcel || loading}
-                                        className="h-7 text-xs border border-emerald-600 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 gap-1.5 rounded-none shadow-none font-sans font-medium"
+                                        className="h-7 text-xs border border-emerald-600 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 gap-1.5 rounded-[5px] shadow-none font-sans font-medium"
                                         title="Download format spreadsheet Excel (.xlsx) yang siap diisi sesuai tabel ini"
                                     >
                                         <FileSpreadsheet className={`size-3.5 text-emerald-600 dark:text-emerald-400 ${downloadingExcel ? 'animate-spin' : ''}`} />
@@ -882,7 +882,7 @@ export const SalaryInputGaji: React.FC = () => {
                                         size="sm"
                                         onClick={handlePopulateFromUsers}
                                         disabled={loading}
-                                        className="h-7 text-xs border border-neutral-300 dark:border-neutral-700 gap-1.5 rounded-none shadow-none font-sans"
+                                        className="h-7 text-xs border border-neutral-300 dark:border-neutral-700 gap-1.5 rounded-[5px] shadow-none font-sans"
                                         title="Tarik seluruh daftar karyawan dengan NIP ke tabel"
                                     >
                                         <Users className="size-3.5 text-neutral-600 dark:text-neutral-300" />
@@ -894,7 +894,7 @@ export const SalaryInputGaji: React.FC = () => {
                                         variant="outline"
                                         size="sm"
                                         onClick={handleAddRow}
-                                        className="h-7 text-xs border border-neutral-300 dark:border-neutral-700 gap-1 rounded-none shadow-none font-sans"
+                                        className="h-7 text-xs border border-neutral-300 dark:border-neutral-700 gap-1 rounded-[5px] shadow-none font-sans"
                                     >
                                         <Plus className="size-3.5" />
                                         <span>Tambah Baris</span>
@@ -907,37 +907,37 @@ export const SalaryInputGaji: React.FC = () => {
                     {/* Spreadsheet Matrix Table */}
                     <div className="overflow-x-auto max-h-[640px] relative">
                         <table className="w-full text-left border-collapse text-xs whitespace-nowrap">
-                            <thead className="sticky top-0 z-30 bg-neutral-100 dark:bg-neutral-900 text-[10px] font-bold uppercase tracking-wider font-sans border-b border-neutral-300 dark:border-neutral-700">
+                            <thead className="sticky top-0 z-30 bg-[var(--rail)] text-[10px] font-bold uppercase tracking-wider font-sans border-b border-neutral-300 dark:border-neutral-700">
                                 <tr>
-                                    <th className="sticky left-0 bg-neutral-100 dark:bg-neutral-900 z-40 py-2.5 px-2 text-center w-12 min-w-[48px] max-w-[48px] border-r border-neutral-300 dark:border-neutral-700">
+                                    <th className="sticky left-0 bg-[var(--rail)] z-40 py-2.5 px-2 text-center w-12 min-w-[48px] max-w-[48px] border-r border-neutral-300 dark:border-neutral-700">
                                         No
                                     </th>
-                                    <th className="sticky left-[48px] bg-neutral-100 dark:bg-neutral-900 z-40 py-2.5 px-3 min-w-[280px] w-[280px] border-r border-neutral-300 dark:border-neutral-700">
+                                    <th className="sticky left-[48px] bg-[var(--rail)] z-40 py-2.5 px-3 min-w-[280px] w-[280px] border-r border-neutral-300 dark:border-neutral-700">
                                         Nama Pegawai & NIP
                                     </th>
 
                                     {/* 11 Komponen Pendapatan */}
-                                    <th className="py-2.5 px-3 text-center min-w-[130px] w-32 bg-blue-50/70 dark:bg-blue-950/30 border-r border-neutral-200 dark:border-neutral-800">Gaji Pokok</th>
-                                    <th className="py-2.5 px-3 text-center min-w-[130px] w-32 bg-blue-50/70 dark:bg-blue-950/30 border-r border-neutral-200 dark:border-neutral-800">Tunj. SIA</th>
-                                    <th className="py-2.5 px-3 text-center min-w-[130px] w-32 bg-blue-50/70 dark:bg-blue-950/30 border-r border-neutral-200 dark:border-neutral-800">Transport</th>
-                                    <th className="py-2.5 px-3 text-center min-w-[130px] w-32 bg-blue-50/70 dark:bg-blue-950/30 border-r border-neutral-200 dark:border-neutral-800">Jabatan</th>
-                                    <th className="py-2.5 px-3 text-center min-w-[130px] w-32 bg-blue-50/70 dark:bg-blue-950/30 border-r border-neutral-200 dark:border-neutral-800">Jaga Utama</th>
-                                    <th className="py-2.5 px-3 text-center min-w-[130px] w-32 bg-blue-50/70 dark:bg-blue-950/30 border-r border-neutral-200 dark:border-neutral-800">Jaga Pratama</th>
-                                    <th className="py-2.5 px-3 text-center min-w-[130px] w-32 bg-blue-50/70 dark:bg-blue-950/30 border-r border-neutral-200 dark:border-neutral-800">Jaspel Pratama</th>
-                                    <th className="py-2.5 px-3 text-center min-w-[130px] w-32 bg-blue-50/70 dark:bg-blue-950/30 border-r border-neutral-200 dark:border-neutral-800">Jaspel Ranap</th>
-                                    <th className="py-2.5 px-3 text-center min-w-[130px] w-32 bg-blue-50/70 dark:bg-blue-950/30 border-r border-neutral-200 dark:border-neutral-800">Jaspel Ralan</th>
-                                    <th className="py-2.5 px-3 text-center min-w-[130px] w-32 bg-blue-50/70 dark:bg-blue-950/30 border-r border-neutral-200 dark:border-neutral-800">Ralan BPJS</th>
+                                    <th className="py-2.5 px-3 text-center min-w-[130px] w-32 bg-blue-50/70 dark:bg-blue-950/30 border-r border-[var(--line)]">Gaji Pokok</th>
+                                    <th className="py-2.5 px-3 text-center min-w-[130px] w-32 bg-blue-50/70 dark:bg-blue-950/30 border-r border-[var(--line)]">Tunj. SIA</th>
+                                    <th className="py-2.5 px-3 text-center min-w-[130px] w-32 bg-blue-50/70 dark:bg-blue-950/30 border-r border-[var(--line)]">Transport</th>
+                                    <th className="py-2.5 px-3 text-center min-w-[130px] w-32 bg-blue-50/70 dark:bg-blue-950/30 border-r border-[var(--line)]">Jabatan</th>
+                                    <th className="py-2.5 px-3 text-center min-w-[130px] w-32 bg-blue-50/70 dark:bg-blue-950/30 border-r border-[var(--line)]">Jaga Utama</th>
+                                    <th className="py-2.5 px-3 text-center min-w-[130px] w-32 bg-blue-50/70 dark:bg-blue-950/30 border-r border-[var(--line)]">Jaga Pratama</th>
+                                    <th className="py-2.5 px-3 text-center min-w-[130px] w-32 bg-blue-50/70 dark:bg-blue-950/30 border-r border-[var(--line)]">Jaspel Pratama</th>
+                                    <th className="py-2.5 px-3 text-center min-w-[130px] w-32 bg-blue-50/70 dark:bg-blue-950/30 border-r border-[var(--line)]">Jaspel Ranap</th>
+                                    <th className="py-2.5 px-3 text-center min-w-[130px] w-32 bg-blue-50/70 dark:bg-blue-950/30 border-r border-[var(--line)]">Jaspel Ralan</th>
+                                    <th className="py-2.5 px-3 text-center min-w-[130px] w-32 bg-blue-50/70 dark:bg-blue-950/30 border-r border-[var(--line)]">Ralan BPJS</th>
                                     <th className="py-2.5 px-3 text-center min-w-[130px] w-32 bg-blue-50/70 dark:bg-blue-950/30 border-r border-neutral-300 dark:border-neutral-700">Tugas Tambahan</th>
 
                                     {/* 9 Komponen Potongan */}
-                                    <th className="py-2.5 px-3 text-center min-w-[130px] w-32 bg-rose-50/70 dark:bg-rose-950/30 border-r border-neutral-200 dark:border-neutral-800">PPh 21</th>
-                                    <th className="py-2.5 px-3 text-center min-w-[130px] w-32 bg-rose-50/70 dark:bg-rose-950/30 border-r border-neutral-200 dark:border-neutral-800">Infaq</th>
-                                    <th className="py-2.5 px-3 text-center min-w-[130px] w-32 bg-rose-50/70 dark:bg-rose-950/30 border-r border-neutral-200 dark:border-neutral-800">BPJS Kes</th>
-                                    <th className="py-2.5 px-3 text-center min-w-[130px] w-32 bg-rose-50/70 dark:bg-rose-950/30 border-r border-neutral-200 dark:border-neutral-800">BPJS TK</th>
-                                    <th className="py-2.5 px-3 text-center min-w-[130px] w-32 bg-rose-50/70 dark:bg-rose-950/30 border-r border-neutral-200 dark:border-neutral-800">Denda Absen</th>
-                                    <th className="py-2.5 px-3 text-center min-w-[130px] w-32 bg-rose-50/70 dark:bg-rose-950/30 border-r border-neutral-200 dark:border-neutral-800">Arisan Kel</th>
-                                    <th className="py-2.5 px-3 text-center min-w-[130px] w-32 bg-rose-50/70 dark:bg-rose-950/30 border-r border-neutral-200 dark:border-neutral-800">Denda Ngaji</th>
-                                    <th className="py-2.5 px-3 text-center min-w-[130px] w-32 bg-rose-50/70 dark:bg-rose-950/30 border-r border-neutral-200 dark:border-neutral-800">Kasbon</th>
+                                    <th className="py-2.5 px-3 text-center min-w-[130px] w-32 bg-rose-50/70 dark:bg-rose-950/30 border-r border-[var(--line)]">PPh 21</th>
+                                    <th className="py-2.5 px-3 text-center min-w-[130px] w-32 bg-rose-50/70 dark:bg-rose-950/30 border-r border-[var(--line)]">Infaq</th>
+                                    <th className="py-2.5 px-3 text-center min-w-[130px] w-32 bg-rose-50/70 dark:bg-rose-950/30 border-r border-[var(--line)]">BPJS Kes</th>
+                                    <th className="py-2.5 px-3 text-center min-w-[130px] w-32 bg-rose-50/70 dark:bg-rose-950/30 border-r border-[var(--line)]">BPJS TK</th>
+                                    <th className="py-2.5 px-3 text-center min-w-[130px] w-32 bg-rose-50/70 dark:bg-rose-950/30 border-r border-[var(--line)]">Denda Absen</th>
+                                    <th className="py-2.5 px-3 text-center min-w-[130px] w-32 bg-rose-50/70 dark:bg-rose-950/30 border-r border-[var(--line)]">Arisan Kel</th>
+                                    <th className="py-2.5 px-3 text-center min-w-[130px] w-32 bg-rose-50/70 dark:bg-rose-950/30 border-r border-[var(--line)]">Denda Ngaji</th>
+                                    <th className="py-2.5 px-3 text-center min-w-[130px] w-32 bg-rose-50/70 dark:bg-rose-950/30 border-r border-[var(--line)]">Kasbon</th>
                                     <th className="py-2.5 px-3 text-center min-w-[130px] w-32 bg-rose-50/70 dark:bg-rose-950/30 border-r border-neutral-300 dark:border-neutral-700">Dana Sosial</th>
 
                                     {/* Sticky Right Summary Columns */}
@@ -967,13 +967,13 @@ export const SalaryInputGaji: React.FC = () => {
                                     </th>
 
                                     {!isReadOnly && (
-                                        <th className="sticky right-0 z-40 bg-neutral-100 dark:bg-neutral-900 py-2.5 px-2 min-w-[48px] w-12 max-w-[48px] text-center">
+                                        <th className="sticky right-0 z-40 bg-[var(--rail)] py-2.5 px-2 min-w-[48px] w-12 max-w-[48px] text-center">
                                             Aksi
                                         </th>
                                     )}
                                 </tr>
                             </thead>
-                            <tbody className="font-mono divide-y divide-neutral-200 dark:divide-neutral-800">
+                            <tbody className="font-mono divide-y divide-[var(--line)]">
                                 {rows.length > 0 ? (
                                     rows.map((r, idx) => (
                                         <SalaryRow
@@ -1007,7 +1007,7 @@ export const SalaryInputGaji: React.FC = () => {
                     </div>
 
                     {/* Form Footer Bar */}
-                    <div className="px-4 py-3 bg-neutral-50/70 dark:bg-neutral-900/50 border-t border-neutral-200 dark:border-neutral-800 flex flex-col sm:flex-row items-center justify-between gap-3">
+                    <div className="px-4 py-3 bg-neutral-50/70 dark:bg-neutral-900/50 border-t border-[var(--line)] flex flex-col sm:flex-row items-center justify-between gap-3">
                         <div className="text-xs font-mono">
                             {isReadOnly ? (
                                 <span className="flex items-center gap-1.5 text-emerald-600 font-semibold font-sans">
@@ -1016,7 +1016,7 @@ export const SalaryInputGaji: React.FC = () => {
                                 </span>
                             ) : (
                                 <div className="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-3">
-                                    <span className="flex items-center gap-1.5 text-neutral-600 dark:text-neutral-400">
+                                    <span className="flex items-center gap-1.5 text-[var(--ink-2)]">
                                         <Database className="size-3.5 text-neutral-400" />
                                         <span>
                                             {lastSavedCache
@@ -1037,7 +1037,7 @@ export const SalaryInputGaji: React.FC = () => {
                                     type="button"
                                     variant="outline"
                                     size="sm"
-                                    className="rounded-none h-8 text-xs border border-neutral-200 dark:border-neutral-800"
+                                    className="rounded-[5px] h-8 text-xs border border-[var(--line)]"
                                 >
                                     {isReadOnly ? 'Kembali' : 'Batal'}
                                 </Button>
@@ -1051,7 +1051,7 @@ export const SalaryInputGaji: React.FC = () => {
                                             variant="outline"
                                             size="sm"
                                             onClick={handleClearCache}
-                                            className="rounded-none h-8 text-xs border border-neutral-200 dark:border-neutral-800 text-rose-600 hover:text-rose-700 hover:bg-rose-50 dark:hover:bg-rose-950/30 gap-1.5 shadow-none"
+                                            className="rounded-[5px] h-8 text-xs border border-[var(--line)] text-rose-600 hover:text-rose-700 hover:bg-rose-50 dark:hover:bg-rose-950/30 gap-1.5 shadow-none"
                                             title="Hapus draft yang tersimpan di memori browser"
                                         >
                                             <Trash2 className="size-3.5" />
@@ -1065,7 +1065,7 @@ export const SalaryInputGaji: React.FC = () => {
                                         size="sm"
                                         onClick={handleSaveDraftBrowser}
                                         disabled={rows.length === 0}
-                                        className="rounded-none h-8 text-xs border border-neutral-300 dark:border-neutral-700 text-neutral-800 dark:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-neutral-900 gap-1.5 shadow-none font-medium"
+                                        className="rounded-[5px] h-8 text-xs border border-neutral-300 dark:border-neutral-700 text-[var(--ink)] hover:bg-neutral-100 dark:hover:bg-neutral-900 gap-1.5 shadow-none font-medium"
                                         title="Simpan draft ke memori browser (Local Storage)"
                                     >
                                         <HardDrive className="size-3.5 text-blue-600" />
@@ -1076,7 +1076,7 @@ export const SalaryInputGaji: React.FC = () => {
                                         type="submit"
                                         disabled={submitting || rows.length === 0}
                                         size="sm"
-                                        className="bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 hover:bg-neutral-800 rounded-none h-8 px-4 text-xs font-semibold gap-1.5 shadow-none"
+                                        className="bg-[var(--wa)] text-white hover:bg-[var(--wa-hover)] rounded-[5px] h-8 px-4 text-xs font-semibold gap-1.5 shadow-none"
                                         title="Simpan permanen ke database server"
                                     >
                                         <Save className="size-3.5" />

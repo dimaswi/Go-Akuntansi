@@ -77,7 +77,7 @@ export default function BankAccountShow() {
         return (
             <AppLayout breadcrumbs={breadcrumbs}>
                 <div className="w-full max-w-full">
-                    <div className="w-full border border-neutral-200 dark:border-neutral-800 rounded-none bg-white dark:bg-neutral-950 p-12 text-center text-xs text-neutral-500 font-mono">
+                    <div className="w-full border border-[var(--line)] rounded-[6px] bg-[var(--canvas)] p-12 text-center text-xs text-neutral-500 font-mono">
                         Memuat data buku rekening...
                     </div>
                 </div>
@@ -89,29 +89,29 @@ export default function BankAccountShow() {
         <AppLayout breadcrumbs={breadcrumbs}>
             <div className="w-full max-w-full">
                 {/* Satu Kontainer Card Utuh */}
-                <div className="w-full border border-neutral-200 dark:border-neutral-800 rounded-none bg-white dark:bg-neutral-950 overflow-hidden shadow-none">
+                <div className="w-full border border-[var(--line)] rounded-[6px] bg-[var(--canvas)] overflow-hidden shadow-none">
 
                     {/* 1. Header Bar */}
-                    <div className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950">
+                    <div className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--line)] bg-[var(--canvas)]">
                         <div className="flex items-center gap-3">
                             <Button
                                 type="button"
                                 variant="outline"
                                 size="sm"
                                 onClick={() => navigate('/kas/bank-accounts')}
-                                className="h-8 w-8 p-0 rounded-none border border-neutral-200 dark:border-neutral-800 shadow-none text-neutral-700 dark:text-neutral-300"
+                                className="h-8 w-8 p-0 rounded-[5px] border border-[var(--line)] shadow-none text-[var(--ink-2)]"
                                 title="Kembali"
                             >
                                 <ArrowLeft className="size-4" />
                             </Button>
 
                             <div className="flex items-center gap-2.5">
-                                <div className="size-8 bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 flex items-center justify-center font-bold text-sm shrink-0">
+                                <div className="size-8 rounded-[6px] bg-[var(--wa-tint)] text-[var(--wa)] border border-[var(--wa)]/15 flex items-center justify-center font-bold text-sm shrink-0">
                                     <Building2 className="size-4" />
                                 </div>
                                 <div>
                                     <div className="flex items-center gap-2">
-                                        <h1 className="text-sm font-bold uppercase tracking-tight text-neutral-900 dark:text-white">
+                                        <h1 className="text-sm font-bold uppercase tracking-tight text-[var(--ink)]">
                                             {account.nama_bank} - {account.nomor_rekening}
                                         </h1>
                                         <span className="text-[11px] font-mono uppercase px-2 py-0.5 border font-semibold bg-neutral-100 text-neutral-800 border-neutral-300 dark:bg-neutral-900 dark:text-neutral-300 dark:border-neutral-700">
@@ -133,7 +133,7 @@ export default function BankAccountShow() {
                                     size="sm"
                                     onClick={handleUpdateSaldo}
                                     disabled={syncing}
-                                    className="h-8 rounded-none border border-neutral-200 dark:border-neutral-800 text-xs px-2.5 shadow-none gap-1.5"
+                                    className="h-8 rounded-[5px] border border-[var(--line)] text-xs px-2.5 shadow-none gap-1.5"
                                     title="Hitung Ulang Saldo dari Seluruh Mutasi"
                                 >
                                     <RefreshCw className={cn('size-3.5', syncing && 'animate-spin')} />
@@ -144,7 +144,7 @@ export default function BankAccountShow() {
                                     asChild
                                     variant="outline"
                                     size="sm"
-                                    className="h-8 rounded-none border border-neutral-200 dark:border-neutral-800 text-xs px-2.5 shadow-none gap-1.5"
+                                    className="h-8 rounded-[5px] border border-[var(--line)] text-xs px-2.5 shadow-none gap-1.5"
                                 >
                                     <Link to={`/kas/bank-accounts/${account.id}/edit`}>
                                         <Edit3 className="size-3.5" />
@@ -157,7 +157,7 @@ export default function BankAccountShow() {
                                 <Button
                                     asChild
                                     size="sm"
-                                    className="bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 hover:bg-neutral-800 rounded-none h-8 px-3 text-xs font-semibold gap-1.5 shadow-none"
+                                    className="bg-[var(--wa)] text-white hover:bg-[var(--wa-hover)] rounded-[5px] h-8 px-3 text-xs font-semibold gap-1.5 shadow-none"
                                 >
                                     <Link to={`/kas/bank-transactions/create?bank_account_id=${account.id}`}>
                                         <Plus className="size-3.5" />
@@ -169,10 +169,10 @@ export default function BankAccountShow() {
                     </div>
 
                     {/* 2. Flat KPI Financial Strip (Divided seamlessly) */}
-                    <div className="grid grid-cols-2 sm:grid-cols-4 border-b border-neutral-200 dark:border-neutral-800 divide-x divide-neutral-200 dark:divide-neutral-800 bg-neutral-50/40 dark:bg-neutral-900/30 text-xs font-mono">
+                    <div className="grid grid-cols-2 sm:grid-cols-4 border-b border-[var(--line)] divide-x divide-[var(--line)] bg-[var(--subtle)] text-xs font-mono">
                         <div className="px-4 py-2.5">
                             <span className="text-[11px] uppercase font-semibold text-neutral-500 block">Saldo Awal</span>
-                            <span className="text-sm font-bold text-neutral-900 dark:text-white block mt-0.5">
+                            <span className="text-sm font-bold text-[var(--ink)] block mt-0.5">
                                 {formatRupiah(Number(account.saldo_awal) || 0)}
                             </span>
                         </div>
@@ -180,14 +180,14 @@ export default function BankAccountShow() {
                             <span className="text-[11px] uppercase font-semibold text-neutral-500 block">Saldo Berjalan (Sistem)</span>
                             <span className={cn(
                                 'text-sm font-bold block mt-0.5',
-                                Number(account.saldo_berjalan) < 0 ? 'text-rose-600 font-semibold' : 'text-neutral-900 dark:text-white'
+                                Number(account.saldo_berjalan) < 0 ? 'text-rose-600 font-semibold' : 'text-[var(--ink)]'
                             )}>
                                 {formatRupiah(Number(account.saldo_berjalan) || 0)}
                             </span>
                         </div>
                         <div className="px-4 py-2.5">
                             <span className="text-[11px] uppercase font-semibold text-neutral-500 block">Kaitan Akun COA</span>
-                            <span className="text-xs font-bold text-neutral-800 dark:text-neutral-200 block mt-0.5 truncate">
+                            <span className="text-xs font-bold text-[var(--ink)] block mt-0.5 truncate">
                                 {account.daftar_akun ? `${account.daftar_akun.kode_akun} - ${account.daftar_akun.nama_akun}` : 'Belum Ditautkan'}
                             </span>
                         </div>
@@ -203,9 +203,9 @@ export default function BankAccountShow() {
                     </div>
 
                     {/* 3. Subheader: Riwayat Mutasi Rekening */}
-                    <div className="px-4 py-2.5 border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950 flex items-center justify-between">
+                    <div className="px-4 py-2.5 border-b border-[var(--line)] bg-[var(--canvas)] flex items-center justify-between">
                         <div>
-                            <span className="text-xs font-bold uppercase tracking-wider text-neutral-800 dark:text-neutral-200">
+                            <span className="text-xs font-bold uppercase tracking-wider text-[var(--ink)]">
                                 Buku Riwayat Mutasi Rekening Koran (50 Transaksi Terakhir)
                             </span>
                             <p className="text-[11px] text-neutral-500 font-mono">
@@ -218,7 +218,7 @@ export default function BankAccountShow() {
                     <div className="overflow-x-auto">
                         <table className="w-full text-left text-xs border-collapse">
                             <thead>
-                                <tr className="border-b border-neutral-200 dark:border-neutral-800 bg-neutral-100/70 dark:bg-neutral-900/80 text-[11px] font-semibold text-neutral-600 dark:text-neutral-400 uppercase tracking-wider font-mono">
+                                <tr className="border-b border-[var(--line)] bg-neutral-100/70 dark:bg-neutral-900/80 text-[11px] font-semibold text-[var(--ink-2)] uppercase tracking-wider font-mono">
                                     <th className="py-2.5 px-3 w-36">No. Transaksi</th>
                                     <th className="py-2.5 px-3 w-28">Tanggal</th>
                                     <th className="py-2.5 px-3 w-32">Jenis Mutasi</th>
@@ -229,7 +229,7 @@ export default function BankAccountShow() {
                                     <th className="py-2.5 px-3 text-center w-20">Aksi</th>
                                 </tr>
                             </thead>
-                            <tbody className="divide-y divide-neutral-100 dark:divide-neutral-900">
+                            <tbody className="divide-y divide-[var(--line)]">
                                 {transactions.length === 0 ? (
                                     <tr>
                                         <td colSpan={8} className="py-8 text-center text-neutral-400 font-mono">
@@ -239,10 +239,10 @@ export default function BankAccountShow() {
                                 ) : (
                                     transactions.map((tx) => (
                                         <tr key={tx.id} className="hover:bg-neutral-50/50 dark:hover:bg-neutral-900/40">
-                                            <td className="py-2 px-3 font-mono font-bold text-neutral-900 dark:text-white">
+                                            <td className="py-2 px-3 font-mono font-bold text-[var(--ink)]">
                                                 {tx.nomor_transaksi}
                                             </td>
-                                            <td className="py-2 px-3 font-mono text-neutral-600 dark:text-neutral-400">
+                                            <td className="py-2 px-3 font-mono text-[var(--ink-2)]">
                                                 {tx.tanggal_transaksi ? tx.tanggal_transaksi.split('T')[0] : '-'}
                                             </td>
                                             <td className="py-2 px-3">
@@ -259,14 +259,14 @@ export default function BankAccountShow() {
                                                 </span>
                                             </td>
                                             <td className="py-2 px-3">
-                                                <div className="font-medium text-neutral-900 dark:text-white">
+                                                <div className="font-medium text-[var(--ink)]">
                                                     {tx.pihak_terkait || '-'}
                                                 </div>
                                                 <div className="text-[11px] text-neutral-500 truncate max-w-xs font-sans">
                                                     {tx.keterangan || '-'}
                                                 </div>
                                             </td>
-                                            <td className="py-2 px-3 text-right font-mono font-bold tabular-nums text-neutral-900 dark:text-white">
+                                            <td className="py-2 px-3 text-right font-mono font-bold tabular-nums text-[var(--ink)]">
                                                 {formatRupiah(tx.jumlah)}
                                             </td>
                                             <td className="py-2 px-3 text-center">
@@ -294,7 +294,7 @@ export default function BankAccountShow() {
                                                     asChild
                                                     variant="ghost"
                                                     size="sm"
-                                                    className="h-7 px-2 text-xs rounded-none font-mono text-neutral-600 hover:text-neutral-900"
+                                                    className="h-7 px-2 text-xs rounded-[5px] font-mono text-neutral-600 hover:text-neutral-900"
                                                 >
                                                     <Link to={`/kas/bank-transactions/${tx.id}`}>
                                                         Lihat

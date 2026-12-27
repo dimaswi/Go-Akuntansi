@@ -194,7 +194,7 @@ export default function GiroTransactionPostToJournal() {
         return (
             <AppLayout breadcrumbs={breadcrumbs}>
                 <div className="w-full max-w-full">
-                    <div className="w-full border border-neutral-200 dark:border-neutral-800 rounded-none bg-white dark:bg-neutral-950 p-12 text-center text-xs text-neutral-500 font-mono">
+                    <div className="w-full border border-[var(--line)] rounded-[6px] bg-[var(--canvas)] p-12 text-center text-xs text-neutral-500 font-mono">
                         Memuat data posting jurnal...
                     </div>
                 </div>
@@ -206,27 +206,27 @@ export default function GiroTransactionPostToJournal() {
         <AppLayout breadcrumbs={breadcrumbs}>
             <div className="w-full max-w-full">
                 {/* Satu Kontainer Card Utuh */}
-                <div className="w-full border border-neutral-200 dark:border-neutral-800 rounded-none bg-white dark:bg-neutral-950 overflow-hidden shadow-none">
+                <div className="w-full border border-[var(--line)] rounded-[6px] bg-[var(--canvas)] overflow-hidden shadow-none">
                     {/* Header Bar */}
-                    <div className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950">
+                    <div className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--line)] bg-[var(--canvas)]">
                         <div className="flex items-center gap-3">
                             <Button
                                 type="button"
                                 variant="outline"
                                 size="sm"
                                 onClick={() => navigate('/kas/giro-transactions')}
-                                className="h-8 w-8 p-0 rounded-none border border-neutral-200 dark:border-neutral-800 shadow-none text-neutral-700 dark:text-neutral-300"
+                                className="h-8 w-8 p-0 rounded-[5px] border border-[var(--line)] shadow-none text-[var(--ink-2)]"
                                 title="Kembali"
                             >
                                 <ArrowLeft className="size-4" />
                             </Button>
 
                             <div className="flex items-center gap-2.5">
-                                <div className="size-8 bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 flex items-center justify-center font-bold text-sm shrink-0">
+                                <div className="size-8 rounded-[6px] bg-[var(--wa-tint)] text-[var(--wa)] border border-[var(--wa)]/15 flex items-center justify-center font-bold text-sm shrink-0">
                                     <FileCheck2 className="size-4" />
                                 </div>
                                 <div>
-                                    <h1 className="text-sm font-bold uppercase tracking-tight text-neutral-900 dark:text-white">
+                                    <h1 className="text-sm font-bold uppercase tracking-tight text-[var(--ink)]">
                                         Posting Jurnal Giro: {transaksi?.nomor_giro}
                                     </h1>
                                     <p className="text-[11px] text-neutral-500 font-mono">
@@ -237,17 +237,17 @@ export default function GiroTransactionPostToJournal() {
                         </div>
 
                         {isPosted && (
-                            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-none text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-300 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800 font-mono">
+                            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-[5px] text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-300 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800 font-mono">
                                 <ShieldCheck className="size-3.5" /> Telah Diposting
                             </span>
                         )}
                     </div>
 
                     {/* Parameter Form Strip */}
-                    <div className="p-4 border-b border-neutral-200 dark:border-neutral-800 bg-neutral-50/70 dark:bg-neutral-900/40">
+                    <div className="p-4 border-b border-[var(--line)] bg-neutral-50/70 dark:bg-neutral-900/40">
                         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                             <div>
-                                <label className="text-[11px] font-semibold text-neutral-600 dark:text-neutral-400 uppercase tracking-wider block mb-1">
+                                <label className="text-[11px] font-semibold text-[var(--ink-2)] uppercase tracking-wider block mb-1">
                                     Tanggal Jurnal / Posting <span className="text-rose-500">*</span>
                                 </label>
                                 <Input
@@ -256,28 +256,28 @@ export default function GiroTransactionPostToJournal() {
                                     onChange={(e) => setTanggalPosting(e.target.value)}
                                     disabled={isPosted}
                                     required
-                                    className="h-8 text-xs rounded-none border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-none font-mono disabled:opacity-60"
+                                    className="h-8 text-xs rounded-[5px] border-[var(--line)] bg-[var(--canvas)] shadow-none font-mono disabled:opacity-60"
                                 />
                             </div>
 
                             <div className="sm:col-span-2">
-                                <label className="text-[11px] font-semibold text-neutral-600 dark:text-neutral-400 uppercase tracking-wider block mb-1">
+                                <label className="text-[11px] font-semibold text-[var(--ink-2)] uppercase tracking-wider block mb-1">
                                     Uraian / Memo Jurnal
                                 </label>
                                 <Input
                                     value={keteranganJurnal}
                                     onChange={(e) => setKeteranganJurnal(e.target.value)}
                                     disabled={isPosted}
-                                    className="h-8 text-xs rounded-none border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-none disabled:opacity-60"
+                                    className="h-8 text-xs rounded-[5px] border-[var(--line)] bg-[var(--canvas)] shadow-none disabled:opacity-60"
                                 />
                             </div>
                         </div>
                     </div>
 
                     {/* Table Section with "Tambah Baris" on top */}
-                    <div className="p-4 bg-white dark:bg-neutral-950">
+                    <div className="p-4 bg-[var(--canvas)]">
                         <div className="flex items-center justify-between mb-3">
-                            <h3 className="text-xs font-bold uppercase tracking-wider text-neutral-800 dark:text-neutral-200">
+                            <h3 className="text-xs font-bold uppercase tracking-wider text-[var(--ink)]">
                                 Rincian Baris Jurnal Double-Entry
                             </h3>
 
@@ -287,7 +287,7 @@ export default function GiroTransactionPostToJournal() {
                                     variant="outline"
                                     size="sm"
                                     onClick={handleAddRow}
-                                    className="h-8 rounded-none border border-neutral-200 dark:border-neutral-800 text-xs px-2.5 shadow-none gap-1.5"
+                                    className="h-8 rounded-[5px] border border-[var(--line)] text-xs px-2.5 shadow-none gap-1.5"
                                 >
                                     <Plus className="size-3.5" />
                                     <span>Tambah Baris</span>
@@ -295,10 +295,10 @@ export default function GiroTransactionPostToJournal() {
                             )}
                         </div>
 
-                        <div className="overflow-x-auto border border-neutral-200 dark:border-neutral-800">
+                        <div className="overflow-x-auto border border-[var(--line)]">
                             <table className="w-full text-sm border-collapse">
                                 <thead>
-                                    <tr className="border-b border-neutral-200 dark:border-neutral-800 bg-neutral-100/70 dark:bg-neutral-900/80 text-xs font-bold text-neutral-700 dark:text-neutral-300 uppercase tracking-wider">
+                                    <tr className="border-b border-[var(--line)] bg-neutral-100/70 dark:bg-neutral-900/80 text-xs font-bold text-[var(--ink-2)] uppercase tracking-wider">
                                         <th className="py-2.5 px-3 text-left w-1/3">Akun COA (Bagan Akun)</th>
                                         <th className="py-2.5 px-3 text-left">Deskripsi / Catatan</th>
                                         <th className="py-2.5 px-3 text-right w-36">Debit (Rp)</th>
@@ -306,7 +306,7 @@ export default function GiroTransactionPostToJournal() {
                                         {!isPosted && <th className="py-2.5 px-3 text-center w-12">Aksi</th>}
                                     </tr>
                                 </thead>
-                                <tbody className="divide-y divide-neutral-100 dark:divide-neutral-900">
+                                <tbody className="divide-y divide-[var(--line)]">
                                     {rows.map((row) => (
                                         <tr key={row.id}>
                                             <td className="py-2 px-3">
@@ -326,7 +326,7 @@ export default function GiroTransactionPostToJournal() {
                                                     onChange={(e) => handleRowChange(row.id, 'catatan', e.target.value)}
                                                     disabled={isPosted}
                                                     placeholder="Catatan baris..."
-                                                    className="h-8 text-xs rounded-none border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-none disabled:opacity-60"
+                                                    className="h-8 text-xs rounded-[5px] border-[var(--line)] bg-[var(--canvas)] shadow-none disabled:opacity-60"
                                                 />
                                             </td>
                                             <td className="py-2 px-3">
@@ -340,7 +340,7 @@ export default function GiroTransactionPostToJournal() {
                                                     }
                                                     disabled={isPosted}
                                                     placeholder="0"
-                                                    className="h-8 text-xs rounded-none border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-none font-mono text-right disabled:opacity-60"
+                                                    className="h-8 text-xs rounded-[5px] border-[var(--line)] bg-[var(--canvas)] shadow-none font-mono text-right disabled:opacity-60"
                                                 />
                                             </td>
                                             <td className="py-2 px-3">
@@ -354,7 +354,7 @@ export default function GiroTransactionPostToJournal() {
                                                     }
                                                     disabled={isPosted}
                                                     placeholder="0"
-                                                    className="h-8 text-xs rounded-none border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-none font-mono text-right disabled:opacity-60"
+                                                    className="h-8 text-xs rounded-[5px] border-[var(--line)] bg-[var(--canvas)] shadow-none font-mono text-right disabled:opacity-60"
                                                 />
                                             </td>
                                             {!isPosted && (
@@ -363,7 +363,7 @@ export default function GiroTransactionPostToJournal() {
                                                         variant="ghost"
                                                         size="sm"
                                                         onClick={() => handleRemoveRow(row.id)}
-                                                        className="h-7 w-7 p-0 rounded-none text-rose-500 hover:text-rose-700"
+                                                        className="h-7 w-7 p-0 rounded-[5px] text-rose-500 hover:text-rose-700"
                                                         title="Hapus baris"
                                                     >
                                                         <Trash2 className="size-3.5" />
@@ -374,7 +374,7 @@ export default function GiroTransactionPostToJournal() {
                                     ))}
                                 </tbody>
                                 <tfoot>
-                                    <tr className="border-t border-neutral-200 dark:border-neutral-800 bg-neutral-50/70 dark:bg-neutral-900/40 font-mono text-xs font-bold">
+                                    <tr className="border-t border-[var(--line)] bg-neutral-50/70 dark:bg-neutral-900/40 font-mono text-xs font-bold">
                                         <td colSpan={2} className="py-2.5 px-3 text-right">
                                             Total:
                                         </td>
@@ -414,12 +414,12 @@ export default function GiroTransactionPostToJournal() {
                     </div>
 
                     {/* Actions */}
-                    <div className="p-4 border-t border-neutral-200 dark:border-neutral-800 bg-neutral-50/50 dark:bg-neutral-900/30 flex items-center justify-end gap-2">
+                    <div className="p-4 border-t border-[var(--line)] bg-[var(--subtle)] flex items-center justify-end gap-2">
                         <Button
                             type="button"
                             variant="outline"
                             onClick={() => navigate('/kas/giro-transactions')}
-                            className="h-8 text-xs font-semibold rounded-none border border-neutral-300 dark:border-neutral-700 px-3"
+                            className="h-8 text-xs font-semibold rounded-[5px] border border-neutral-300 dark:border-neutral-700 px-3"
                         >
                             Kembali
                         </Button>
@@ -429,7 +429,7 @@ export default function GiroTransactionPostToJournal() {
                                     type="button"
                                     disabled={!isBalanced || loading}
                                     onClick={handlePost}
-                                    className="h-8 text-xs font-semibold rounded-none bg-neutral-900 hover:bg-neutral-800 text-white dark:bg-white dark:hover:bg-neutral-200 dark:text-neutral-900 px-4 gap-1.5 shadow-none"
+                                    className="h-8 text-xs font-semibold rounded-[5px] bg-neutral-900 hover:bg-neutral-800 text-white dark:bg-white dark:hover:bg-neutral-200 dark:text-neutral-900 px-4 gap-1.5 shadow-none"
                                 >
                                     <CheckCircle2 className="size-3.5" />
                                     <span>{loading ? 'Memposting...' : 'Konfirmasi Posting Jurnal'}</span>

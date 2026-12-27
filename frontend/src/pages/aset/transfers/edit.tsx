@@ -132,7 +132,7 @@ export const AssetTransferEdit: React.FC = () => {
     if (loading) {
         return (
             <AppLayout breadcrumbs={breadcrumbs}>
-                <div className="w-full border border-neutral-200 dark:border-neutral-800 rounded-none bg-white dark:bg-neutral-950 p-12 text-center text-xs text-neutral-500 font-mono">
+                <div className="w-full border border-[var(--line)] rounded-[6px] bg-[var(--canvas)] p-12 text-center text-xs text-neutral-500 font-mono">
                     <RefreshCw className="size-4 animate-spin mx-auto mb-2" />
                     Memuat data mutasi aset...
                 </div>
@@ -145,27 +145,27 @@ export const AssetTransferEdit: React.FC = () => {
             <div className="w-full max-w-full space-y-4">
                 <form
                     onSubmit={handleSubmit}
-                    className="w-full border border-neutral-200 dark:border-neutral-800 rounded-none bg-white dark:bg-neutral-950 overflow-hidden shadow-none"
+                    className="w-full border border-[var(--line)] rounded-[6px] bg-[var(--canvas)] overflow-hidden shadow-none"
                 >
                     {/* Header Bar */}
-                    <div className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950">
+                    <div className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--line)] bg-[var(--canvas)]">
                         <div className="flex items-center gap-2.5">
                             <Link to={`/aset/assets/transfers/${id}`}>
                                 <Button
                                     type="button"
                                     variant="outline"
                                     size="sm"
-                                    className="h-8 w-8 p-0 rounded-none border border-neutral-200 dark:border-neutral-800 shadow-none text-neutral-700 dark:text-neutral-300"
+                                    className="h-8 w-8 p-0 rounded-[5px] border border-[var(--line)] shadow-none text-[var(--ink-2)]"
                                     title="Kembali"
                                 >
                                     <ArrowLeft className="size-4" />
                                 </Button>
                             </Link>
-                            <div className="size-8 bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 flex items-center justify-center font-bold text-sm shrink-0">
+                            <div className="size-8 rounded-[6px] bg-[var(--wa-tint)] text-[var(--wa)] border border-[var(--wa)]/15 flex items-center justify-center font-bold text-sm shrink-0">
                                 <ArrowRightLeft className="size-4" />
                             </div>
                             <div>
-                                <h1 className="text-sm font-bold uppercase tracking-tight text-neutral-900 dark:text-white">
+                                <h1 className="text-sm font-bold uppercase tracking-tight text-[var(--ink)]">
                                     Edit Mutasi: {form.transfer_number}
                                 </h1>
                                 <p className="text-xs text-neutral-500 font-mono mt-0.5">
@@ -178,8 +178,8 @@ export const AssetTransferEdit: React.FC = () => {
                     {/* Form Body - Flat layout without nested border cards */}
                     <div className="p-4 space-y-6 text-xs">
                         <div>
-                            <div className="border-b border-neutral-200 dark:border-neutral-800 pb-2 mb-4">
-                                <h2 className="text-xs font-bold uppercase tracking-wider text-neutral-900 dark:text-white flex items-center gap-1.5">
+                            <div className="border-b border-[var(--line)] pb-2 mb-4">
+                                <h2 className="text-xs font-bold uppercase tracking-wider text-[var(--ink)] flex items-center gap-1.5">
                                     <ArrowRightLeft className="size-3.5 text-neutral-600" />
                                     <span>1. Rincian Mutasi Lokasi</span>
                                 </h2>
@@ -187,7 +187,7 @@ export const AssetTransferEdit: React.FC = () => {
 
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
                                 <div className="md:col-span-2">
-                                    <label className="block text-neutral-700 dark:text-neutral-300 font-bold mb-1">
+                                    <label className="block text-[var(--ink-2)] font-bold mb-1">
                                         Pilih Aset <span className="text-rose-500">*</span>
                                     </label>
                                     <SearchableSelect
@@ -199,18 +199,18 @@ export const AssetTransferEdit: React.FC = () => {
                                 </div>
 
                                 <div>
-                                    <label className="block text-neutral-700 dark:text-neutral-300 font-bold mb-1">
+                                    <label className="block text-[var(--ink-2)] font-bold mb-1">
                                         Nomor Mutasi
                                     </label>
                                     <Input
                                         value={form.transfer_number}
                                         onChange={(e) => setForm({ ...form, transfer_number: e.target.value })}
-                                        className="h-8 text-xs rounded-none font-mono"
+                                        className="h-8 text-xs rounded-[5px] font-mono"
                                     />
                                 </div>
 
                                 <div>
-                                    <label className="block text-neutral-700 dark:text-neutral-300 font-bold mb-1">
+                                    <label className="block text-[var(--ink-2)] font-bold mb-1">
                                         Tanggal Mutasi <span className="text-rose-500">*</span>
                                     </label>
                                     <Input
@@ -218,14 +218,14 @@ export const AssetTransferEdit: React.FC = () => {
                                         value={form.transfer_date}
                                         onChange={(e) => setForm({ ...form, transfer_date: e.target.value })}
                                         required
-                                        className="h-8 text-xs rounded-none font-mono"
+                                        className="h-8 text-xs rounded-[5px] font-mono"
                                     />
                                 </div>
                             </div>
 
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
                                 <div>
-                                    <label className="block text-neutral-700 dark:text-neutral-300 font-bold mb-1">
+                                    <label className="block text-[var(--ink-2)] font-bold mb-1">
                                         Departemen Tujuan
                                     </label>
                                     <SearchableSelect
@@ -237,7 +237,7 @@ export const AssetTransferEdit: React.FC = () => {
                                 </div>
 
                                 <div>
-                                    <label className="block text-neutral-700 dark:text-neutral-300 font-bold mb-1">
+                                    <label className="block text-[var(--ink-2)] font-bold mb-1">
                                         Ruangan / Lokasi Tujuan Baru <span className="text-rose-500">*</span>
                                     </label>
                                     <RoomSelect
@@ -259,50 +259,50 @@ export const AssetTransferEdit: React.FC = () => {
 
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
                                 <div>
-                                    <label className="block text-neutral-700 dark:text-neutral-300 font-bold mb-1">
+                                    <label className="block text-[var(--ink-2)] font-bold mb-1">
                                         Petugas Penerima (PIC)
                                     </label>
                                     <Input
                                         value={form.received_by}
                                         onChange={(e) => setForm({ ...form, received_by: e.target.value })}
-                                        className="h-8 text-xs rounded-none"
+                                        className="h-8 text-xs rounded-[5px]"
                                     />
                                 </div>
 
                                 <div>
-                                    <label className="block text-neutral-700 dark:text-neutral-300 font-bold mb-1">
+                                    <label className="block text-[var(--ink-2)] font-bold mb-1">
                                         Alasan Mutasi
                                     </label>
                                     <Input
                                         value={form.reason}
                                         onChange={(e) => setForm({ ...form, reason: e.target.value })}
-                                        className="h-8 text-xs rounded-none"
+                                        className="h-8 text-xs rounded-[5px]"
                                     />
                                 </div>
                             </div>
 
                             <div>
-                                <label className="block text-neutral-700 dark:text-neutral-300 font-bold mb-1">
+                                <label className="block text-[var(--ink-2)] font-bold mb-1">
                                     Catatan
                                 </label>
                                 <textarea
                                     value={form.notes}
                                     onChange={(e) => setForm({ ...form, notes: e.target.value })}
                                     rows={2}
-                                    className="w-full text-xs p-2 rounded-none border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 focus:outline-none"
+                                    className="w-full text-xs p-2 rounded-[5px] border border-[var(--line)] bg-[var(--canvas)] focus:outline-none"
                                 />
                             </div>
                         </div>
                     </div>
 
                     {/* Footer Actions */}
-                    <div className="p-4 border-t border-neutral-200 dark:border-neutral-800 bg-neutral-50/50 dark:bg-neutral-900/30 flex items-center justify-end gap-2">
+                    <div className="p-4 border-t border-[var(--line)] bg-[var(--subtle)] flex items-center justify-end gap-2">
                         <Link to={`/aset/assets/transfers/${id}`}>
                             <Button
                                 type="button"
                                 variant="outline"
                                 size="sm"
-                                className="rounded-none h-8 text-xs border border-neutral-200 dark:border-neutral-800"
+                                className="rounded-[5px] h-8 text-xs border border-[var(--line)]"
                             >
                                 Batal
                             </Button>
@@ -312,7 +312,7 @@ export const AssetTransferEdit: React.FC = () => {
                                 type="submit"
                                 disabled={submitting}
                                 size="sm"
-                                className="bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 hover:bg-neutral-800 rounded-none h-8 px-4 text-xs font-semibold gap-1.5 shadow-none"
+                                className="bg-[var(--wa)] text-white hover:bg-[var(--wa-hover)] rounded-[5px] h-8 px-4 text-xs font-semibold gap-1.5 shadow-none"
                             >
                                 <Save className="size-3.5" />
                                 <span>{submitting ? 'Menyimpan...' : 'Simpan Perubahan'}</span>

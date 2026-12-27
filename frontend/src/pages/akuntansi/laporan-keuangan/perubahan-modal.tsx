@@ -96,27 +96,27 @@ export default function LaporanPerubahanModal() {
         <AppLayout breadcrumbs={breadcrumbs}>
             <div className="w-full max-w-full">
                 {/* ─── Satu Kontainer Card Utuh (Single Unified Card Container) ──── */}
-                <div className="w-full border border-neutral-200 dark:border-neutral-800 rounded-none bg-white dark:bg-neutral-950 overflow-hidden shadow-none">
+                <div className="w-full border border-[var(--line)] rounded-[6px] bg-[var(--canvas)] overflow-hidden shadow-none">
                     {/* 1. Header Bar: Icon-Only Back Button + Title on Left, Empty beside Title */}
-                    <div className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950">
+                    <div className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--line)] bg-[var(--canvas)]">
                         <div className="flex items-center gap-3">
                             <Button
                                 type="button"
                                 variant="outline"
                                 size="sm"
                                 onClick={() => navigate('/akuntansi/laporan-keuangan')}
-                                className="h-8 w-8 p-0 rounded-none border border-neutral-200 dark:border-neutral-800 shadow-none text-neutral-700 dark:text-neutral-300"
+                                className="h-8 w-8 p-0 rounded-[5px] border border-[var(--line)] shadow-none text-[var(--ink-2)]"
                                 title="Kembali ke Daftar Laporan"
                             >
                                 <ArrowLeft className="size-4" />
                             </Button>
 
-                            <div className="size-8 bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 flex items-center justify-center font-bold text-sm shrink-0">
+                            <div className="size-8 rounded-[6px] bg-[var(--wa-tint)] text-[var(--wa)] border border-[var(--wa)]/15 flex items-center justify-center font-bold text-sm shrink-0">
                                 <Scale className="size-4" />
                             </div>
 
                             <div>
-                                <h1 className="text-sm font-bold uppercase tracking-tight text-neutral-900 dark:text-white">
+                                <h1 className="text-sm font-bold uppercase tracking-tight text-[var(--ink)]">
                                     Laporan Perubahan Modal (Statement of Changes in Equity)
                                 </h1>
                                 <p className="text-[11px] text-neutral-500 font-mono">
@@ -136,7 +136,7 @@ export default function LaporanPerubahanModal() {
                                 size="sm"
                                 onClick={fetchData}
                                 disabled={loading}
-                                className="h-8 rounded-none border border-neutral-200 dark:border-neutral-800 text-xs px-2.5 shadow-none"
+                                className="h-8 rounded-[5px] border border-[var(--line)] text-xs px-2.5 shadow-none"
                                 title="Segarkan Data"
                             >
                                 <RefreshCw className={cn('size-3.5', loading && 'animate-spin')} />
@@ -145,14 +145,14 @@ export default function LaporanPerubahanModal() {
                     </div>
 
                     {/* 2. Shaded Filter Strip */}
-                    <div className="border-b border-neutral-200 dark:border-neutral-800 bg-neutral-50/70 dark:bg-neutral-900/40 px-4 py-2.5 flex flex-col md:flex-row md:items-center justify-between gap-3">
+                    <div className="border-b border-[var(--line)] bg-neutral-50/70 dark:bg-neutral-900/40 px-4 py-2.5 flex flex-col md:flex-row md:items-center justify-between gap-3">
                         <div className="flex items-center gap-3">
-                            <label className="flex items-center gap-2 text-xs text-neutral-700 dark:text-neutral-300 font-medium cursor-pointer select-none">
+                            <label className="flex items-center gap-2 text-xs text-[var(--ink-2)] font-medium cursor-pointer select-none">
                                 <input
                                     type="checkbox"
                                     checked={includePenyesuaian}
                                     onChange={(e) => setIncludePenyesuaian(e.target.checked)}
-                                    className="rounded-none border-neutral-300 dark:border-neutral-700 text-neutral-900 focus:ring-0 size-3.5"
+                                    className="rounded-[5px] border-neutral-300 dark:border-neutral-700 text-neutral-900 focus:ring-0 size-3.5"
                                 />
                                 <span>Sertakan Jurnal Penyesuaian (AJP)</span>
                             </label>
@@ -169,23 +169,23 @@ export default function LaporanPerubahanModal() {
                                 type="date"
                                 value={startDate}
                                 onChange={(e) => setStartDate(e.target.value)}
-                                className="h-8 w-36 text-xs rounded-none border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-none font-mono"
+                                className="h-8 w-36 text-xs rounded-[5px] border-[var(--line)] bg-[var(--canvas)] shadow-none font-mono"
                             />
                             <span className="text-[11px] font-mono text-neutral-400">s/d</span>
                             <Input
                                 type="date"
                                 value={endDate}
                                 onChange={(e) => setEndDate(e.target.value)}
-                                className="h-8 w-36 text-xs rounded-none border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-none font-mono"
+                                className="h-8 w-36 text-xs rounded-[5px] border-[var(--line)] bg-[var(--canvas)] shadow-none font-mono"
                             />
                         </div>
                     </div>
 
                     {/* 3. Summary Metric Cards (KPI) */}
-                    <div className="p-4 border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950">
+                    <div className="p-4 border-b border-[var(--line)] bg-[var(--canvas)]">
                         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
                             {/* Saldo Awal Modal */}
-                            <div className="p-3 border border-neutral-200 dark:border-neutral-800 bg-neutral-50/50 dark:bg-neutral-900/40">
+                            <div className="p-3 border border-[var(--line)] bg-neutral-50/50 dark:bg-neutral-900/40">
                                 <div className="flex items-center justify-between text-neutral-500 mb-1">
                                     <span className="text-[11px] font-semibold uppercase tracking-wider font-mono">
                                         Saldo Awal Modal
@@ -194,7 +194,7 @@ export default function LaporanPerubahanModal() {
                                 </div>
                                 <div className={cn(
                                     'text-sm font-bold font-mono',
-                                    saldoAwalModal < 0 ? 'text-rose-600 dark:text-rose-400 font-semibold' : 'text-neutral-900 dark:text-neutral-100'
+                                    saldoAwalModal < 0 ? 'text-rose-600 dark:text-rose-400 font-semibold' : 'text-[var(--ink)]'
                                 )}>
                                     {formatRupiah(saldoAwalModal)}
                                 </div>
@@ -204,7 +204,7 @@ export default function LaporanPerubahanModal() {
                             </div>
 
                             {/* Laba Ditahan */}
-                            <div className="p-3 border border-neutral-200 dark:border-neutral-800 bg-neutral-50/50 dark:bg-neutral-900/40">
+                            <div className="p-3 border border-[var(--line)] bg-neutral-50/50 dark:bg-neutral-900/40">
                                 <div className="flex items-center justify-between text-neutral-500 mb-1">
                                     <span className="text-[11px] font-semibold uppercase tracking-wider font-mono">
                                         Laba Ditahan
@@ -223,7 +223,7 @@ export default function LaporanPerubahanModal() {
                             </div>
 
                             {/* Laba Rugi Periode */}
-                            <div className="p-3 border border-neutral-200 dark:border-neutral-800 bg-neutral-50/50 dark:bg-neutral-900/40">
+                            <div className="p-3 border border-[var(--line)] bg-neutral-50/50 dark:bg-neutral-900/40">
                                 <div className="flex items-center justify-between text-neutral-500 mb-1">
                                     <span className="text-[11px] font-semibold uppercase tracking-wider font-mono">
                                         Laba/Rugi Berjalan
@@ -250,14 +250,14 @@ export default function LaporanPerubahanModal() {
                             </div>
 
                             {/* Mutasi Modal Bersih */}
-                            <div className="p-3 border border-neutral-200 dark:border-neutral-800 bg-neutral-50/50 dark:bg-neutral-900/40">
+                            <div className="p-3 border border-[var(--line)] bg-neutral-50/50 dark:bg-neutral-900/40">
                                 <div className="flex items-center justify-between text-neutral-500 mb-1">
                                     <span className="text-[11px] font-semibold uppercase tracking-wider font-mono">
                                         Investasi / (Prive)
                                     </span>
                                     <Scale className="size-3.5 text-neutral-400" />
                                 </div>
-                                <div className="text-sm font-bold font-mono text-neutral-900 dark:text-neutral-100">
+                                <div className="text-sm font-bold font-mono text-[var(--ink)]">
                                     {formatRupiah(tambahanInvestasi - penarikan)}
                                 </div>
                                 <span className="text-[11px] text-neutral-400 font-mono block mt-0.5">
@@ -287,10 +287,10 @@ export default function LaporanPerubahanModal() {
                     </div>
 
                     {/* 4. Format Laporan Perubahan Modal Formal (Sesuai SAK ETAP) */}
-                    <div className="p-4 border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950">
-                        <div className="border border-neutral-200 dark:border-neutral-800 overflow-hidden">
-                            <div className="px-4 py-2.5 bg-neutral-100/70 dark:bg-neutral-900/80 border-b border-neutral-200 dark:border-neutral-800 flex items-center justify-between">
-                                <span className="text-xs font-bold uppercase tracking-wider text-neutral-800 dark:text-neutral-200">
+                    <div className="p-4 border-b border-[var(--line)] bg-[var(--canvas)]">
+                        <div className="border border-[var(--line)] overflow-hidden">
+                            <div className="px-4 py-2.5 bg-neutral-100/70 dark:bg-neutral-900/80 border-b border-[var(--line)] flex items-center justify-between">
+                                <span className="text-xs font-bold uppercase tracking-wider text-[var(--ink)]">
                                     Ringkasan Perhitungan Perubahan Modal
                                 </span>
                                 <span className="text-[11px] text-neutral-500 font-mono">
@@ -298,11 +298,11 @@ export default function LaporanPerubahanModal() {
                                 </span>
                             </div>
 
-                            <div className="divide-y divide-neutral-100 dark:divide-neutral-900 text-sm">
+                            <div className="divide-y divide-[var(--line)] text-sm">
                                 {/* Baris 1: Saldo Awal Modal */}
                                 <div className="px-4 py-3 flex items-center justify-between hover:bg-neutral-50/50 dark:hover:bg-neutral-900/40">
                                     <div>
-                                        <span className="font-semibold text-neutral-900 dark:text-neutral-100 block">
+                                        <span className="font-semibold text-[var(--ink)] block">
                                             1. Saldo Awal Modal
                                         </span>
                                         <span className="text-xs text-neutral-500">
@@ -311,7 +311,7 @@ export default function LaporanPerubahanModal() {
                                     </div>
                                     <span className={cn(
                                         'font-mono font-bold text-sm',
-                                        saldoAwalModal < 0 ? 'text-rose-600 dark:text-rose-400 font-semibold' : 'text-neutral-900 dark:text-neutral-100'
+                                        saldoAwalModal < 0 ? 'text-rose-600 dark:text-rose-400 font-semibold' : 'text-[var(--ink)]'
                                     )}>
                                         {formatRupiah(saldoAwalModal)}
                                     </span>
@@ -336,7 +336,7 @@ export default function LaporanPerubahanModal() {
                                             )}
                                             <div>
                                                 <div className="flex items-center gap-2">
-                                                    <span className="font-semibold text-neutral-900 dark:text-neutral-100">
+                                                    <span className="font-semibold text-[var(--ink)]">
                                                         2. Laba Ditahan (Retained Earnings)
                                                     </span>
                                                     {detailLabaDitahan.length > 0 && (
@@ -360,26 +360,26 @@ export default function LaporanPerubahanModal() {
 
                                     {/* Collapsible Monthly Retained Earnings */}
                                     {expandedLabaDitahan && detailLabaDitahan.length > 0 && (
-                                        <div className="px-6 py-3 border-t border-neutral-200 dark:border-neutral-800 bg-neutral-50/70 dark:bg-neutral-900/40">
-                                            <div className="text-xs font-bold uppercase tracking-wider text-neutral-600 dark:text-neutral-400 mb-2">
+                                        <div className="px-6 py-3 border-t border-[var(--line)] bg-neutral-50/70 dark:bg-neutral-900/40">
+                                            <div className="text-xs font-bold uppercase tracking-wider text-[var(--ink-2)] mb-2">
                                                 Rincian Laba Ditahan per Bulan
                                             </div>
-                                            <table className="w-full text-xs border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950">
+                                            <table className="w-full text-xs border border-[var(--line)] bg-[var(--canvas)]">
                                                 <thead>
-                                                    <tr className="border-b border-neutral-200 dark:border-neutral-800 bg-neutral-100/60 dark:bg-neutral-900/60 text-[11px] font-semibold text-neutral-500 uppercase tracking-wider">
+                                                    <tr className="border-b border-[var(--line)] bg-neutral-100/60 dark:bg-neutral-900/60 text-[11px] font-semibold text-neutral-500 uppercase tracking-wider">
                                                         <th className="py-2 px-3 text-left w-36">Bulan & Tahun</th>
                                                         <th className="py-2 px-3 text-left">Rentang Tanggal</th>
                                                         <th className="py-2 px-3 text-right w-44">Laba / (Rugi) Bersih</th>
                                                         <th className="py-2 px-3 text-right w-44">Saldo Akumulasi</th>
                                                     </tr>
                                                 </thead>
-                                                <tbody className="divide-y divide-neutral-100 dark:divide-neutral-900 font-mono">
+                                                <tbody className="divide-y divide-[var(--line)] font-mono">
                                                     {detailLabaDitahan.map((m, mIdx) => {
                                                         const mLR = Number(m.laba_rugi || 0);
                                                         const mAkum = Number(m.saldo_akumulasi || 0);
                                                         return (
                                                             <tr key={mIdx} className="hover:bg-neutral-50 dark:hover:bg-neutral-900/30">
-                                                                <td className="py-2 px-3 font-semibold text-neutral-800 dark:text-neutral-200">
+                                                                <td className="py-2 px-3 font-semibold text-[var(--ink)]">
                                                                     {m.bulan}
                                                                 </td>
                                                                 <td className="py-2 px-3 text-neutral-500">
@@ -393,7 +393,7 @@ export default function LaporanPerubahanModal() {
                                                                 </td>
                                                                 <td className={cn(
                                                                     'py-2 px-3 text-right font-bold',
-                                                                    mAkum < 0 ? 'text-rose-600 dark:text-rose-400 font-semibold' : 'text-neutral-900 dark:text-white'
+                                                                    mAkum < 0 ? 'text-rose-600 dark:text-rose-400 font-semibold' : 'text-[var(--ink)]'
                                                                 )}>
                                                                     {formatRupiah(mAkum)}
                                                                 </td>
@@ -409,7 +409,7 @@ export default function LaporanPerubahanModal() {
                                 {/* Baris 3: Laba / Rugi Bersih Periode Berjalan */}
                                 <div className="px-4 py-3 flex items-center justify-between hover:bg-neutral-50/50 dark:hover:bg-neutral-900/40">
                                     <div>
-                                        <span className="font-semibold text-neutral-900 dark:text-neutral-100 block">
+                                        <span className="font-semibold text-[var(--ink)] block">
                                             3. Laba / (Rugi) Bersih Periode Berjalan
                                         </span>
                                         <span className="text-xs text-neutral-500">
@@ -427,14 +427,14 @@ export default function LaporanPerubahanModal() {
                                 {/* Baris 4: Tambahan Investasi Modal */}
                                 <div className="px-4 py-3 flex items-center justify-between hover:bg-neutral-50/50 dark:hover:bg-neutral-900/40">
                                     <div>
-                                        <span className="font-semibold text-neutral-900 dark:text-neutral-100 block">
+                                        <span className="font-semibold text-[var(--ink)] block">
                                             4. Tambahan Investasi Modal (Setoran Modal)
                                         </span>
                                         <span className="text-xs text-neutral-500">
                                             Tambahan setoran modal pemilik selama periode berjalan
                                         </span>
                                     </div>
-                                    <span className="font-mono font-bold text-sm text-neutral-900 dark:text-neutral-100">
+                                    <span className="font-mono font-bold text-sm text-[var(--ink)]">
                                         {formatRupiah(tambahanInvestasi)}
                                     </span>
                                 </div>
@@ -442,7 +442,7 @@ export default function LaporanPerubahanModal() {
                                 {/* Baris 5: Penarikan Modal / Prive */}
                                 <div className="px-4 py-3 flex items-center justify-between hover:bg-neutral-50/50 dark:hover:bg-neutral-900/40">
                                     <div>
-                                        <span className="font-semibold text-neutral-900 dark:text-neutral-100 block">
+                                        <span className="font-semibold text-[var(--ink)] block">
                                             5. Penarikan Modal Pemilik (Prive / Dividen)
                                         </span>
                                         <span className="text-xs text-neutral-500">
@@ -460,7 +460,7 @@ export default function LaporanPerubahanModal() {
                                 {/* Baris 6: Saldo Akhir Modal (Total) */}
                                 <div className="px-4 py-3.5 bg-neutral-100/70 dark:bg-neutral-900/90 flex items-center justify-between border-t-2 border-neutral-300 dark:border-neutral-700">
                                     <div>
-                                        <span className="font-bold text-sm uppercase tracking-wide text-neutral-900 dark:text-white block">
+                                        <span className="font-bold text-sm uppercase tracking-wide text-[var(--ink)] block">
                                             Saldo Akhir Modal (Total Ekuitas Pemilik)
                                         </span>
                                         <span className="text-xs text-neutral-500">
@@ -469,7 +469,7 @@ export default function LaporanPerubahanModal() {
                                     </div>
                                     <span className={cn(
                                         'font-mono font-bold text-base',
-                                        saldoAkhirModal < 0 ? 'text-rose-600 dark:text-rose-400 font-semibold' : 'text-neutral-900 dark:text-white'
+                                        saldoAkhirModal < 0 ? 'text-rose-600 dark:text-rose-400 font-semibold' : 'text-[var(--ink)]'
                                     )}>
                                         {formatRupiah(saldoAkhirModal)}
                                     </span>
@@ -479,10 +479,10 @@ export default function LaporanPerubahanModal() {
                     </div>
 
                     {/* 5. Detail Mutasi per Rekening Modal / Ekuitas */}
-                    <div className="p-4 bg-white dark:bg-neutral-950">
-                        <div className="border border-neutral-200 dark:border-neutral-800 overflow-hidden">
-                            <div className="px-4 py-2.5 bg-neutral-100/70 dark:bg-neutral-900/80 border-b border-neutral-200 dark:border-neutral-800">
-                                <span className="text-xs font-bold uppercase tracking-wider text-neutral-800 dark:text-neutral-200">
+                    <div className="p-4 bg-[var(--canvas)]">
+                        <div className="border border-[var(--line)] overflow-hidden">
+                            <div className="px-4 py-2.5 bg-neutral-100/70 dark:bg-neutral-900/80 border-b border-[var(--line)]">
+                                <span className="text-xs font-bold uppercase tracking-wider text-[var(--ink)]">
                                     Rincian Per Rekening Buku Besar Modal & Ekuitas
                                 </span>
                             </div>
@@ -490,7 +490,7 @@ export default function LaporanPerubahanModal() {
                             <div className="overflow-x-auto">
                                 <table className="w-full text-sm border-collapse">
                                     <thead>
-                                        <tr className="border-b border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900 text-xs font-bold text-neutral-700 dark:text-neutral-300 uppercase tracking-wider">
+                                        <tr className="border-b border-[var(--line)] bg-neutral-50 dark:bg-neutral-900 text-xs font-bold text-[var(--ink-2)] uppercase tracking-wider">
                                             <th className="py-2.5 px-3 text-left w-12">#</th>
                                             <th className="py-2.5 px-3 text-left w-36">Kode Akun</th>
                                             <th className="py-2.5 px-3 text-left">Nama Rekening Modal</th>
@@ -499,7 +499,7 @@ export default function LaporanPerubahanModal() {
                                             <th className="py-2.5 px-3 text-right w-44">Saldo Akhir</th>
                                         </tr>
                                     </thead>
-                                    <tbody className="divide-y divide-neutral-100 dark:divide-neutral-900">
+                                    <tbody className="divide-y divide-[var(--line)]">
                                         {loading ? (
                                             <tr>
                                                 <td colSpan={6} className="py-10 text-center text-neutral-500 text-sm">
@@ -525,16 +525,16 @@ export default function LaporanPerubahanModal() {
                                                             {idx + 1}
                                                         </td>
                                                         <td className="py-2.5 px-3">
-                                                            <span className="font-mono text-xs font-bold px-2 py-0.5 bg-neutral-100 text-neutral-800 dark:bg-neutral-800 dark:text-neutral-200 border border-neutral-300 dark:border-neutral-700 rounded-none inline-block">
+                                                            <span className="font-mono text-xs font-bold px-2 py-0.5 bg-neutral-100 text-neutral-800 dark:bg-neutral-800 dark:text-neutral-200 border border-neutral-300 dark:border-neutral-700 rounded-[5px] inline-block">
                                                                 {item.akun.kode_akun}
                                                             </span>
                                                         </td>
-                                                        <td className="py-2.5 px-3 font-semibold text-neutral-900 dark:text-neutral-100">
+                                                        <td className="py-2.5 px-3 font-semibold text-[var(--ink)]">
                                                             {item.akun.nama_akun}
                                                         </td>
                                                         <td className={cn(
                                                             'py-2.5 px-3 text-right font-mono font-medium tabular-nums',
-                                                            sAwal < 0 ? 'text-rose-600 dark:text-rose-400 font-semibold' : 'text-neutral-700 dark:text-neutral-300'
+                                                            sAwal < 0 ? 'text-rose-600 dark:text-rose-400 font-semibold' : 'text-[var(--ink-2)]'
                                                         )}>
                                                             {formatRupiah(sAwal)}
                                                         </td>
@@ -546,7 +546,7 @@ export default function LaporanPerubahanModal() {
                                                         </td>
                                                         <td className={cn(
                                                             'py-2.5 px-3 text-right font-mono font-bold tabular-nums',
-                                                            sAkhir < 0 ? 'text-rose-600 dark:text-rose-400 font-semibold' : 'text-neutral-900 dark:text-white'
+                                                            sAkhir < 0 ? 'text-rose-600 dark:text-rose-400 font-semibold' : 'text-[var(--ink)]'
                                                         )}>
                                                             {formatRupiah(sAkhir)}
                                                         </td>

@@ -161,14 +161,14 @@ export const RoomSelect: React.FC<RoomSelectProps> = ({
                     disabled={disabled}
                     onClick={() => setModalOpen(true)}
                     title="Tambah Master Ruangan Baru"
-                    className="h-8 w-8 shrink-0 rounded-none border-l-0 border-neutral-200 dark:border-neutral-800 bg-neutral-50 hover:bg-neutral-100 dark:bg-neutral-900 dark:hover:bg-neutral-800 text-neutral-700 dark:text-neutral-200"
+                    className="h-8 w-8 shrink-0 rounded-[5px] border-l-0 border-[var(--line)] bg-neutral-50 hover:bg-[var(--rail)] dark:hover:bg-neutral-800 text-neutral-700 dark:text-neutral-200"
                 >
                     <Plus className="size-3.5" />
                 </Button>
             </div>
 
             <Dialog open={modalOpen} onOpenChange={setModalOpen}>
-                <DialogContent className="sm:max-w-md rounded-none border-neutral-200 dark:border-neutral-800 p-5">
+                <DialogContent className="sm:max-w-md rounded-[5px] border-[var(--line)] p-5">
                     <DialogHeader>
                         <DialogTitle className="text-sm font-bold uppercase tracking-wider flex items-center gap-2">
                             <DoorOpen className="size-4" />
@@ -181,51 +181,51 @@ export const RoomSelect: React.FC<RoomSelectProps> = ({
 
                     <div className="space-y-3 text-xs py-1">
                         <div>
-                            <label className="block text-neutral-700 dark:text-neutral-300 font-bold mb-1">
+                            <label className="block text-[var(--ink-2)] font-bold mb-1">
                                 Nama Ruangan <span className="text-rose-500">*</span>
                             </label>
                             <Input
                                 value={quickForm.name}
                                 onChange={(e) => setQuickForm({ ...quickForm, name: e.target.value })}
                                 placeholder="Contoh: RUANG PENDAFTARAN / POLI UMUM"
-                                className="h-8 text-xs rounded-none"
+                                className="h-8 text-xs rounded-[5px]"
                                 autoFocus
                             />
                         </div>
 
                         <div className="grid grid-cols-2 gap-3">
                             <div>
-                                <label className="block text-neutral-700 dark:text-neutral-300 font-bold mb-1">
+                                <label className="block text-[var(--ink-2)] font-bold mb-1">
                                     Gedung / Area
                                 </label>
                                 <Input
                                     value={quickForm.building}
                                     onChange={(e) => setQuickForm({ ...quickForm, building: e.target.value })}
                                     placeholder="Contoh: Gedung Utama"
-                                    className="h-8 text-xs rounded-none"
+                                    className="h-8 text-xs rounded-[5px]"
                                 />
                             </div>
                             <div>
-                                <label className="block text-neutral-700 dark:text-neutral-300 font-bold mb-1">
+                                <label className="block text-[var(--ink-2)] font-bold mb-1">
                                     Lantai
                                 </label>
                                 <Input
                                     value={quickForm.floor}
                                     onChange={(e) => setQuickForm({ ...quickForm, floor: e.target.value })}
                                     placeholder="Contoh: Lantai 1"
-                                    className="h-8 text-xs rounded-none"
+                                    className="h-8 text-xs rounded-[5px]"
                                 />
                             </div>
                         </div>
 
                         <div>
-                            <label className="block text-neutral-700 dark:text-neutral-300 font-bold mb-1">
+                            <label className="block text-[var(--ink-2)] font-bold mb-1">
                                 Unit / Departemen Terkait
                             </label>
                             <select
                                 value={quickForm.department_id}
                                 onChange={(e) => setQuickForm({ ...quickForm, department_id: e.target.value })}
-                                className="h-8 w-full text-xs rounded-none border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 px-2.5 font-mono focus:outline-none focus:ring-1 focus:ring-neutral-400"
+                                className="h-8 w-full text-xs rounded-[5px] border border-[var(--line)] bg-[var(--canvas)] px-2.5 font-mono focus:outline-none focus:ring-1 focus:ring-neutral-400"
                             >
                                 <option value="">-- Pilih Departemen (Opsional) --</option>
                                 {departments.map((d) => (
@@ -238,14 +238,14 @@ export const RoomSelect: React.FC<RoomSelectProps> = ({
                         </div>
 
                         <div>
-                            <label className="block text-neutral-700 dark:text-neutral-300 font-bold mb-1">
+                            <label className="block text-[var(--ink-2)] font-bold mb-1">
                                 Keterangan
                             </label>
                             <Input
                                 value={quickForm.description}
                                 onChange={(e) => setQuickForm({ ...quickForm, description: e.target.value })}
                                 placeholder="Catatan tambahan lokasi..."
-                                className="h-8 text-xs rounded-none"
+                                className="h-8 text-xs rounded-[5px]"
                             />
                         </div>
                     </div>
@@ -255,7 +255,7 @@ export const RoomSelect: React.FC<RoomSelectProps> = ({
                             type="button"
                             variant="outline"
                             onClick={() => setModalOpen(false)}
-                            className="h-8 text-xs rounded-none"
+                            className="h-8 text-xs rounded-[5px]"
                             disabled={saving}
                         >
                             Batal
@@ -264,7 +264,7 @@ export const RoomSelect: React.FC<RoomSelectProps> = ({
                             type="button"
                             onClick={handleCreateRoom}
                             disabled={saving}
-                            className="h-8 text-xs rounded-none bg-neutral-900 text-white hover:bg-neutral-800 dark:bg-white dark:text-neutral-900"
+                            className="h-8 text-xs rounded-[5px] bg-neutral-900 text-white hover:bg-neutral-800 dark:bg-white dark:text-neutral-900"
                         >
                             {saving ? 'Menyimpan...' : 'Simpan & Pilih'}
                         </Button>

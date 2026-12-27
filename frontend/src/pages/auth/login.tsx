@@ -323,7 +323,7 @@ export const LoginPage: React.FC = () => {
                         <span className="text-xl font-bold text-white tracking-tight">{appName}</span>
                     </div>
 
-                    <div className="bg-background/95 lg:bg-transparent backdrop-blur-xl lg:backdrop-blur-none rounded-2xl lg:rounded-none p-8 lg:p-0 border border-border/50 lg:border-0 shadow-xl lg:shadow-none">
+                    <div className="bg-background/95 lg:bg-transparent backdrop-blur-xl lg:backdrop-blur-none rounded-2xl lg:rounded-[5px] p-8 lg:p-0 border border-border/50 lg:border-0 shadow-xl lg:shadow-none">
                         {/* Header */}
                         <div className="mb-8">
                             <h2 className="text-2xl font-bold tracking-tight">Selamat datang</h2>

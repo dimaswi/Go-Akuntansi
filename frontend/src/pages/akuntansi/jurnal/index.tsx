@@ -134,15 +134,15 @@ export default function JurnalIndex() {
         <AppLayout breadcrumbs={breadcrumbs}>
             <div className="w-full max-w-full">
                 {/* ─── Satu Kontainer Card Utuh (Single Unified Card Container) ──── */}
-                <div className="w-full border border-neutral-200 dark:border-neutral-800 rounded-none bg-white dark:bg-neutral-950 overflow-hidden shadow-none">
+                <div className="w-full border border-[var(--line)] rounded-[6px] bg-[var(--canvas)] overflow-hidden shadow-none">
                     {/* 1. Header Bar: Title on Left, Action Buttons on Right */}
-                    <div className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950">
+                    <div className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--line)] bg-[var(--canvas)]">
                         <div className="flex items-center gap-2.5">
-                            <div className="size-8 bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 flex items-center justify-center font-bold text-sm shrink-0">
+                            <div className="size-8 rounded-[6px] bg-[var(--wa-tint)] text-[var(--wa)] border border-[var(--wa)]/15 flex items-center justify-center font-bold text-sm shrink-0">
                                 <BookOpen className="size-4" />
                             </div>
                             <div>
-                                <h1 className="text-sm font-bold uppercase tracking-tight text-neutral-900 dark:text-white">
+                                <h1 className="text-sm font-bold uppercase tracking-tight text-[var(--ink)]">
                                     Jurnal Transaksi (General Journal)
                                 </h1>
                                 <p className="text-[11px] text-neutral-500 font-mono flex items-center gap-1.5">
@@ -164,7 +164,7 @@ export default function JurnalIndex() {
                                     variant="ghost"
                                     size="sm"
                                     onClick={handleReset}
-                                    className="h-8 text-xs text-neutral-500 hover:text-neutral-900 dark:hover:text-neutral-100 gap-1 px-2.5 rounded-none"
+                                    className="h-8 text-xs text-neutral-500 hover:text-neutral-900 dark:hover:text-neutral-100 gap-1 px-2.5 rounded-[5px]"
                                     title="Reset semua filter ke default"
                                 >
                                     <RotateCcw className="size-3.5" />
@@ -178,7 +178,7 @@ export default function JurnalIndex() {
                                 size="sm"
                                 onClick={() => fetchJournals()}
                                 disabled={loading}
-                                className="h-8 rounded-none border border-neutral-200 dark:border-neutral-800 text-xs px-2.5 shadow-none"
+                                className="h-8 rounded-[5px] border border-[var(--line)] text-xs px-2.5 shadow-none"
                                 title="Segarkan Data"
                             >
                                 <RefreshCw className={cn('size-3.5', loading && 'animate-spin')} />
@@ -187,7 +187,7 @@ export default function JurnalIndex() {
                             <Can permission="akuntansi.jurnal.create">
                                 <Button
                                     size="sm"
-                                    className="bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 hover:bg-neutral-800 rounded-none h-8 px-3 text-xs font-semibold gap-1.5 shadow-none"
+                                    className="bg-[var(--wa)] text-white hover:bg-[var(--wa-hover)] rounded-[5px] h-8 px-3 text-xs font-semibold gap-1.5 shadow-none"
                                     onClick={() => navigate('/akuntansi/jurnal/create')}
                                 >
                                     <Plus className="size-3.5" />
@@ -198,11 +198,11 @@ export default function JurnalIndex() {
                     </div>
 
                     {/* 2. Shaded Filter Strip */}
-                    <div className="border-b border-neutral-200 dark:border-neutral-800 bg-neutral-50/70 dark:bg-neutral-900/40 px-4 py-2.5">
+                    <div className="border-b border-[var(--line)] bg-neutral-50/70 dark:bg-neutral-900/40 px-4 py-2.5">
                         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                             {/* Search */}
                             <div>
-                                <label className="text-[11px] font-semibold text-neutral-600 dark:text-neutral-400 uppercase tracking-wider block mb-1">
+                                <label className="text-[11px] font-semibold text-[var(--ink-2)] uppercase tracking-wider block mb-1">
                                     Cari No. Jurnal / Keterangan
                                 </label>
                                 <div className="relative">
@@ -215,14 +215,14 @@ export default function JurnalIndex() {
                                             setSearchTerm(e.target.value);
                                             setPage(1);
                                         }}
-                                        className="h-8 pl-8 text-xs rounded-none border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-none"
+                                        className="h-8 pl-8 text-xs rounded-[5px] border-[var(--line)] bg-[var(--canvas)] shadow-none"
                                     />
                                 </div>
                             </div>
 
                             {/* Status */}
                             <div>
-                                <label className="text-[11px] font-semibold text-neutral-600 dark:text-neutral-400 uppercase tracking-wider block mb-1">
+                                <label className="text-[11px] font-semibold text-[var(--ink-2)] uppercase tracking-wider block mb-1">
                                     Status
                                 </label>
                                 <NativeSearchableSelect
@@ -231,7 +231,7 @@ export default function JurnalIndex() {
                                         setStatusFilter(e.target.value);
                                         setPage(1);
                                     }}
-                                    className="h-8 w-full border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 px-2.5 text-xs text-neutral-900 dark:text-neutral-100 rounded-none shadow-none outline-none cursor-pointer font-medium"
+                                    className="h-8 w-full border border-[var(--line)] bg-[var(--canvas)] px-2.5 text-xs text-[var(--ink)] rounded-[5px] shadow-none outline-none cursor-pointer font-medium"
                                 >
                                     <option value="all">Semua Status</option>
                                     <option value="draft">Draft</option>
@@ -242,7 +242,7 @@ export default function JurnalIndex() {
 
                             {/* Tanggal Dari */}
                             <div>
-                                <label className="text-[11px] font-semibold text-neutral-600 dark:text-neutral-400 uppercase tracking-wider block mb-1">
+                                <label className="text-[11px] font-semibold text-[var(--ink-2)] uppercase tracking-wider block mb-1">
                                     Dari Tanggal
                                 </label>
                                 <Input
@@ -252,13 +252,13 @@ export default function JurnalIndex() {
                                         setTanggalDari(e.target.value);
                                         setPage(1);
                                     }}
-                                    className="h-8 text-xs rounded-none border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-none font-mono"
+                                    className="h-8 text-xs rounded-[5px] border-[var(--line)] bg-[var(--canvas)] shadow-none font-mono"
                                 />
                             </div>
 
                             {/* Tanggal Sampai */}
                             <div>
-                                <label className="text-[11px] font-semibold text-neutral-600 dark:text-neutral-400 uppercase tracking-wider block mb-1">
+                                <label className="text-[11px] font-semibold text-[var(--ink-2)] uppercase tracking-wider block mb-1">
                                     Sampai Tanggal
                                 </label>
                                 <Input
@@ -268,7 +268,7 @@ export default function JurnalIndex() {
                                         setTanggalSampai(e.target.value);
                                         setPage(1);
                                     }}
-                                    className="h-8 text-xs rounded-none border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-none font-mono"
+                                    className="h-8 text-xs rounded-[5px] border-[var(--line)] bg-[var(--canvas)] shadow-none font-mono"
                                 />
                             </div>
                         </div>
@@ -278,7 +278,7 @@ export default function JurnalIndex() {
                     <div className="overflow-x-auto">
                         <table className="w-full text-sm border-collapse">
                             <thead>
-                                <tr className="border-b border-neutral-200 dark:border-neutral-800 bg-neutral-100/70 dark:bg-neutral-900/80 text-xs font-bold text-neutral-700 dark:text-neutral-300 uppercase tracking-wider">
+                                <tr className="border-b border-[var(--line)] bg-neutral-100/70 dark:bg-neutral-900/80 text-xs font-bold text-[var(--ink-2)] uppercase tracking-wider">
                                     <th className="py-3 px-4 text-left w-12">No</th>
                                     <th className="py-3 px-4 text-left w-44">No. Jurnal</th>
                                     <th className="py-3 px-4 text-left w-32">Tanggal</th>
@@ -288,7 +288,7 @@ export default function JurnalIndex() {
                                     <th className="py-3 px-4 text-right w-36">Aksi</th>
                                 </tr>
                             </thead>
-                            <tbody className="divide-y divide-neutral-100 dark:divide-neutral-900">
+                            <tbody className="divide-y divide-[var(--line)]">
                                 {loading && journals.length === 0 ? (
                                     <tr>
                                         <td colSpan={7} className="py-14 text-center text-neutral-500 text-sm">
@@ -313,11 +313,11 @@ export default function JurnalIndex() {
                                                 {(page - 1) * perPage + idx + 1}
                                             </td>
                                             <td className="py-3 px-4">
-                                                <span className="font-mono text-xs font-bold px-2 py-0.5 bg-neutral-100 text-neutral-800 dark:bg-neutral-800 dark:text-neutral-200 border border-neutral-300 dark:border-neutral-700 rounded-none inline-block">
+                                                <span className="font-mono text-xs font-bold px-2 py-0.5 bg-neutral-100 text-neutral-800 dark:bg-neutral-800 dark:text-neutral-200 border border-neutral-300 dark:border-neutral-700 rounded-[5px] inline-block">
                                                     {j.nomor_jurnal}
                                                 </span>
                                             </td>
-                                            <td className="py-3 px-4 text-neutral-600 dark:text-neutral-400 font-mono text-sm">
+                                            <td className="py-3 px-4 text-[var(--ink-2)] font-mono text-sm">
                                                 {j.tanggal_transaksi
                                                     ? new Date(j.tanggal_transaksi).toLocaleDateString('id-ID', {
                                                         day: 'numeric',
@@ -327,7 +327,7 @@ export default function JurnalIndex() {
                                                     : '-'}
                                             </td>
                                             <td className="py-3 px-4">
-                                                <div className="font-semibold text-neutral-900 dark:text-neutral-100 text-sm leading-snug">
+                                                <div className="font-semibold text-[var(--ink)] text-sm leading-snug">
                                                     {j.keterangan || '—'}
                                                 </div>
                                                 {j.nomor_referensi && (
@@ -336,7 +336,7 @@ export default function JurnalIndex() {
                                                     </div>
                                                 )}
                                             </td>
-                                            <td className="py-3 px-4 text-right font-mono font-bold text-sm tabular-nums text-neutral-900 dark:text-neutral-100">
+                                            <td className="py-3 px-4 text-right font-mono font-bold text-sm tabular-nums text-[var(--ink)]">
                                                 {formatRupiah(j.total_debit)}
                                             </td>
                                             <td className="py-3 px-4 text-center">
@@ -352,7 +352,7 @@ export default function JurnalIndex() {
                                                         <Button
                                                             variant="outline"
                                                             size="icon"
-                                                            className="size-8 rounded-none border border-blue-200 text-blue-500 bg-blue-50/20 hover:bg-blue-100/50 hover:text-blue-600 p-0 shadow-none"
+                                                            className="size-8 rounded-[5px] border border-blue-200 text-blue-500 bg-blue-50/20 hover:bg-blue-100/50 hover:text-blue-600 p-0 shadow-none"
                                                             title="Lihat Detail"
                                                             onClick={() => navigate(`/akuntansi/jurnal/${j.id}`)}
                                                         >
@@ -366,7 +366,7 @@ export default function JurnalIndex() {
                                                                 <Button
                                                                     variant="outline"
                                                                     size="icon"
-                                                                    className="size-8 rounded-none border border-amber-200 text-amber-600 bg-amber-50/20 hover:bg-amber-100/50 hover:text-amber-700 p-0 shadow-none"
+                                                                    className="size-8 rounded-[5px] border border-amber-200 text-amber-600 bg-amber-50/20 hover:bg-amber-100/50 hover:text-amber-700 p-0 shadow-none"
                                                                     title="Edit"
                                                                     onClick={() => navigate(`/akuntansi/jurnal/${j.id}/edit`)}
                                                                 >
@@ -378,7 +378,7 @@ export default function JurnalIndex() {
                                                                 <Button
                                                                     variant="outline"
                                                                     size="icon"
-                                                                    className="size-8 rounded-none border border-emerald-200 text-emerald-600 bg-emerald-50/20 hover:bg-emerald-100/50 hover:text-emerald-700 p-0 shadow-none"
+                                                                    className="size-8 rounded-[5px] border border-emerald-200 text-emerald-600 bg-emerald-50/20 hover:bg-emerald-100/50 hover:text-emerald-700 p-0 shadow-none"
                                                                     title="Posting ke Buku Besar"
                                                                     onClick={() => handlePost(j.id)}
                                                                 >
@@ -390,7 +390,7 @@ export default function JurnalIndex() {
                                                                 <Button
                                                                     variant="outline"
                                                                     size="icon"
-                                                                    className="size-8 rounded-none border border-rose-200 text-rose-500 bg-rose-50/20 hover:bg-rose-100/50 hover:text-rose-600 p-0 shadow-none"
+                                                                    className="size-8 rounded-[5px] border border-rose-200 text-rose-500 bg-rose-50/20 hover:bg-rose-100/50 hover:text-rose-600 p-0 shadow-none"
                                                                     title="Hapus"
                                                                     onClick={() => setDeleteId(j.id)}
                                                                 >
@@ -406,7 +406,7 @@ export default function JurnalIndex() {
                                                                 <Button
                                                                     variant="outline"
                                                                     size="icon"
-                                                                    className="size-8 rounded-none border border-amber-200 text-amber-600 bg-amber-50/20 hover:bg-amber-100/50 hover:text-amber-700 p-0 shadow-none"
+                                                                    className="size-8 rounded-[5px] border border-amber-200 text-amber-600 bg-amber-50/20 hover:bg-amber-100/50 hover:text-amber-700 p-0 shadow-none"
                                                                     title="Batalkan Posting (Unpost ke Draft)"
                                                                     onClick={() => handleUnpost(j.id)}
                                                                 >
@@ -418,7 +418,7 @@ export default function JurnalIndex() {
                                                                 <Button
                                                                     variant="outline"
                                                                     size="icon"
-                                                                    className="size-8 rounded-none border border-purple-200 text-purple-600 bg-purple-50/20 hover:bg-purple-100/50 hover:text-purple-700 p-0 shadow-none"
+                                                                    className="size-8 rounded-[5px] border border-purple-200 text-purple-600 bg-purple-50/20 hover:bg-purple-100/50 hover:text-purple-700 p-0 shadow-none"
                                                                     title="Balik Jurnal (Reversal)"
                                                                     onClick={() => setReverseTarget(j)}
                                                                 >
@@ -434,7 +434,7 @@ export default function JurnalIndex() {
                                                                 <Button
                                                                     variant="outline"
                                                                     size="icon"
-                                                                    className="size-8 rounded-none border border-emerald-200 text-emerald-600 bg-emerald-50/20 hover:bg-emerald-100/50 hover:text-emerald-700 p-0 shadow-none"
+                                                                    className="size-8 rounded-[5px] border border-emerald-200 text-emerald-600 bg-emerald-50/20 hover:bg-emerald-100/50 hover:text-emerald-700 p-0 shadow-none"
                                                                     title="Posting Kembali ke Buku Besar"
                                                                     onClick={() => handlePost(j.id)}
                                                                 >
@@ -446,7 +446,7 @@ export default function JurnalIndex() {
                                                                 <Button
                                                                     variant="outline"
                                                                     size="icon"
-                                                                    className="size-8 rounded-none border border-amber-200 text-amber-600 bg-amber-50/20 hover:bg-amber-100/50 hover:text-amber-700 p-0 shadow-none"
+                                                                    className="size-8 rounded-[5px] border border-amber-200 text-amber-600 bg-amber-50/20 hover:bg-amber-100/50 hover:text-amber-700 p-0 shadow-none"
                                                                     title="Kembalikan ke Draft"
                                                                     onClick={() => handleUnpost(j.id)}
                                                                 >
@@ -465,7 +465,7 @@ export default function JurnalIndex() {
                     </div>
 
                     {/* 4. Pagination Footer Bar */}
-                    <div className="p-3 border-t border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-neutral-600 dark:text-neutral-400">
+                    <div className="p-3 border-t border-[var(--line)] bg-[var(--canvas)] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-[var(--ink-2)]">
                         <div className="flex items-center gap-2">
                             <span>Baris per halaman:</span>
                             <NativeSearchableSelect
@@ -474,7 +474,7 @@ export default function JurnalIndex() {
                                     setPerPage(Number(e.target.value));
                                     setPage(1);
                                 }}
-                                className="h-7 border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 px-2 text-xs rounded-none shadow-none cursor-pointer"
+                                className="h-7 border border-[var(--line)] bg-[var(--canvas)] px-2 text-xs rounded-[5px] shadow-none cursor-pointer"
                             >
                                 <option value={10}>10</option>
                                 <option value={20}>20</option>
@@ -494,7 +494,7 @@ export default function JurnalIndex() {
                                 size="sm"
                                 onClick={() => setPage(1)}
                                 disabled={page <= 1}
-                                className="h-7 w-7 p-0 rounded-none border-neutral-200 dark:border-neutral-800 shadow-none disabled:opacity-40"
+                                className="h-7 w-7 p-0 rounded-[5px] border-[var(--line)] shadow-none disabled:opacity-40"
                                 title="Halaman Pertama"
                             >
                                 <ChevronsLeft className="size-3.5" />
@@ -505,13 +505,13 @@ export default function JurnalIndex() {
                                 size="sm"
                                 onClick={() => setPage((p) => Math.max(1, p - 1))}
                                 disabled={page <= 1}
-                                className="h-7 w-7 p-0 rounded-none border-neutral-200 dark:border-neutral-800 shadow-none disabled:opacity-40"
+                                className="h-7 w-7 p-0 rounded-[5px] border-[var(--line)] shadow-none disabled:opacity-40"
                                 title="Halaman Sebelumnya"
                             >
                                 <ChevronLeft className="size-3.5" />
                             </Button>
 
-                            <span className="px-2 text-xs font-semibold text-neutral-900 dark:text-neutral-100">
+                            <span className="px-2 text-xs font-semibold text-[var(--ink)]">
                                 Hal {page} dari {totalPages}
                             </span>
 
@@ -521,7 +521,7 @@ export default function JurnalIndex() {
                                 size="sm"
                                 onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
                                 disabled={page >= totalPages}
-                                className="h-7 w-7 p-0 rounded-none border-neutral-200 dark:border-neutral-800 shadow-none disabled:opacity-40"
+                                className="h-7 w-7 p-0 rounded-[5px] border-[var(--line)] shadow-none disabled:opacity-40"
                                 title="Halaman Selanjutnya"
                             >
                                 <ChevronRight className="size-3.5" />
@@ -532,7 +532,7 @@ export default function JurnalIndex() {
                                 size="sm"
                                 onClick={() => setPage(totalPages)}
                                 disabled={page >= totalPages}
-                                className="h-7 w-7 p-0 rounded-none border-neutral-200 dark:border-neutral-800 shadow-none disabled:opacity-40"
+                                className="h-7 w-7 p-0 rounded-[5px] border-[var(--line)] shadow-none disabled:opacity-40"
                                 title="Halaman Terakhir"
                             >
                                 <ChevronsRight className="size-3.5" />
@@ -576,7 +576,7 @@ export default function JurnalIndex() {
                         reverseTarget ? (
                             <span>
                                 Apakah Anda yakin ingin membalik (reverse) jurnal transaksi{' '}
-                                <strong className="text-neutral-900 dark:text-neutral-100 font-semibold font-mono">
+                                <strong className="text-[var(--ink)] font-semibold font-mono">
                                     "{reverseTarget.nomor_jurnal}"
                                 </strong>
                                 ? Status jurnal akan diubah menjadi REVERSED dan saldonya tidak akan dihitung lagi pada laporan keuangan.

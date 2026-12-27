@@ -131,25 +131,25 @@ export default function AccountPage() {
     return (
         <AppLayout breadcrumbs={breadcrumbs}>
             <div className="w-full max-w-full space-y-4">
-                {/* ─── Unified Card Container: KOTAK (rounded-none border border-neutral-200) ─── */}
-                <div className="w-full border border-neutral-200 dark:border-neutral-800 rounded-none bg-white dark:bg-neutral-950 shadow-none">
+                {/* ─── Unified Card Container: KOTAK (rounded-[5px] border border-neutral-200) ─── */}
+                <div className="w-full border border-[var(--line)] rounded-[6px] bg-[var(--canvas)] shadow-none">
 
                     {/* ─── Card Header: Kembali + Icon + Title (Left) ──────── */}
-                    <div className="px-4 py-3 flex items-center justify-between border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950">
+                    <div className="px-4 py-3 flex items-center justify-between border-b border-[var(--line)] bg-[var(--canvas)]">
                         <div className="flex items-center gap-3">
                             <Button
                                 type="button"
                                 variant="outline"
                                 size="sm"
                                 onClick={() => navigate(-1)}
-                                className="h-8 rounded-none border border-neutral-200 bg-white dark:bg-neutral-900 text-xs font-medium gap-1 px-2.5 text-neutral-700 dark:text-neutral-200 hover:bg-neutral-50 shadow-none"
+                                className="h-8 rounded-[5px] border border-neutral-200 bg-[var(--canvas)] text-xs font-medium gap-1 px-2.5 text-neutral-700 dark:text-neutral-200 hover:bg-neutral-50 shadow-none"
                                 title="Kembali"
                             >
                                 <ArrowLeft className="size-3.5" />
                             </Button>
                             <div className="flex items-center gap-2.5">
-                                <User className="h-5 w-5 text-neutral-800 dark:text-neutral-200" />
-                                <h2 className="text-base font-semibold tracking-tight text-neutral-900 dark:text-neutral-100">
+                                <User className="h-5 w-5 text-[var(--ink)]" />
+                                <h2 className="text-base font-semibold tracking-tight text-[var(--ink)]">
                                     Pengaturan Akun & Kata Sandi
                                 </h2>
                             </div>
@@ -169,20 +169,20 @@ export default function AccountPage() {
                                     )}
                                 </div>
 
-                                <div className="border border-neutral-200 dark:border-neutral-800 bg-neutral-50/50 dark:bg-neutral-900/50 rounded-none p-4">
+                                <div className="border border-[var(--line)] bg-neutral-50/50 dark:bg-neutral-900/50 rounded-[5px] p-4">
                                     {/* Header Avatar & Name Strip */}
-                                    <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 pb-4 mb-4 border-b border-neutral-200 dark:border-neutral-800">
-                                        <div className="size-12 rounded-none bg-neutral-900 text-white font-bold text-sm flex items-center justify-center shrink-0">
+                                    <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 pb-4 mb-4 border-b border-[var(--line)]">
+                                        <div className="size-12 rounded-[5px] bg-neutral-900 text-white font-bold text-sm flex items-center justify-center shrink-0">
                                             {initials}
                                         </div>
                                         <div className="space-y-0.5">
-                                            <div className="text-base font-bold text-neutral-900 dark:text-neutral-100">
+                                            <div className="text-base font-bold text-[var(--ink)]">
                                                 {displayName}
                                             </div>
                                             <div className="flex flex-wrap items-center gap-2 text-xs text-neutral-500 font-mono">
                                                 <span>NIP: {displayNIP}</span>
                                                 <span>•</span>
-                                                <span className="inline-flex items-center gap-1 font-sans font-medium text-neutral-700 dark:text-neutral-300">
+                                                <span className="inline-flex items-center gap-1 font-sans font-medium text-[var(--ink-2)]">
                                                     <Shield className="size-3 text-neutral-500" />
                                                     {displayRole}
                                                 </span>
@@ -194,19 +194,19 @@ export default function AccountPage() {
                                     <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 text-sm">
                                         <div>
                                             <div className="text-xs text-neutral-400 font-medium">Nama Lengkap</div>
-                                            <div className="font-semibold text-neutral-900 dark:text-neutral-100 mt-0.5">
+                                            <div className="font-semibold text-[var(--ink)] mt-0.5">
                                                 {displayName}
                                             </div>
                                         </div>
                                         <div>
                                             <div className="text-xs text-neutral-400 font-medium">Nomor Induk Pegawai (NIP)</div>
-                                            <div className="font-mono font-medium text-neutral-800 dark:text-neutral-200 mt-0.5">
+                                            <div className="font-mono font-medium text-[var(--ink)] mt-0.5">
                                                 {displayNIP}
                                             </div>
                                         </div>
                                         <div>
                                             <div className="text-xs text-neutral-400 font-medium">Hak Akses / Role</div>
-                                            <div className="inline-flex items-center gap-1.5 font-medium text-neutral-700 dark:text-neutral-300 mt-0.5">
+                                            <div className="inline-flex items-center gap-1.5 font-medium text-[var(--ink-2)] mt-0.5">
                                                 <Shield className="size-3.5 text-neutral-500" />
                                                 {displayRole}
                                             </div>
@@ -214,7 +214,7 @@ export default function AccountPage() {
                                         <div>
                                             <div className="text-xs text-neutral-400 font-medium">Status Keaktifan</div>
                                             <div className="mt-0.5">
-                                                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-none text-xs font-medium border border-emerald-400 text-emerald-600 bg-emerald-50/30">
+                                                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-[5px] text-xs font-medium border border-emerald-400 text-emerald-600 bg-emerald-50/30">
                                                     <CheckCircle2 className="size-3" />
                                                     Aktif
                                                 </span>
@@ -238,7 +238,7 @@ export default function AccountPage() {
 
                                 <div className="space-y-4">
                                     <div className="space-y-1.5">
-                                        <label className="text-xs sm:text-sm font-semibold text-neutral-700 dark:text-neutral-300">
+                                        <label className="text-xs sm:text-sm font-semibold text-[var(--ink-2)]">
                                             Kata Sandi Saat Ini <span className="text-rose-500">*</span>
                                         </label>
                                         <Input
@@ -247,13 +247,13 @@ export default function AccountPage() {
                                             value={oldPassword}
                                             onChange={(e) => setOldPassword(e.target.value)}
                                             placeholder="Masukkan kata sandi lama Anda"
-                                            className="h-9 rounded-none border border-neutral-200 text-sm bg-white dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100 placeholder:text-neutral-400 shadow-none focus-visible:ring-1 focus-visible:ring-neutral-400"
+                                            className="h-9 rounded-[5px] border border-neutral-200 text-sm bg-[var(--canvas)] text-[var(--ink)] placeholder:text-neutral-400 shadow-none focus-visible:ring-1 focus-visible:ring-neutral-400"
                                         />
                                     </div>
 
                                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                         <div className="space-y-1.5">
-                                            <label className="text-xs sm:text-sm font-semibold text-neutral-700 dark:text-neutral-300">
+                                            <label className="text-xs sm:text-sm font-semibold text-[var(--ink-2)]">
                                                 Kata Sandi Baru <span className="text-rose-500">*</span>
                                             </label>
                                             <Input
@@ -262,12 +262,12 @@ export default function AccountPage() {
                                                 value={newPassword}
                                                 onChange={(e) => setNewPassword(e.target.value)}
                                                 placeholder="Minimal 5 karakter"
-                                                className="h-9 rounded-none border border-neutral-200 text-sm bg-white dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100 placeholder:text-neutral-400 shadow-none focus-visible:ring-1 focus-visible:ring-neutral-400"
+                                                className="h-9 rounded-[5px] border border-neutral-200 text-sm bg-[var(--canvas)] text-[var(--ink)] placeholder:text-neutral-400 shadow-none focus-visible:ring-1 focus-visible:ring-neutral-400"
                                             />
                                         </div>
 
                                         <div className="space-y-1.5">
-                                            <label className="text-xs sm:text-sm font-semibold text-neutral-700 dark:text-neutral-300">
+                                            <label className="text-xs sm:text-sm font-semibold text-[var(--ink-2)]">
                                                 Konfirmasi Kata Sandi Baru <span className="text-rose-500">*</span>
                                             </label>
                                             <Input
@@ -276,7 +276,7 @@ export default function AccountPage() {
                                                 value={confirmPassword}
                                                 onChange={(e) => setConfirmPassword(e.target.value)}
                                                 placeholder="Ulangi kata sandi baru"
-                                                className="h-9 rounded-none border border-neutral-200 text-sm bg-white dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100 placeholder:text-neutral-400 shadow-none focus-visible:ring-1 focus-visible:ring-neutral-400"
+                                                className="h-9 rounded-[5px] border border-neutral-200 text-sm bg-[var(--canvas)] text-[var(--ink)] placeholder:text-neutral-400 shadow-none focus-visible:ring-1 focus-visible:ring-neutral-400"
                                             />
                                         </div>
                                     </div>
@@ -286,19 +286,19 @@ export default function AccountPage() {
                         </div>
 
                         {/* ─── Card Footer: Actions ───────────────────────────────────── */}
-                        <div className="border-t border-neutral-200 dark:border-neutral-800 px-6 py-4 flex items-center justify-end gap-3 bg-neutral-50/50 dark:bg-neutral-900/50">
+                        <div className="border-t border-[var(--line)] px-6 py-4 flex items-center justify-end gap-3 bg-neutral-50/50 dark:bg-neutral-900/50">
                             <Button
                                 type="button"
                                 variant="outline"
                                 onClick={() => navigate('/')}
-                                className="h-9 rounded-none border border-neutral-200 bg-white dark:bg-neutral-900 text-xs sm:text-sm font-medium px-4 text-neutral-700 dark:text-neutral-200 hover:bg-neutral-100 shadow-none"
+                                className="h-9 rounded-[5px] border border-neutral-200 bg-[var(--canvas)] text-xs sm:text-sm font-medium px-4 text-neutral-700 dark:text-neutral-200 hover:bg-neutral-100 shadow-none"
                             >
                                 Batal
                             </Button>
                             <Button
                                 type="submit"
                                 disabled={loading}
-                                className="h-9 rounded-none bg-black text-white hover:bg-neutral-800 text-xs sm:text-sm font-semibold px-5 gap-1.5 shadow-none"
+                                className="h-9 rounded-[5px] bg-black text-white hover:bg-neutral-800 text-xs sm:text-sm font-semibold px-5 gap-1.5 shadow-none"
                             >
                                 <Save className="size-4" />
                                 {loading ? 'Menyimpan...' : 'Simpan Kata Sandi'}

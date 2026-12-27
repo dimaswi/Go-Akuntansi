@@ -8,7 +8,7 @@ import {
     DialogFooter,
 } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
-import { RefreshCw } from 'lucide-react';
+import { Loader2, AlertTriangle, Info } from 'lucide-react';
 
 interface ConfirmDialogProps {
     open: boolean;
@@ -35,16 +35,23 @@ export function ConfirmDialog({
 }: ConfirmDialogProps) {
     return (
         <Dialog open={open} onOpenChange={onOpenChange}>
-            <DialogContent showCloseButton={false} className="sm:max-w-md">
-                <DialogHeader className="space-y-2 text-left">
-                    <DialogTitle className="text-base font-semibold">
-                        {title}
+            <DialogContent showCloseButton={false} className="sm:max-w-[390px]">
+                <DialogHeader>
+                    <DialogTitle className="flex items-center gap-2">
+                        {variant === 'destructive' ? (
+                            <AlertTriangle className="h-4 w-4 text-[var(--danger)] shrink-0" />
+                        ) : (
+                            <Info className="h-4 w-4 text-[var(--wa)] shrink-0" />
+                        )}
+                        <span>{title}</span>
                     </DialogTitle>
-                    <DialogDescription className="text-sm text-neutral-500 dark:text-neutral-400">
-                        {description}
-                    </DialogDescription>
                 </DialogHeader>
-                <DialogFooter className="mt-4 flex flex-row items-center justify-end gap-2">
+
+                <DialogDescription className="text-[12.5px] text-[var(--ink-2)] leading-relaxed whitespace-pre-line">
+                    {description}
+                </DialogDescription>
+
+                <DialogFooter className="gap-2 sm:gap-2">
                     <Button
                         type="button"
                         variant="outline"
@@ -56,7 +63,7 @@ export function ConfirmDialog({
                     </Button>
                     <Button
                         type="button"
-                        variant={variant === 'destructive' ? 'destructive' : 'default'}
+                        variant={variant === 'destructive' ? 'destructive' : 'brand'}
                         size="sm"
                         disabled={loading}
                         onClick={async (e: React.MouseEvent) => {
@@ -64,7 +71,7 @@ export function ConfirmDialog({
                             await onConfirm();
                         }}
                     >
-                        {loading && <RefreshCw className="mr-2 size-3.5 animate-spin" />}
+                        {loading && <Loader2 className="size-3.5 animate-spin" />}
                         {confirmText}
                     </Button>
                 </DialogFooter>

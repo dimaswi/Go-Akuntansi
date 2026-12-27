@@ -139,27 +139,27 @@ export const AssetDisposalCreate: React.FC = () => {
             <div className="w-full max-w-full space-y-4">
                 <form
                     onSubmit={handleSubmit}
-                    className="w-full border border-neutral-200 dark:border-neutral-800 rounded-none bg-white dark:bg-neutral-950 overflow-hidden shadow-none"
+                    className="w-full border border-[var(--line)] rounded-[6px] bg-[var(--canvas)] overflow-hidden shadow-none"
                 >
                     {/* Header Bar */}
-                    <div className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950">
+                    <div className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--line)] bg-[var(--canvas)]">
                         <div className="flex items-center gap-2.5">
                             <Link to={backTarget}>
                                 <Button
                                     type="button"
                                     variant="outline"
                                     size="sm"
-                                    className="h-8 w-8 p-0 rounded-none border border-neutral-200 dark:border-neutral-800 shadow-none text-neutral-700 dark:text-neutral-300"
+                                    className="h-8 w-8 p-0 rounded-[5px] border border-[var(--line)] shadow-none text-[var(--ink-2)]"
                                     title="Kembali"
                                 >
                                     <ArrowLeft className="size-4" />
                                 </Button>
                             </Link>
-                            <div className="size-8 bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 flex items-center justify-center font-bold text-sm shrink-0">
+                            <div className="size-8 rounded-[6px] bg-[var(--wa-tint)] text-[var(--wa)] border border-[var(--wa)]/15 flex items-center justify-center font-bold text-sm shrink-0">
                                 <Trash2 className="size-4" />
                             </div>
                             <div>
-                                <h1 className="text-sm font-bold uppercase tracking-tight text-neutral-900 dark:text-white">
+                                <h1 className="text-sm font-bold uppercase tracking-tight text-[var(--ink)]">
                                     Pengajuan Pelepasan / Penghapusan Aset
                                 </h1>
                                 <p className="text-xs text-neutral-500 font-mono mt-0.5">
@@ -172,8 +172,8 @@ export const AssetDisposalCreate: React.FC = () => {
                     {/* Form Body - Flat layout without nested border cards */}
                     <div className="p-4 space-y-6 text-xs">
                         <div>
-                            <div className="border-b border-neutral-200 dark:border-neutral-800 pb-2 mb-4">
-                                <h2 className="text-xs font-bold uppercase tracking-wider text-neutral-900 dark:text-white flex items-center gap-1.5">
+                            <div className="border-b border-[var(--line)] pb-2 mb-4">
+                                <h2 className="text-xs font-bold uppercase tracking-wider text-[var(--ink)] flex items-center gap-1.5">
                                     <Trash2 className="size-3.5 text-neutral-600" />
                                     <span>1. Rincian Pelepasan Aset</span>
                                 </h2>
@@ -181,7 +181,7 @@ export const AssetDisposalCreate: React.FC = () => {
 
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
                                 <div className="md:col-span-2">
-                                    <label className="block text-neutral-700 dark:text-neutral-300 font-bold mb-1">
+                                    <label className="block text-[var(--ink-2)] font-bold mb-1">
                                         Pilih Aset yang Dilepas <span className="text-rose-500">*</span>
                                     </label>
                                     <SearchableSelect
@@ -191,7 +191,7 @@ export const AssetDisposalCreate: React.FC = () => {
                                         placeholder="Pilih aset aktif..."
                                     />
                                     {selectedAsset && (
-                                        <div className="mt-2 p-2.5 bg-neutral-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 flex items-center justify-between font-mono text-[11px]">
+                                        <div className="mt-2 p-2.5 bg-neutral-50 dark:bg-neutral-900 border border-[var(--line)] flex items-center justify-between font-mono text-[11px]">
                                             <span>Nilai Buku Tercatat: Rp {Number(selectedAsset.book_value || 0).toLocaleString('id-ID')}</span>
                                             <span>Akumulasi Penyusutan: Rp {Number(selectedAsset.accumulated_depreciation || 0).toLocaleString('id-ID')}</span>
                                         </div>
@@ -199,19 +199,19 @@ export const AssetDisposalCreate: React.FC = () => {
                                 </div>
 
                                 <div>
-                                    <label className="block text-neutral-700 dark:text-neutral-300 font-bold mb-1">
+                                    <label className="block text-[var(--ink-2)] font-bold mb-1">
                                         Nomor Dokumen Pelepasan (Opsional)
                                     </label>
                                     <Input
                                         value={form.disposal_number}
                                         onChange={(e) => setForm({ ...form, disposal_number: e.target.value })}
                                         placeholder="Otomatis jika kosong (DSP-YYYYMM-XXXX)..."
-                                        className="h-8 text-xs rounded-none font-mono"
+                                        className="h-8 text-xs rounded-[5px] font-mono"
                                     />
                                 </div>
 
                                 <div>
-                                    <label className="block text-neutral-700 dark:text-neutral-300 font-bold mb-1">
+                                    <label className="block text-[var(--ink-2)] font-bold mb-1">
                                         Tanggal Pelepasan / BA <span className="text-rose-500">*</span>
                                     </label>
                                     <Input
@@ -219,14 +219,14 @@ export const AssetDisposalCreate: React.FC = () => {
                                         value={form.disposal_date}
                                         onChange={(e) => setForm({ ...form, disposal_date: e.target.value })}
                                         required
-                                        className="h-8 text-xs rounded-none font-mono"
+                                        className="h-8 text-xs rounded-[5px] font-mono"
                                     />
                                 </div>
                             </div>
 
                             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
                                 <div>
-                                    <label className="block text-neutral-700 dark:text-neutral-300 font-bold mb-1">
+                                    <label className="block text-[var(--ink-2)] font-bold mb-1">
                                         Metode Pelepasan <span className="text-rose-500">*</span>
                                     </label>
                                     <SearchableSelect
@@ -243,7 +243,7 @@ export const AssetDisposalCreate: React.FC = () => {
                                 </div>
 
                                 <div>
-                                    <label className="block text-neutral-700 dark:text-neutral-300 font-bold mb-1">
+                                    <label className="block text-[var(--ink-2)] font-bold mb-1">
                                         Hasil Penjualan / Kompensasi (Rp)
                                     </label>
                                     <Input
@@ -253,25 +253,25 @@ export const AssetDisposalCreate: React.FC = () => {
                                         value={form.sale_proceeds}
                                         onChange={(e) => setForm({ ...form, sale_proceeds: e.target.value })}
                                         placeholder="0"
-                                        className="h-8 text-xs rounded-none font-mono font-medium"
+                                        className="h-8 text-xs rounded-[5px] font-mono font-medium"
                                     />
                                 </div>
 
                                 <div>
-                                    <label className="block text-neutral-700 dark:text-neutral-300 font-bold mb-1">
+                                    <label className="block text-[var(--ink-2)] font-bold mb-1">
                                         Pihak Penerima / Pembeli
                                     </label>
                                     <Input
                                         value={form.recipient}
                                         onChange={(e) => setForm({ ...form, recipient: e.target.value })}
                                         placeholder="Nama pembeli / yayasan / penadah..."
-                                        className="h-8 text-xs rounded-none"
+                                        className="h-8 text-xs rounded-[5px]"
                                     />
                                 </div>
                             </div>
 
                             <div className="mb-4">
-                                <label className="block text-neutral-700 dark:text-neutral-300 font-bold mb-1">
+                                <label className="block text-[var(--ink-2)] font-bold mb-1">
                                     Alasan Pelepasan Aset
                                 </label>
                                 <textarea
@@ -279,32 +279,32 @@ export const AssetDisposalCreate: React.FC = () => {
                                     onChange={(e) => setForm({ ...form, reason: e.target.value })}
                                     rows={2}
                                     placeholder="Alasan teknis, kondisi fisik, atau kebijakan peremajaan..."
-                                    className="w-full text-xs p-2 rounded-none border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 focus:outline-none"
+                                    className="w-full text-xs p-2 rounded-[5px] border border-[var(--line)] bg-[var(--canvas)] focus:outline-none"
                                 />
                             </div>
 
                             <div>
-                                <label className="block text-neutral-700 dark:text-neutral-300 font-bold mb-1">
+                                <label className="block text-[var(--ink-2)] font-bold mb-1">
                                     Catatan / Referensi SK Direksi
                                 </label>
                                 <Input
                                     value={form.notes}
                                     onChange={(e) => setForm({ ...form, notes: e.target.value })}
                                     placeholder="Nomor Berita Acara (BA), SK Penghapusan..."
-                                    className="h-8 text-xs rounded-none"
+                                    className="h-8 text-xs rounded-[5px]"
                                 />
                             </div>
                         </div>
                     </div>
 
                     {/* Footer Actions */}
-                    <div className="p-4 border-t border-neutral-200 dark:border-neutral-800 bg-neutral-50/50 dark:bg-neutral-900/30 flex items-center justify-end gap-2">
+                    <div className="p-4 border-t border-[var(--line)] bg-[var(--subtle)] flex items-center justify-end gap-2">
                         <Link to={backTarget}>
                             <Button
                                 type="button"
                                 variant="outline"
                                 size="sm"
-                                className="rounded-none h-8 text-xs border border-neutral-200 dark:border-neutral-800"
+                                className="rounded-[5px] h-8 text-xs border border-[var(--line)]"
                             >
                                 Batal
                             </Button>
@@ -314,7 +314,7 @@ export const AssetDisposalCreate: React.FC = () => {
                                 type="submit"
                                 disabled={submitting}
                                 size="sm"
-                                className="bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 hover:bg-neutral-800 rounded-none h-8 px-4 text-xs font-semibold gap-1.5 shadow-none"
+                                className="bg-[var(--wa)] text-white hover:bg-[var(--wa-hover)] rounded-[5px] h-8 px-4 text-xs font-semibold gap-1.5 shadow-none"
                             >
                                 <Save className="size-3.5" />
                                 <span>{submitting ? 'Menyimpan...' : 'Ajukan Pelepasan'}</span>

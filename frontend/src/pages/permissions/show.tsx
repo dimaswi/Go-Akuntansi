@@ -63,27 +63,27 @@ export default function PermissionShowPage() {
     return (
         <AppLayout breadcrumbs={breadcrumbs}>
             <div className="w-full max-w-full space-y-4">
-                {/* ─── Unified Card Container: KOTAK (rounded-none border border-neutral-200) ─── */}
-                <div className="w-full border border-neutral-200 dark:border-neutral-800 rounded-none bg-white dark:bg-neutral-950 shadow-none">
+                {/* ─── Unified Card Container: KOTAK (rounded-[5px] border border-neutral-200) ─── */}
+                <div className="w-full border border-[var(--line)] rounded-[6px] bg-[var(--canvas)] shadow-none">
 
                     {/* ─── Card Header: Kembali + Icon + Title (Left) & Actions (Right) ──────── */}
-                    <div className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950">
+                    <div className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--line)] bg-[var(--canvas)]">
                         <div className="flex items-center gap-3">
                             <Button
                                 type="button"
                                 variant="outline"
                                 size="sm"
                                 onClick={() => navigate('/permissions')}
-                                className="h-8 w-8 p-0 rounded-none border border-neutral-200 dark:border-neutral-800 text-neutral-700 dark:text-neutral-300 shadow-none"
+                                className="h-8 w-8 p-0 rounded-[5px] border border-[var(--line)] text-[var(--ink-2)] shadow-none"
                                 title="Kembali ke Daftar Permission"
                             >
                                 <ArrowLeft className="size-4" />
                             </Button>
 
                             <div className="flex items-center gap-2.5">
-                                <KeyRound className="h-5 w-5 text-neutral-800 dark:text-neutral-200 shrink-0" />
+                                <KeyRound className="h-5 w-5 text-[var(--ink)] shrink-0" />
                                 <div>
-                                    <h2 className="text-base font-semibold tracking-tight text-neutral-900 dark:text-neutral-100">
+                                    <h2 className="text-base font-semibold tracking-tight text-[var(--ink)]">
                                         {permission.display_name || permission.name}
                                     </h2>
                                     <p className="text-xs text-neutral-500 font-mono mt-0.5">
@@ -98,7 +98,7 @@ export default function PermissionShowPage() {
                                 <Button
                                     size="sm"
                                     onClick={() => navigate(`/permissions/${permission.id}/edit`)}
-                                    className="h-8 rounded-none bg-black text-white hover:bg-neutral-800 text-xs font-semibold px-3 gap-1.5 shadow-none"
+                                    className="h-8 rounded-[5px] bg-black text-white hover:bg-neutral-800 text-xs font-semibold px-3 gap-1.5 shadow-none"
                                 >
                                     <Edit3 className="size-3.5" />
                                     Edit Permission
@@ -111,12 +111,12 @@ export default function PermissionShowPage() {
                     <div className="p-6 space-y-6">
 
                         {/* Section 1: Ringkasan Utama */}
-                        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 p-4 border border-neutral-200 dark:border-neutral-800 bg-neutral-50/50 dark:bg-neutral-900/50 rounded-none">
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 p-4 border border-[var(--line)] bg-neutral-50/50 dark:bg-neutral-900/50 rounded-[5px]">
                             <div className="space-y-1">
                                 <div className="text-[11px] font-semibold text-neutral-500 uppercase tracking-wider">
                                     Nama Izin Akses
                                 </div>
-                                <div className="font-semibold text-neutral-900 dark:text-neutral-100 text-sm">
+                                <div className="font-semibold text-[var(--ink)] text-sm">
                                     {permission.display_name || permission.name}
                                 </div>
                             </div>
@@ -125,7 +125,7 @@ export default function PermissionShowPage() {
                                 <div className="text-[11px] font-semibold text-neutral-500 uppercase tracking-wider">
                                     Identifier Sistem (Slug Code)
                                 </div>
-                                <div className="font-mono font-medium text-neutral-800 dark:text-neutral-200 text-sm">
+                                <div className="font-mono font-medium text-[var(--ink)] text-sm">
                                     {permission.name}
                                 </div>
                             </div>
@@ -134,7 +134,7 @@ export default function PermissionShowPage() {
                                 <div className="text-[11px] font-semibold text-neutral-500 uppercase tracking-wider">
                                     Kategori Modul
                                 </div>
-                                <div className="inline-flex items-center gap-1.5 font-medium text-neutral-800 dark:text-neutral-200 text-sm">
+                                <div className="inline-flex items-center gap-1.5 font-medium text-[var(--ink)] text-sm">
                                     <Layers className="size-3.5 text-neutral-500" />
                                     {permission.module || 'Umum'}
                                 </div>
@@ -142,22 +142,22 @@ export default function PermissionShowPage() {
                         </div>
 
                         {/* Section 2: Deskripsi & Metadata */}
-                        <div className="border border-neutral-200 dark:border-neutral-800 rounded-none overflow-hidden text-sm">
-                            <div className="p-4 space-y-1 border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950">
+                        <div className="border border-[var(--line)] rounded-[5px] overflow-hidden text-sm">
+                            <div className="p-4 space-y-1 border-b border-[var(--line)] bg-[var(--canvas)]">
                                 <div className="text-xs font-semibold text-neutral-400 uppercase tracking-wider">
                                     Deskripsi Kegunaan Izin
                                 </div>
-                                <div className="text-neutral-800 dark:text-neutral-200 text-sm">
+                                <div className="text-[var(--ink)] text-sm">
                                     {permission.description || <span className="text-neutral-400 italic">Tidak ada deskripsi rinci untuk hak akses ini.</span>}
                                 </div>
                             </div>
 
-                            <div className="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-neutral-200 dark:divide-neutral-800">
+                            <div className="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-[var(--line)]">
                                 <div className="p-4 space-y-1">
                                     <div className="text-xs font-semibold text-neutral-400 uppercase tracking-wider">
                                         Waktu Ditambahkan
                                     </div>
-                                    <div className="font-mono text-xs text-neutral-700 dark:text-neutral-300">
+                                    <div className="font-mono text-xs text-[var(--ink-2)]">
                                         {permission.created_at ? new Date(permission.created_at).toLocaleString('id-ID') : '-'}
                                     </div>
                                 </div>
@@ -165,7 +165,7 @@ export default function PermissionShowPage() {
                                     <div className="text-xs font-semibold text-neutral-400 uppercase tracking-wider">
                                         Pembaruan Terakhir
                                     </div>
-                                    <div className="font-mono text-xs text-neutral-700 dark:text-neutral-300">
+                                    <div className="font-mono text-xs text-[var(--ink-2)]">
                                         {permission.updated_at ? new Date(permission.updated_at).toLocaleString('id-ID') : '-'}
                                     </div>
                                 </div>

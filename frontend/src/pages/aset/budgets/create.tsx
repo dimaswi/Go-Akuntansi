@@ -201,27 +201,27 @@ export const AssetBudgetCreate: React.FC = () => {
             <div className="w-full max-w-full space-y-4">
                 <form
                     onSubmit={handleSubmit}
-                    className="w-full border border-neutral-200 dark:border-neutral-800 rounded-none bg-white dark:bg-neutral-950 overflow-hidden shadow-none"
+                    className="w-full border border-[var(--line)] rounded-[6px] bg-[var(--canvas)] overflow-hidden shadow-none"
                 >
                     {/* Header Bar */}
-                    <div className="px-4 py-3 flex items-center justify-between border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950">
+                    <div className="px-4 py-3 flex items-center justify-between border-b border-[var(--line)] bg-[var(--canvas)]">
                         <div className="flex items-center gap-2.5">
                             <Link to="/aset/budgets">
                                 <Button
                                     type="button"
                                     variant="outline"
                                     size="sm"
-                                    className="h-8 w-8 p-0 rounded-none border border-neutral-200 dark:border-neutral-800 shadow-none text-neutral-700 dark:text-neutral-300"
+                                    className="h-8 w-8 p-0 rounded-[5px] border border-[var(--line)] shadow-none text-[var(--ink-2)]"
                                     title="Kembali"
                                 >
                                     <ArrowLeft className="size-4" />
                                 </Button>
                             </Link>
-                            <div className="size-8 bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 flex items-center justify-center font-bold text-sm shrink-0">
+                            <div className="size-8 rounded-[6px] bg-[var(--wa-tint)] text-[var(--wa)] border border-[var(--wa)]/15 flex items-center justify-center font-bold text-sm shrink-0">
                                 <DollarSign className="size-4" />
                             </div>
                             <div>
-                                <h1 className="text-sm font-bold uppercase tracking-tight text-neutral-900 dark:text-white">
+                                <h1 className="text-sm font-bold uppercase tracking-tight text-[var(--ink)]">
                                     Penyusunan Rencana Anggaran Biaya (RAB) Aset
                                 </h1>
                                 <p className="text-xs text-neutral-500 font-mono mt-0.5">
@@ -235,8 +235,8 @@ export const AssetBudgetCreate: React.FC = () => {
                     <div className="p-4 space-y-6 text-xs">
                         {/* Section 1: Informasi Umum Anggaran */}
                         <div>
-                            <div className="border-b border-neutral-200 dark:border-neutral-800 pb-2 mb-4">
-                                <h2 className="text-xs font-bold uppercase tracking-wider text-neutral-900 dark:text-white flex items-center gap-1.5">
+                            <div className="border-b border-[var(--line)] pb-2 mb-4">
+                                <h2 className="text-xs font-bold uppercase tracking-wider text-[var(--ink)] flex items-center gap-1.5">
                                     <DollarSign className="size-3.5 text-neutral-600" />
                                     <span>1. Informasi Umum Anggaran</span>
                                 </h2>
@@ -244,7 +244,7 @@ export const AssetBudgetCreate: React.FC = () => {
 
                             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
                                 <div>
-                                    <label className="block text-neutral-700 dark:text-neutral-300 font-bold mb-1">
+                                    <label className="block text-[var(--ink-2)] font-bold mb-1">
                                         Tahun Anggaran <span className="text-rose-500">*</span>
                                     </label>
                                     <Input
@@ -252,12 +252,12 @@ export const AssetBudgetCreate: React.FC = () => {
                                         value={form.fiscal_year}
                                         onChange={(e) => setForm({ ...form, fiscal_year: Number(e.target.value) })}
                                         required
-                                        className="h-8 text-xs rounded-none font-mono"
+                                        className="h-8 text-xs rounded-[5px] font-mono"
                                     />
                                 </div>
 
                                 <div className="md:col-span-2">
-                                    <label className="block text-neutral-700 dark:text-neutral-300 font-bold mb-1">
+                                    <label className="block text-[var(--ink-2)] font-bold mb-1">
                                         Nama Usulan Anggaran <span className="text-rose-500">*</span>
                                     </label>
                                     <Input
@@ -265,26 +265,26 @@ export const AssetBudgetCreate: React.FC = () => {
                                         onChange={(e) => setForm({ ...form, name: e.target.value })}
                                         placeholder="Contoh: Pengadaan Alat Medis Ruang ICU TA 2026"
                                         required
-                                        className="h-8 text-xs rounded-none font-medium"
+                                        className="h-8 text-xs rounded-[5px] font-medium"
                                     />
                                 </div>
                             </div>
 
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
                                 <div>
-                                    <label className="block text-neutral-700 dark:text-neutral-300 font-bold mb-1">
+                                    <label className="block text-[var(--ink-2)] font-bold mb-1">
                                         Kode Anggaran (Opsional)
                                     </label>
                                     <Input
                                         value={form.budget_code}
                                         onChange={(e) => setForm({ ...form, budget_code: e.target.value })}
                                         placeholder="Otomatis jika kosong..."
-                                        className="h-8 text-xs rounded-none font-mono"
+                                        className="h-8 text-xs rounded-[5px] font-mono"
                                     />
                                 </div>
 
                                 <div>
-                                    <label className="block text-neutral-700 dark:text-neutral-300 font-bold mb-1">
+                                    <label className="block text-[var(--ink-2)] font-bold mb-1">
                                         Departemen / Unit Pengusul
                                     </label>
                                     <SearchableSelect
@@ -297,7 +297,7 @@ export const AssetBudgetCreate: React.FC = () => {
                             </div>
 
                             <div>
-                                <label className="block text-neutral-700 dark:text-neutral-300 font-bold mb-1">
+                                <label className="block text-[var(--ink-2)] font-bold mb-1">
                                     Keterangan / Latar Belakang Kebutuhan
                                 </label>
                                 <textarea
@@ -305,15 +305,15 @@ export const AssetBudgetCreate: React.FC = () => {
                                     onChange={(e) => setForm({ ...form, notes: e.target.value })}
                                     rows={2}
                                     placeholder="Justifikasi pengadaan dan urgensi kebutuhan..."
-                                    className="w-full text-xs p-2 rounded-none border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 focus:outline-none"
+                                    className="w-full text-xs p-2 rounded-[5px] border border-[var(--line)] bg-[var(--canvas)] focus:outline-none"
                                 />
                             </div>
                         </div>
 
                         {/* Section 2: Rincian Item Barang yang Dianggarkan */}
                         <div>
-                            <div className="flex items-center justify-between border-b border-neutral-200 dark:border-neutral-800 pb-2 mb-4">
-                                <h2 className="text-xs font-bold uppercase tracking-wider text-neutral-900 dark:text-white flex items-center gap-1.5">
+                            <div className="flex items-center justify-between border-b border-[var(--line)] pb-2 mb-4">
+                                <h2 className="text-xs font-bold uppercase tracking-wider text-[var(--ink)] flex items-center gap-1.5">
                                     <DollarSign className="size-3.5 text-neutral-600" />
                                     <span>2. Rincian Item Barang Belanja Modal</span>
                                 </h2>
@@ -322,7 +322,7 @@ export const AssetBudgetCreate: React.FC = () => {
                                     variant="outline"
                                     size="sm"
                                     onClick={addItem}
-                                    className="h-7 text-xs rounded-none border border-neutral-200 dark:border-neutral-800 gap-1 px-2.5 shadow-none"
+                                    className="h-7 text-xs rounded-[5px] border border-[var(--line)] gap-1 px-2.5 shadow-none"
                                 >
                                     <Plus className="size-3.5" />
                                     <span>Tambah Baris</span>
@@ -330,9 +330,9 @@ export const AssetBudgetCreate: React.FC = () => {
                             </div>
 
                             <div className="overflow-x-auto">
-                                <table className="w-full text-left text-xs border-collapse border border-neutral-200 dark:border-neutral-800">
+                                <table className="w-full text-left text-xs border-collapse border border-[var(--line)]">
                                     <thead>
-                                        <tr className="border-b border-neutral-200 dark:border-neutral-800 bg-neutral-100/75 dark:bg-neutral-900/75 text-xs font-bold text-neutral-700 dark:text-neutral-300 uppercase tracking-wider">
+                                        <tr className="border-b border-[var(--line)] bg-neutral-100/75 dark:bg-neutral-900/75 text-xs font-bold text-[var(--ink-2)] uppercase tracking-wider">
                                             <th className="py-2.5 px-3 w-10 text-center">No</th>
                                             <th className="py-2.5 px-3 min-w-[200px]">Nama Item Barang <span className="text-rose-500">*</span></th>
                                             <th className="py-2.5 px-3 min-w-[180px]">Spesifikasi / Merk</th>
@@ -344,7 +344,7 @@ export const AssetBudgetCreate: React.FC = () => {
                                             <th className="py-2.5 px-3 w-12 text-center">Aksi</th>
                                         </tr>
                                     </thead>
-                                    <tbody className="divide-y divide-neutral-100 dark:divide-neutral-900">
+                                    <tbody className="divide-y divide-[var(--line)]">
                                         {form.items.map((it, idx) => {
                                             const subtotal = Number(it.quantity || 1) * Number(it.estimated_cost || 0);
 
@@ -358,7 +358,7 @@ export const AssetBudgetCreate: React.FC = () => {
                                                             value={it.item_name}
                                                             onChange={(e) => updateItem(idx, 'item_name', e.target.value)}
                                                             placeholder="Nama item barang..."
-                                                            className="h-8 text-xs rounded-none font-medium shadow-none border-neutral-200 dark:border-neutral-800"
+                                                            className="h-8 text-xs rounded-[5px] font-medium shadow-none border-[var(--line)]"
                                                             required
                                                         />
                                                     </td>
@@ -367,14 +367,14 @@ export const AssetBudgetCreate: React.FC = () => {
                                                             value={it.specification}
                                                             onChange={(e) => updateItem(idx, 'specification', e.target.value)}
                                                             placeholder="Spesifikasi / merk..."
-                                                            className="h-8 text-xs rounded-none shadow-none border-neutral-200 dark:border-neutral-800 text-neutral-600 dark:text-neutral-400"
+                                                            className="h-8 text-xs rounded-[5px] shadow-none border-[var(--line)] text-[var(--ink-2)]"
                                                         />
                                                     </td>
                                                     <td className="py-2 px-3">
                                                         <select
                                                             value={it.category_id}
                                                             onChange={(e) => updateItem(idx, 'category_id', e.target.value)}
-                                                            className="h-8 w-full border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 px-2 text-xs rounded-none shadow-none cursor-pointer font-medium text-neutral-800 dark:text-neutral-200 focus:outline-none focus:ring-1 focus:ring-neutral-400"
+                                                            className="h-8 w-full border border-[var(--line)] bg-[var(--canvas)] px-2 text-xs rounded-[5px] shadow-none cursor-pointer font-medium text-[var(--ink)] focus:outline-none focus:ring-1 focus:ring-neutral-400"
                                                         >
                                                             <option value="">-- Pilih Kategori --</option>
                                                             {categories.map((c) => (
@@ -390,7 +390,7 @@ export const AssetBudgetCreate: React.FC = () => {
                                                             min={1}
                                                             value={it.quantity}
                                                             onChange={(e) => updateItem(idx, 'quantity', Number(e.target.value))}
-                                                            className="h-8 text-xs rounded-none text-center font-mono w-full shadow-none border-neutral-200 dark:border-neutral-800"
+                                                            className="h-8 text-xs rounded-[5px] text-center font-mono w-full shadow-none border-[var(--line)]"
                                                             required
                                                         />
                                                     </td>
@@ -401,12 +401,12 @@ export const AssetBudgetCreate: React.FC = () => {
                                                             step="any"
                                                             value={it.estimated_cost}
                                                             onChange={(e) => updateItem(idx, 'estimated_cost', Number(e.target.value))}
-                                                            className="h-8 text-xs rounded-none text-right font-mono w-full shadow-none border-neutral-200 dark:border-neutral-800"
+                                                            className="h-8 text-xs rounded-[5px] text-right font-mono w-full shadow-none border-[var(--line)]"
                                                             required
                                                         />
                                                     </td>
                                                     <td className="py-2 px-3 text-right">
-                                                        <div className="h-8 flex items-center justify-end font-mono font-bold text-neutral-900 dark:text-white px-1">
+                                                        <div className="h-8 flex items-center justify-end font-mono font-bold text-[var(--ink)] px-1">
                                                             {formatCurrency(subtotal)}
                                                         </div>
                                                     </td>
@@ -414,7 +414,7 @@ export const AssetBudgetCreate: React.FC = () => {
                                                         <select
                                                             value={it.priority}
                                                             onChange={(e) => updateItem(idx, 'priority', e.target.value as any)}
-                                                            className="h-8 w-full border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 px-2 text-xs rounded-none shadow-none cursor-pointer font-medium text-neutral-800 dark:text-neutral-200 focus:outline-none focus:ring-1 focus:ring-neutral-400"
+                                                            className="h-8 w-full border border-[var(--line)] bg-[var(--canvas)] px-2 text-xs rounded-[5px] shadow-none cursor-pointer font-medium text-[var(--ink)] focus:outline-none focus:ring-1 focus:ring-neutral-400"
                                                         >
                                                             <option value="HIGH">Tinggi (Urgent)</option>
                                                             <option value="MEDIUM">Sedang</option>
@@ -429,7 +429,7 @@ export const AssetBudgetCreate: React.FC = () => {
                                                                 size="icon"
                                                                 onClick={() => removeItem(idx)}
                                                                 disabled={form.items.length <= 1}
-                                                                className="size-8 rounded-none border border-rose-200 text-rose-500 hover:bg-rose-50 hover:text-rose-700 p-0 shadow-none disabled:opacity-30"
+                                                                className="size-8 rounded-[5px] border border-rose-200 text-rose-500 hover:bg-rose-50 hover:text-rose-700 p-0 shadow-none disabled:opacity-30"
                                                                 title="Hapus baris"
                                                             >
                                                                 <Trash2 className="size-3.5" />
@@ -441,8 +441,8 @@ export const AssetBudgetCreate: React.FC = () => {
                                         })}
                                     </tbody>
                                     <tfoot>
-                                        <tr className="bg-neutral-50 dark:bg-neutral-900 border-t border-neutral-200 dark:border-neutral-800 font-bold">
-                                            <td colSpan={6} className="py-2.5 px-3 text-right uppercase tracking-wider text-neutral-600 dark:text-neutral-400">
+                                        <tr className="bg-neutral-50 dark:bg-neutral-900 border-t border-[var(--line)] font-bold">
+                                            <td colSpan={6} className="py-2.5 px-3 text-right uppercase tracking-wider text-[var(--ink-2)]">
                                                 Total Estimasi Pagu Anggaran (CAPEX):
                                             </td>
                                             <td className="py-2.5 px-3 text-right font-mono text-sm text-emerald-600 dark:text-emerald-400">
@@ -457,13 +457,13 @@ export const AssetBudgetCreate: React.FC = () => {
                     </div>
 
                     {/* Footer Actions */}
-                    <div className="p-4 border-t border-neutral-200 dark:border-neutral-800 bg-neutral-50/50 dark:bg-neutral-900/30 flex items-center justify-end gap-2">
+                    <div className="p-4 border-t border-[var(--line)] bg-[var(--subtle)] flex items-center justify-end gap-2">
                         <Link to="/aset/budgets">
                             <Button
                                 type="button"
                                 variant="outline"
                                 size="sm"
-                                className="rounded-none h-8 text-xs border border-neutral-200 dark:border-neutral-800"
+                                className="rounded-[5px] h-8 text-xs border border-[var(--line)]"
                             >
                                 Batal
                             </Button>
@@ -473,7 +473,7 @@ export const AssetBudgetCreate: React.FC = () => {
                                 type="submit"
                                 disabled={submitting}
                                 size="sm"
-                                className="bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 hover:bg-neutral-800 rounded-none h-8 px-4 text-xs font-semibold gap-1.5 shadow-none"
+                                className="bg-[var(--wa)] text-white hover:bg-[var(--wa-hover)] rounded-[5px] h-8 px-4 text-xs font-semibold gap-1.5 shadow-none"
                             >
                                 <Save className="size-3.5" />
                                 <span>{submitting ? 'Menyimpan...' : 'Simpan Usulan RAB'}</span>

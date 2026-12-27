@@ -81,7 +81,7 @@ export const SalarySlipPage: React.FC = () => {
     if (loading && !slip) {
         return (
             <AppLayout breadcrumbs={breadcrumbs}>
-                <div className="w-full border border-neutral-200 dark:border-neutral-800 rounded-none bg-white dark:bg-neutral-950 p-16 text-center text-xs text-neutral-500 font-mono">
+                <div className="w-full border border-[var(--line)] rounded-[6px] bg-[var(--canvas)] p-16 text-center text-xs text-neutral-500 font-mono">
                     <RefreshCw className="size-4 animate-spin mx-auto mb-2" />
                     Memuat data slip gaji...
                 </div>
@@ -138,28 +138,28 @@ export const SalarySlipPage: React.FC = () => {
         <AppLayout breadcrumbs={breadcrumbs}>
             <div className="w-full max-w-full space-y-4">
                 {/* Main Card Container */}
-                <div className="w-full border border-neutral-200 dark:border-neutral-800 rounded-none bg-white dark:bg-neutral-950 overflow-hidden shadow-none">
+                <div className="w-full border border-[var(--line)] rounded-[6px] bg-[var(--canvas)] overflow-hidden shadow-none">
                     {/* Header Bar */}
-                    <div className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950">
+                    <div className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--line)] bg-[var(--canvas)]">
                         <div className="flex items-center gap-2.5">
                             <Link to="/penggajian/my-salary">
                                 <Button
                                     variant="outline"
                                     size="sm"
-                                    className="h-8 w-8 p-0 rounded-none border border-neutral-200 dark:border-neutral-800"
+                                    className="h-8 w-8 p-0 rounded-[5px] border border-[var(--line)]"
                                     title="Kembali ke Daftar Slip Gaji"
                                 >
                                     <ArrowLeft className="size-4" />
                                 </Button>
                             </Link>
 
-                            <div className="h-8 w-8 bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 flex items-center justify-center text-neutral-600 dark:text-neutral-400">
+                            <div className="h-8 w-8 bg-[var(--rail)] border border-[var(--line)] flex items-center justify-center text-[var(--ink-2)]">
                                 <Banknote className="size-4" />
                             </div>
 
                             <div>
                                 <div className="flex items-center gap-2">
-                                    <h1 className="text-sm font-bold uppercase tracking-tight text-neutral-900 dark:text-white">
+                                    <h1 className="text-sm font-bold uppercase tracking-tight text-[var(--ink)]">
                                         {slip.nama_pegawai}
                                     </h1>
                                     <span
@@ -198,10 +198,10 @@ export const SalarySlipPage: React.FC = () => {
                                     <Button
                                         variant="outline"
                                         size="sm"
-                                        className="h-8 rounded-none border border-neutral-200 dark:border-neutral-800 text-xs gap-1.5 font-medium"
+                                        className="h-8 rounded-[5px] border border-[var(--line)] text-xs gap-1.5 font-medium"
                                         title="Buka dokumen PDF di tab baru"
                                     >
-                                        <ExternalLink className="size-3.5 text-neutral-600 dark:text-neutral-400" />
+                                        <ExternalLink className="size-3.5 text-[var(--ink-2)]" />
                                         <span>Buka PDF</span>
                                     </Button>
                                 </a>
@@ -212,7 +212,7 @@ export const SalarySlipPage: React.FC = () => {
                                 >
                                     <Button
                                         size="sm"
-                                        className="h-8 bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 hover:bg-neutral-800 dark:hover:bg-neutral-100 rounded-none text-xs gap-1.5 font-semibold shadow-none"
+                                        className="h-8 bg-[var(--wa)] text-white hover:bg-[var(--wa-hover)] dark:hover:bg-neutral-100 rounded-[5px] text-xs gap-1.5 font-semibold shadow-none"
                                         title="Download file PDF slip gaji resmi yang digenerate oleh backend"
                                     >
                                         <Download className="size-3.5" />
@@ -224,7 +224,7 @@ export const SalarySlipPage: React.FC = () => {
                     </div>
 
                     {/* KPI Metric Strip */}
-                    <div className="grid grid-cols-2 md:grid-cols-4 border-b border-neutral-200 dark:border-neutral-800 divide-x divide-y md:divide-y-0 divide-neutral-200 dark:divide-neutral-800 bg-neutral-50/50 dark:bg-neutral-900/30">
+                    <div className="grid grid-cols-2 md:grid-cols-4 border-b border-[var(--line)] divide-x divide-y md:divide-y-0 divide-[var(--line)] bg-[var(--subtle)]">
                         <div className="p-4">
                             <span className="text-[10px] uppercase font-bold text-neutral-500 block">Total Pendapatan (Bruto)</span>
                             <div className="flex items-center gap-1.5 mt-1">
@@ -261,7 +261,7 @@ export const SalarySlipPage: React.FC = () => {
                             <span className="text-[10px] uppercase font-bold text-neutral-500 block">Periode & Batch</span>
                             <div className="flex items-center gap-1.5 mt-1">
                                 <Calendar className="size-4 text-neutral-500 shrink-0" />
-                                <span className="text-xs font-mono text-neutral-800 dark:text-neutral-200 truncate">
+                                <span className="text-xs font-mono text-[var(--ink)] truncate">
                                     {batchNumber}
                                 </span>
                             </div>
@@ -269,12 +269,12 @@ export const SalarySlipPage: React.FC = () => {
                     </div>
 
                     {/* Employee & Account Metadata Row */}
-                    <div className="p-4 border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950 grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs font-mono">
+                    <div className="p-4 border-b border-[var(--line)] bg-[var(--canvas)] grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs font-mono">
                         <div className="flex items-center gap-2">
                             <User className="size-4 text-neutral-400" />
                             <div>
                                 <span className="text-neutral-400 block text-[10px] uppercase">Karyawan</span>
-                                <span className="font-bold text-neutral-900 dark:text-white">{slip.nama_pegawai}</span>
+                                <span className="font-bold text-[var(--ink)]">{slip.nama_pegawai}</span>
                             </div>
                         </div>
 
@@ -282,7 +282,7 @@ export const SalarySlipPage: React.FC = () => {
                             <CreditCard className="size-4 text-neutral-400" />
                             <div>
                                 <span className="text-neutral-400 block text-[10px] uppercase">Nomor Induk Pegawai</span>
-                                <span className="text-neutral-700 dark:text-neutral-300">{slip.nip || '-'}</span>
+                                <span className="text-[var(--ink-2)]">{slip.nip || '-'}</span>
                             </div>
                         </div>
 
@@ -290,7 +290,7 @@ export const SalarySlipPage: React.FC = () => {
                             <Banknote className="size-4 text-neutral-400" />
                             <div>
                                 <span className="text-neutral-400 block text-[10px] uppercase">Akun Pembayaran Batch</span>
-                                <span className="text-neutral-700 dark:text-neutral-300">
+                                <span className="text-[var(--ink-2)]">
                                     {slip.salary_batch?.payment_account
                                         ? `${slip.salary_batch.payment_account.kode_akun} - ${slip.salary_batch.payment_account.nama_akun}`
                                         : 'Kas / Bank Operasional'}
@@ -300,12 +300,12 @@ export const SalarySlipPage: React.FC = () => {
                     </div>
 
                     {/* Breakdown Section: 2 ERP Tables */}
-                    <div className="p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-2 gap-6 bg-white dark:bg-neutral-950">
+                    <div className="p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-2 gap-6 bg-[var(--canvas)]">
                         {/* Table 1: Rincian Pendapatan */}
-                        <div className="border border-neutral-200 dark:border-neutral-800 rounded-none overflow-hidden">
-                            <div className="bg-neutral-100 dark:bg-neutral-900 px-3 py-2 border-b border-neutral-200 dark:border-neutral-800 flex justify-between items-center">
-                                <span className="text-xs font-bold uppercase tracking-wider text-neutral-900 dark:text-white flex items-center gap-1.5">
-                                    <span className="size-2 bg-blue-600 rounded-none inline-block"></span>
+                        <div className="border border-[var(--line)] rounded-[5px] overflow-hidden">
+                            <div className="bg-[var(--rail)] px-3 py-2 border-b border-[var(--line)] flex justify-between items-center">
+                                <span className="text-xs font-bold uppercase tracking-wider text-[var(--ink)] flex items-center gap-1.5">
+                                    <span className="size-2 bg-blue-600 rounded-[5px] inline-block"></span>
                                     Rincian Pendapatan (Bruto)
                                 </span>
                                 <span className="text-[10px] font-mono text-neutral-500">
@@ -314,19 +314,19 @@ export const SalarySlipPage: React.FC = () => {
                             </div>
                             <table className="w-full text-left border-collapse text-xs">
                                 <thead>
-                                    <tr className="border-b border-neutral-200 dark:border-neutral-800 bg-neutral-50/50 dark:bg-neutral-900/40 text-[10px] uppercase font-bold text-neutral-500">
+                                    <tr className="border-b border-[var(--line)] bg-neutral-50/50 dark:bg-neutral-900/40 text-[10px] uppercase font-bold text-neutral-500">
                                         <th className="py-2 px-3">Komponen Pendapatan</th>
                                         <th className="py-2 px-3 text-right">Nominal</th>
                                     </tr>
                                 </thead>
-                                <tbody className="divide-y divide-neutral-100 dark:divide-neutral-900 font-mono">
+                                <tbody className="divide-y divide-[var(--line)] font-mono">
                                     {incomeItems.length > 0 ? (
                                         incomeItems.map((item) => (
                                             <tr key={item.label} className="hover:bg-neutral-50/50 dark:hover:bg-neutral-900/30">
-                                                <td className="py-2 px-3 font-sans text-neutral-700 dark:text-neutral-300">
+                                                <td className="py-2 px-3 font-sans text-[var(--ink-2)]">
                                                     {item.label}
                                                 </td>
-                                                <td className="py-2 px-3 text-right text-neutral-900 dark:text-white">
+                                                <td className="py-2 px-3 text-right text-[var(--ink)]">
                                                     {formatRupiah(item.val)}
                                                 </td>
                                             </tr>
@@ -340,7 +340,7 @@ export const SalarySlipPage: React.FC = () => {
                                     )}
                                 </tbody>
                                 <tfoot>
-                                    <tr className="border-t-2 border-neutral-200 dark:border-neutral-800 bg-blue-50/50 dark:bg-blue-950/20 font-bold">
+                                    <tr className="border-t-2 border-[var(--line)] bg-blue-50/50 dark:bg-blue-950/20 font-bold">
                                         <td className="py-2.5 px-3 font-sans text-blue-950 dark:text-blue-300">
                                             Total Pendapatan:
                                         </td>
@@ -353,10 +353,10 @@ export const SalarySlipPage: React.FC = () => {
                         </div>
 
                         {/* Table 2: Rincian Potongan */}
-                        <div className="border border-neutral-200 dark:border-neutral-800 rounded-none overflow-hidden">
-                            <div className="bg-neutral-100 dark:bg-neutral-900 px-3 py-2 border-b border-neutral-200 dark:border-neutral-800 flex justify-between items-center">
-                                <span className="text-xs font-bold uppercase tracking-wider text-neutral-900 dark:text-white flex items-center gap-1.5">
-                                    <span className="size-2 bg-rose-600 rounded-none inline-block"></span>
+                        <div className="border border-[var(--line)] rounded-[5px] overflow-hidden">
+                            <div className="bg-[var(--rail)] px-3 py-2 border-b border-[var(--line)] flex justify-between items-center">
+                                <span className="text-xs font-bold uppercase tracking-wider text-[var(--ink)] flex items-center gap-1.5">
+                                    <span className="size-2 bg-rose-600 rounded-[5px] inline-block"></span>
                                     Rincian Potongan
                                 </span>
                                 <span className="text-[10px] font-mono text-neutral-500">
@@ -365,16 +365,16 @@ export const SalarySlipPage: React.FC = () => {
                             </div>
                             <table className="w-full text-left border-collapse text-xs">
                                 <thead>
-                                    <tr className="border-b border-neutral-200 dark:border-neutral-800 bg-neutral-50/50 dark:bg-neutral-900/40 text-[10px] uppercase font-bold text-neutral-500">
+                                    <tr className="border-b border-[var(--line)] bg-neutral-50/50 dark:bg-neutral-900/40 text-[10px] uppercase font-bold text-neutral-500">
                                         <th className="py-2 px-3">Komponen Potongan</th>
                                         <th className="py-2 px-3 text-right">Nominal</th>
                                     </tr>
                                 </thead>
-                                <tbody className="divide-y divide-neutral-100 dark:divide-neutral-900 font-mono">
+                                <tbody className="divide-y divide-[var(--line)] font-mono">
                                     {deductionItems.length > 0 ? (
                                         deductionItems.map((item) => (
                                             <tr key={item.label} className="hover:bg-neutral-50/50 dark:hover:bg-neutral-900/30">
-                                                <td className="py-2 px-3 font-sans text-neutral-700 dark:text-neutral-300">
+                                                <td className="py-2 px-3 font-sans text-[var(--ink-2)]">
                                                     {item.label}
                                                 </td>
                                                 <td className="py-2 px-3 text-right text-rose-600 font-medium">
@@ -391,7 +391,7 @@ export const SalarySlipPage: React.FC = () => {
                                     )}
                                 </tbody>
                                 <tfoot>
-                                    <tr className="border-t-2 border-neutral-200 dark:border-neutral-800 bg-rose-50/50 dark:bg-rose-950/20 font-bold">
+                                    <tr className="border-t-2 border-[var(--line)] bg-rose-50/50 dark:bg-rose-950/20 font-bold">
                                         <td className="py-2.5 px-3 font-sans text-rose-950 dark:text-rose-300">
                                             Total Potongan:
                                         </td>
@@ -411,7 +411,7 @@ export const SalarySlipPage: React.FC = () => {
                                 Gaji Bersih Diterima (Take Home Pay)
                             </span>
                             <p className="text-xs text-neutral-600 dark:text-neutral-300 font-serif italic mt-0.5">
-                                Terbilang: <span className="font-semibold text-neutral-900 dark:text-white">"{cleanTerbilang}"</span>
+                                Terbilang: <span className="font-semibold text-[var(--ink)]">"{cleanTerbilang}"</span>
                             </p>
                         </div>
                         <div className="text-left sm:text-right">

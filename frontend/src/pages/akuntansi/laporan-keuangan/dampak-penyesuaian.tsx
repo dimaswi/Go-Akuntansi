@@ -25,7 +25,7 @@ import { toast } from 'sonner';
 // Helper warna angka: jika negatif/minus selalu merah
 const getAmountColor = (
     amount: number | string,
-    defaultColor: string = 'text-neutral-900 dark:text-neutral-100'
+    defaultColor: string = 'text-[var(--ink)]'
 ) => {
     const val = Number(amount || 0);
     if (val < 0) {
@@ -115,27 +115,27 @@ export default function DampakPenyesuaianPage() {
         <AppLayout breadcrumbs={breadcrumbs}>
             <div className="w-full max-w-full">
                 {/* ─── Satu Kontainer Card Utuh (Single Unified Card Container) ──── */}
-                <div className="w-full border border-neutral-200 dark:border-neutral-800 rounded-none bg-white dark:bg-neutral-950 overflow-hidden shadow-none">
+                <div className="w-full border border-[var(--line)] rounded-[6px] bg-[var(--canvas)] overflow-hidden shadow-none">
                     {/* 1. Header Bar: Icon-Only Back Button + Title on Left, Empty beside Title */}
-                    <div className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950">
+                    <div className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--line)] bg-[var(--canvas)]">
                         <div className="flex items-center gap-3">
                             <Button
                                 type="button"
                                 variant="outline"
                                 size="sm"
                                 onClick={() => navigate('/akuntansi/laporan-keuangan')}
-                                className="h-8 w-8 p-0 rounded-none border border-neutral-200 dark:border-neutral-800 shadow-none text-neutral-700 dark:text-neutral-300"
+                                className="h-8 w-8 p-0 rounded-[5px] border border-[var(--line)] shadow-none text-[var(--ink-2)]"
                                 title="Kembali ke Daftar Laporan"
                             >
                                 <ArrowLeft className="size-4" />
                             </Button>
 
                             <div className="flex items-center gap-2.5">
-                                <div className="size-8 bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 flex items-center justify-center font-bold text-sm shrink-0">
+                                <div className="size-8 rounded-[6px] bg-[var(--wa-tint)] text-[var(--wa)] border border-[var(--wa)]/15 flex items-center justify-center font-bold text-sm shrink-0">
                                     <FileEdit className="size-4" />
                                 </div>
                                 <div>
-                                    <h1 className="text-sm font-bold uppercase tracking-tight text-neutral-900 dark:text-white">
+                                    <h1 className="text-sm font-bold uppercase tracking-tight text-[var(--ink)]">
                                         Laporan Dampak Jurnal Penyesuaian (AJP)
                                     </h1>
                                     <p className="text-[11px] text-neutral-500 font-mono flex items-center gap-1.5">
@@ -157,7 +157,7 @@ export default function DampakPenyesuaianPage() {
                                 variant="outline"
                                 size="sm"
                                 onClick={toggleAllAccounts}
-                                className="h-8 text-xs rounded-none border border-neutral-200 dark:border-neutral-800 px-2.5 gap-1.5"
+                                className="h-8 text-xs rounded-[5px] border border-[var(--line)] px-2.5 gap-1.5"
                             >
                                 <ChevronsUpDown className="size-3.5" />
                                 <span>Buka / Tutup Rincian</span>
@@ -169,7 +169,7 @@ export default function DampakPenyesuaianPage() {
                                 size="sm"
                                 onClick={fetchDampak}
                                 disabled={loading}
-                                className="h-8 rounded-none border border-neutral-200 dark:border-neutral-800 text-xs px-2.5"
+                                className="h-8 rounded-[5px] border border-[var(--line)] text-xs px-2.5"
                                 title="Segarkan Data"
                             >
                                 <RefreshCw className={cn('size-3.5', loading && 'animate-spin')} />
@@ -178,25 +178,25 @@ export default function DampakPenyesuaianPage() {
                     </div>
 
                     {/* 2. Filter Strip */}
-                    <div className="border-b border-neutral-200 dark:border-neutral-800 bg-neutral-50/70 dark:bg-neutral-900/40 px-4 py-2.5 flex flex-col md:flex-row md:items-center justify-between gap-3">
+                    <div className="border-b border-[var(--line)] bg-neutral-50/70 dark:bg-neutral-900/40 px-4 py-2.5 flex flex-col md:flex-row md:items-center justify-between gap-3">
                         <div className="flex items-center gap-2">
                             <span className="text-[11px] font-semibold text-neutral-500 uppercase tracking-wider">
                                 Rentang Periode Audit:
                             </span>
-                            <div className="flex items-center gap-1.5 border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 px-2.5 py-1 text-xs">
+                            <div className="flex items-center gap-1.5 border border-[var(--line)] bg-[var(--canvas)] px-2.5 py-1 text-xs">
                                 <Calendar className="size-3.5 text-neutral-400" />
                                 <input
                                     type="date"
                                     value={startDate}
                                     onChange={(e) => setStartDate(e.target.value)}
-                                    className="bg-transparent border-none outline-none font-mono text-neutral-800 dark:text-neutral-200 text-xs cursor-pointer"
+                                    className="bg-transparent border-none outline-none font-mono text-[var(--ink)] text-xs cursor-pointer"
                                 />
                                 <span className="text-neutral-400">s/d</span>
                                 <input
                                     type="date"
                                     value={endDate}
                                     onChange={(e) => setEndDate(e.target.value)}
-                                    className="bg-transparent border-none outline-none font-mono text-neutral-800 dark:text-neutral-200 text-xs cursor-pointer"
+                                    className="bg-transparent border-none outline-none font-mono text-[var(--ink)] text-xs cursor-pointer"
                                 />
                             </div>
                         </div>
@@ -207,7 +207,7 @@ export default function DampakPenyesuaianPage() {
                     </div>
 
                     {/* 3. KPI Summary Strip (6 Divided Metrics) */}
-                    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 border-b border-neutral-200 dark:border-neutral-800 divide-x divide-y md:divide-y-0 divide-neutral-200 dark:divide-neutral-800 bg-neutral-50/40 dark:bg-neutral-900/30">
+                    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 border-b border-[var(--line)] divide-x divide-y md:divide-y-0 divide-[var(--line)] bg-[var(--subtle)]">
                         {/* 1. Dampak Pendapatan */}
                         <div className="p-3">
                             <span className="text-[11px] font-semibold text-neutral-500 uppercase tracking-wider block">
@@ -273,7 +273,7 @@ export default function DampakPenyesuaianPage() {
                     <div className="overflow-x-auto">
                         <table className="w-full text-xs border-collapse">
                             <thead>
-                                <tr className="border-b border-neutral-200 dark:border-neutral-800 bg-neutral-100/70 dark:bg-neutral-900/80 text-[11px] font-semibold text-neutral-600 dark:text-neutral-400 uppercase tracking-wider">
+                                <tr className="border-b border-[var(--line)] bg-neutral-100/70 dark:bg-neutral-900/80 text-[11px] font-semibold text-[var(--ink-2)] uppercase tracking-wider">
                                     <th className="py-2.5 px-3 text-left w-8"></th>
                                     <th className="py-2.5 px-3 text-left w-28">Kode Akun</th>
                                     <th className="py-2.5 px-3 text-left">Nama Rekening / Akun Terdampak</th>
@@ -282,7 +282,7 @@ export default function DampakPenyesuaianPage() {
                                     <th className="py-2.5 px-3 text-right w-40">Net Dampak</th>
                                 </tr>
                             </thead>
-                            <tbody className="divide-y divide-neutral-100 dark:divide-neutral-900">
+                            <tbody className="divide-y divide-[var(--line)]">
                                 {loading && (
                                     <tr>
                                         <td colSpan={6} className="py-12 text-center text-neutral-500">
@@ -315,14 +315,14 @@ export default function DampakPenyesuaianPage() {
                                         return (
                                             <React.Fragment key={cat.key}>
                                                 {/* Category Header Row */}
-                                                <tr className="bg-neutral-100/70 dark:bg-neutral-900/80 font-bold border-y border-neutral-200 dark:border-neutral-800">
+                                                <tr className="bg-neutral-100/70 dark:bg-neutral-900/80 font-bold border-y border-[var(--line)]">
                                                     <td colSpan={3} className={cn("py-2 px-3 text-[11px] uppercase tracking-wider", cat.color)}>
                                                         {cat.label} ({items.length} Rekening)
                                                     </td>
-                                                    <td className="py-2 px-3 text-right font-mono tabular-nums text-neutral-700 dark:text-neutral-300">
+                                                    <td className="py-2 px-3 text-right font-mono tabular-nums text-[var(--ink-2)]">
                                                         {formatRupiah(subDebit)}
                                                     </td>
-                                                    <td className="py-2 px-3 text-right font-mono tabular-nums text-neutral-700 dark:text-neutral-300">
+                                                    <td className="py-2 px-3 text-right font-mono tabular-nums text-[var(--ink-2)]">
                                                         {formatRupiah(subKredit)}
                                                     </td>
                                                     <td className={cn("py-2 px-3 text-right font-mono tabular-nums font-bold", getAmountColor(subNet))}>
@@ -339,32 +339,32 @@ export default function DampakPenyesuaianPage() {
                                                             <tr
                                                                 onClick={() => toggleAccount(item.akun_id)}
                                                                 className={cn(
-                                                                    'hover:bg-neutral-50 dark:hover:bg-neutral-900/50 cursor-pointer select-none transition border-b border-neutral-100 dark:border-neutral-900',
-                                                                    isExpanded && 'bg-neutral-50/60 dark:bg-neutral-900/40'
+                                                                    'hover:bg-[var(--hover)] cursor-pointer select-none transition border-b border-[var(--line)]',
+                                                                    isExpanded && 'bg-[var(--rail)]'
                                                                 )}
                                                             >
                                                                 <td className="py-2 px-3 text-center">
                                                                     {isExpanded ? (
-                                                                        <ChevronDown className="size-3.5 text-neutral-700 dark:text-neutral-300" />
+                                                                        <ChevronDown className="size-3.5 text-[var(--ink-2)]" />
                                                                     ) : (
                                                                         <ChevronRight className="size-3.5 text-neutral-400" />
                                                                     )}
                                                                 </td>
-                                                                <td className="py-2 px-3 font-mono font-bold text-neutral-900 dark:text-neutral-100">
+                                                                <td className="py-2 px-3 font-mono font-bold text-[var(--ink)]">
                                                                     {item.kode_akun}
                                                                 </td>
                                                                 <td className="py-2 px-3">
-                                                                    <div className="font-semibold text-neutral-800 dark:text-neutral-200">
+                                                                    <div className="font-semibold text-[var(--ink)]">
                                                                         {item.nama_akun}
                                                                     </div>
                                                                     <div className="text-[11px] text-neutral-400 font-mono">
                                                                         {item.jurnal_list?.length || 0} mutasi penyesuaian
                                                                     </div>
                                                                 </td>
-                                                                <td className="py-2 px-3 text-right font-mono tabular-nums text-neutral-800 dark:text-neutral-200">
+                                                                <td className="py-2 px-3 text-right font-mono tabular-nums text-[var(--ink)]">
                                                                     {Number(item.total_debit) > 0 ? formatRupiah(item.total_debit) : '—'}
                                                                 </td>
-                                                                <td className="py-2 px-3 text-right font-mono tabular-nums text-neutral-800 dark:text-neutral-200">
+                                                                <td className="py-2 px-3 text-right font-mono tabular-nums text-[var(--ink)]">
                                                                     {Number(item.total_kredit) > 0 ? formatRupiah(item.total_kredit) : '—'}
                                                                 </td>
                                                                 <td className={cn("py-2 px-3 text-right font-mono tabular-nums font-bold", getAmountColor(item.net))}>
@@ -374,14 +374,14 @@ export default function DampakPenyesuaianPage() {
 
                                                             {/* Expandable Transactions */}
                                                             {isExpanded && (
-                                                                <tr className="bg-neutral-50/80 dark:bg-neutral-900/50 border-b border-neutral-200 dark:border-neutral-800">
+                                                                <tr className="bg-neutral-50/80 dark:bg-neutral-900/50 border-b border-[var(--line)]">
                                                                     <td colSpan={6} className="py-2.5 px-6">
                                                                         <div className="text-[11px] font-bold uppercase tracking-wider text-neutral-500 mb-1.5">
                                                                             Rincian Jurnal Penyesuaian: {item.nama_akun}
                                                                         </div>
-                                                                        <table className="w-full text-[11px] border-collapse bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800">
+                                                                        <table className="w-full text-[11px] border-collapse bg-[var(--canvas)] border border-[var(--line)]">
                                                                             <thead>
-                                                                                <tr className="border-b border-neutral-200 dark:border-neutral-800 bg-neutral-100/50 dark:bg-neutral-900 text-[11px] font-semibold text-neutral-500 uppercase">
+                                                                                <tr className="border-b border-[var(--line)] bg-neutral-100/50 dark:bg-neutral-900 text-[11px] font-semibold text-neutral-500 uppercase">
                                                                                     <th className="py-1 px-2 text-left w-24">Tanggal</th>
                                                                                     <th className="py-1 px-2 text-left w-36">No. Jurnal</th>
                                                                                     <th className="py-1 px-2 text-left">Keterangan</th>
@@ -390,16 +390,16 @@ export default function DampakPenyesuaianPage() {
                                                                                     <th className="py-1 px-2 text-right w-32">Dampak Net</th>
                                                                                 </tr>
                                                                             </thead>
-                                                                            <tbody className="divide-y divide-neutral-100 dark:divide-neutral-900">
+                                                                            <tbody className="divide-y divide-[var(--line)]">
                                                                                 {item.jurnal_list?.map((j, jIdx) => (
                                                                                     <tr key={jIdx}>
-                                                                                        <td className="py-1 px-2 font-mono text-neutral-600 dark:text-neutral-400">
+                                                                                        <td className="py-1 px-2 font-mono text-[var(--ink-2)]">
                                                                                             {j.tanggal}
                                                                                         </td>
-                                                                                        <td className="py-1 px-2 font-mono font-medium text-neutral-800 dark:text-neutral-200">
+                                                                                        <td className="py-1 px-2 font-mono font-medium text-[var(--ink)]">
                                                                                             {j.nomor_jurnal}
                                                                                         </td>
-                                                                                        <td className="py-1 px-2 text-neutral-700 dark:text-neutral-300">
+                                                                                        <td className="py-1 px-2 text-[var(--ink-2)]">
                                                                                             {j.keterangan || '—'}
                                                                                         </td>
                                                                                         <td className="py-1 px-2 text-right font-mono tabular-nums">

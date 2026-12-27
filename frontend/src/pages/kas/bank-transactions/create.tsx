@@ -131,28 +131,28 @@ export default function BankTransactionCreate() {
         <AppLayout breadcrumbs={breadcrumbs}>
             <div className="w-full max-w-full">
                 {/* Satu Kontainer Card Utuh */}
-                <div className="w-full border border-neutral-200 dark:border-neutral-800 rounded-none bg-white dark:bg-neutral-950 overflow-hidden shadow-none">
+                <div className="w-full border border-[var(--line)] rounded-[6px] bg-[var(--canvas)] overflow-hidden shadow-none">
 
                     {/* 1. Header Bar: Icon-Only Back Button + Title on Left */}
-                    <div className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950">
+                    <div className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--line)] bg-[var(--canvas)]">
                         <div className="flex items-center gap-3">
                             <Button
                                 type="button"
                                 variant="outline"
                                 size="sm"
                                 onClick={() => navigate('/kas/bank-transactions')}
-                                className="h-8 w-8 p-0 rounded-none border border-neutral-200 dark:border-neutral-800 shadow-none text-neutral-700 dark:text-neutral-300"
+                                className="h-8 w-8 p-0 rounded-[5px] border border-[var(--line)] shadow-none text-[var(--ink-2)]"
                                 title="Kembali"
                             >
                                 <ArrowLeft className="size-4" />
                             </Button>
 
                             <div className="flex items-center gap-2.5">
-                                <div className="size-8 bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 flex items-center justify-center font-bold text-sm shrink-0">
+                                <div className="size-8 rounded-[6px] bg-[var(--wa-tint)] text-[var(--wa)] border border-[var(--wa)]/15 flex items-center justify-center font-bold text-sm shrink-0">
                                     <Landmark className="size-4" />
                                 </div>
                                 <div>
-                                    <h1 className="text-sm font-bold uppercase tracking-tight text-neutral-900 dark:text-white">
+                                    <h1 className="text-sm font-bold uppercase tracking-tight text-[var(--ink)]">
                                         Catat Transaksi Bank Baru
                                     </h1>
                                     <p className="text-[11px] text-neutral-500 font-mono">
@@ -163,13 +163,13 @@ export default function BankTransactionCreate() {
                         </div>
 
                         {/* Jenis Mutasi Quick Toggle (Sesuai Laravel: Penerimaan, Pengeluaran, Transfer Masuk, Transfer Keluar) */}
-                        <div className="flex items-center gap-1 border border-neutral-200 dark:border-neutral-800 p-0.5 bg-neutral-50 dark:bg-neutral-900">
+                        <div className="flex items-center gap-1 border border-[var(--line)] p-0.5 bg-neutral-50 dark:bg-neutral-900">
                             <button
                                 type="button"
                                 onClick={() => handleJenisChange('penerimaan')}
-                                className={`px-2.5 py-1 text-xs font-semibold rounded-none flex items-center gap-1.5 transition-colors ${jenisTransaksi === 'penerimaan'
+                                className={`px-2.5 py-1 text-xs font-semibold rounded-[5px] flex items-center gap-1.5 transition-colors ${jenisTransaksi === 'penerimaan'
                                         ? 'bg-neutral-900 text-white dark:bg-white dark:text-neutral-900'
-                                        : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-900'
+                                        : 'text-[var(--ink-2)] hover:text-neutral-900'
                                     }`}
                             >
                                 <ArrowDownLeft className="size-3 text-emerald-500" />
@@ -178,9 +178,9 @@ export default function BankTransactionCreate() {
                             <button
                                 type="button"
                                 onClick={() => handleJenisChange('pengeluaran')}
-                                className={`px-2.5 py-1 text-xs font-semibold rounded-none flex items-center gap-1.5 transition-colors ${jenisTransaksi === 'pengeluaran'
+                                className={`px-2.5 py-1 text-xs font-semibold rounded-[5px] flex items-center gap-1.5 transition-colors ${jenisTransaksi === 'pengeluaran'
                                         ? 'bg-neutral-900 text-white dark:bg-white dark:text-neutral-900'
-                                        : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-900'
+                                        : 'text-[var(--ink-2)] hover:text-neutral-900'
                                     }`}
                             >
                                 <ArrowUpRight className="size-3 text-rose-500" />
@@ -189,9 +189,9 @@ export default function BankTransactionCreate() {
                             <button
                                 type="button"
                                 onClick={() => handleJenisChange('transfer_masuk')}
-                                className={`px-2.5 py-1 text-xs font-semibold rounded-none flex items-center gap-1.5 transition-colors ${jenisTransaksi === 'transfer_masuk'
+                                className={`px-2.5 py-1 text-xs font-semibold rounded-[5px] flex items-center gap-1.5 transition-colors ${jenisTransaksi === 'transfer_masuk'
                                         ? 'bg-neutral-900 text-white dark:bg-white dark:text-neutral-900'
-                                        : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-900'
+                                        : 'text-[var(--ink-2)] hover:text-neutral-900'
                                     }`}
                             >
                                 <Repeat className="size-3 text-blue-500" />
@@ -200,9 +200,9 @@ export default function BankTransactionCreate() {
                             <button
                                 type="button"
                                 onClick={() => handleJenisChange('transfer_keluar')}
-                                className={`px-2.5 py-1 text-xs font-semibold rounded-none flex items-center gap-1.5 transition-colors ${jenisTransaksi === 'transfer_keluar'
+                                className={`px-2.5 py-1 text-xs font-semibold rounded-[5px] flex items-center gap-1.5 transition-colors ${jenisTransaksi === 'transfer_keluar'
                                         ? 'bg-neutral-900 text-white dark:bg-white dark:text-neutral-900'
-                                        : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-900'
+                                        : 'text-[var(--ink-2)] hover:text-neutral-900'
                                     }`}
                             >
                                 <Repeat className="size-3 text-amber-500" />
@@ -213,7 +213,7 @@ export default function BankTransactionCreate() {
 
                     {/* 2. Form Parameter Strip */}
                     <form onSubmit={handleSubmit}>
-                        <div className="p-4 border-b border-neutral-200 dark:border-neutral-800 bg-neutral-50/70 dark:bg-neutral-900/40">
+                        <div className="p-4 border-b border-[var(--line)] bg-neutral-50/70 dark:bg-neutral-900/40">
                             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                                 {/* Searchable Select Rekening Bank */}
                                 <div>
@@ -228,7 +228,7 @@ export default function BankTransactionCreate() {
 
                                 {/* Tanggal Transaksi */}
                                 <div>
-                                    <label className="text-[11px] font-semibold text-neutral-600 dark:text-neutral-400 uppercase tracking-wider block mb-1">
+                                    <label className="text-[11px] font-semibold text-[var(--ink-2)] uppercase tracking-wider block mb-1">
                                         Tanggal Transaksi <span className="text-rose-500">*</span>
                                     </label>
                                     <Input
@@ -236,20 +236,20 @@ export default function BankTransactionCreate() {
                                         value={tanggalTransaksi}
                                         onChange={(e) => setTanggalTransaksi(e.target.value)}
                                         required
-                                        className="h-8 text-xs rounded-none border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-none font-mono"
+                                        className="h-8 text-xs rounded-[5px] border-[var(--line)] bg-[var(--canvas)] shadow-none font-mono"
                                     />
                                 </div>
 
                                 {/* Kategori Transaksi (Persis Sistem Laravel) */}
                                 <div>
-                                    <label className="text-[11px] font-semibold text-neutral-600 dark:text-neutral-400 uppercase tracking-wider block mb-1">
+                                    <label className="text-[11px] font-semibold text-[var(--ink-2)] uppercase tracking-wider block mb-1">
                                         Kategori Transaksi <span className="text-rose-500">*</span>
                                     </label>
                                     <NativeSearchableSelect
                                         value={kategoriTransaksi}
                                         onChange={(e) => setKategoriTransaksi(e.target.value)}
                                         required
-                                        className="h-8 w-full border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 px-2.5 text-xs text-neutral-900 dark:text-neutral-100 rounded-none shadow-none font-medium cursor-pointer"
+                                        className="h-8 w-full border border-[var(--line)] bg-[var(--canvas)] px-2.5 text-xs text-[var(--ink)] rounded-[5px] shadow-none font-medium cursor-pointer"
                                     >
                                         {isMasuk ? (
                                             <>
@@ -273,21 +273,21 @@ export default function BankTransactionCreate() {
 
                                 {/* Nomor Dokumen / Referensi */}
                                 <div>
-                                    <label className="text-[11px] font-semibold text-neutral-600 dark:text-neutral-400 uppercase tracking-wider block mb-1">
+                                    <label className="text-[11px] font-semibold text-[var(--ink-2)] uppercase tracking-wider block mb-1">
                                         Nomor Referensi / Bukti Transfer
                                     </label>
                                     <Input
                                         placeholder="Contoh: TRF-BCA-88912"
                                         value={referensi}
                                         onChange={(e) => setReferensi(e.target.value)}
-                                        className="h-8 text-xs rounded-none border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-none font-mono"
+                                        className="h-8 text-xs rounded-[5px] border-[var(--line)] bg-[var(--canvas)] shadow-none font-mono"
                                     />
                                 </div>
                             </div>
                         </div>
 
                         {/* 3. Account Linkage & Financial Strip */}
-                        <div className="p-4 border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950">
+                        <div className="p-4 border-b border-[var(--line)] bg-[var(--canvas)]">
                             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                                 {/* Akun Lawan (SearchableAccountSelect) */}
                                 <div>
@@ -302,7 +302,7 @@ export default function BankTransactionCreate() {
 
                                 {/* Jumlah Nominal */}
                                 <div>
-                                    <label className="text-[11px] font-semibold text-neutral-600 dark:text-neutral-400 uppercase tracking-wider block mb-1">
+                                    <label className="text-[11px] font-semibold text-[var(--ink-2)] uppercase tracking-wider block mb-1">
                                         Jumlah Mutasi (Rp) <span className="text-rose-500">*</span>
                                     </label>
                                     <div className="relative">
@@ -314,7 +314,7 @@ export default function BankTransactionCreate() {
                                             value={jumlah}
                                             onChange={(e) => setJumlah(e.target.value)}
                                             required
-                                            className="h-8 text-xs font-mono font-bold rounded-none border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-none"
+                                            className="h-8 text-xs font-mono font-bold rounded-[5px] border-[var(--line)] bg-[var(--canvas)] shadow-none"
                                         />
                                         {jumlah && Number(jumlah) > 0 && (
                                             <span className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[11px] font-mono font-bold text-neutral-500 pointer-events-none">
@@ -326,21 +326,21 @@ export default function BankTransactionCreate() {
 
                                 {/* Pihak Terkait */}
                                 <div>
-                                    <label className="text-[11px] font-semibold text-neutral-600 dark:text-neutral-400 uppercase tracking-wider block mb-1">
+                                    <label className="text-[11px] font-semibold text-[var(--ink-2)] uppercase tracking-wider block mb-1">
                                         Pihak Terkait (Penyetor / Penerima Transfer)
                                     </label>
                                     <Input
                                         placeholder="Contoh: PT Sumber Rejeki / Bendahara"
                                         value={pihakTerkait}
                                         onChange={(e) => setPihakTerkait(e.target.value)}
-                                        className="h-8 text-xs rounded-none border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-none"
+                                        className="h-8 text-xs rounded-[5px] border-[var(--line)] bg-[var(--canvas)] shadow-none"
                                     />
                                 </div>
                             </div>
 
                             {/* Keterangan */}
                             <div className="mt-4">
-                                <label className="text-[11px] font-semibold text-neutral-600 dark:text-neutral-400 uppercase tracking-wider block mb-1">
+                                <label className="text-[11px] font-semibold text-[var(--ink-2)] uppercase tracking-wider block mb-1">
                                     Keterangan Transaksi Bank <span className="text-rose-500">*</span>
                                 </label>
                                 <Textarea
@@ -349,19 +349,19 @@ export default function BankTransactionCreate() {
                                     value={keterangan}
                                     onChange={(e) => setKeterangan(e.target.value)}
                                     required
-                                    className="text-xs rounded-none border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-none font-sans"
+                                    className="text-xs rounded-[5px] border-[var(--line)] bg-[var(--canvas)] shadow-none font-sans"
                                 />
                             </div>
                         </div>
 
                         {/* 4. Action Footer */}
-                        <div className="px-4 py-3 border-t border-neutral-200 dark:border-neutral-800 bg-neutral-50/50 dark:bg-neutral-900/50 flex items-center justify-end gap-2">
+                        <div className="px-4 py-3 border-t border-[var(--line)] bg-neutral-50/50 dark:bg-neutral-900/50 flex items-center justify-end gap-2">
                             <Button
                                 type="button"
                                 variant="outline"
                                 size="sm"
                                 onClick={() => navigate('/kas/bank-transactions')}
-                                className="h-8 rounded-none border border-neutral-200 dark:border-neutral-800 text-xs px-3 shadow-none"
+                                className="h-8 rounded-[5px] border border-[var(--line)] text-xs px-3 shadow-none"
                             >
                                 Batal
                             </Button>
@@ -370,7 +370,7 @@ export default function BankTransactionCreate() {
                                     type="submit"
                                     size="sm"
                                     disabled={loading}
-                                    className="bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 hover:bg-neutral-800 rounded-none h-8 px-4 text-xs font-semibold gap-1.5 shadow-none"
+                                    className="bg-[var(--wa)] text-white hover:bg-[var(--wa-hover)] rounded-[5px] h-8 px-4 text-xs font-semibold gap-1.5 shadow-none"
                                 >
                                     <Save className="size-3.5" />
                                     <span>Simpan Draft</span>

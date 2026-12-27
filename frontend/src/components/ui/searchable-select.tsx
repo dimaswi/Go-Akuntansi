@@ -184,7 +184,7 @@ export function SearchableSelect({
     return (
         <div ref={containerRef} className={cn("relative w-full", className)}>
             {label && (
-                <label className="text-[11px] font-semibold text-neutral-600 dark:text-neutral-400 uppercase tracking-wider block mb-1">
+                <label className="text-[12px] font-semibold text-[var(--ink-2)] block mb-1.5">
                     {label}
                 </label>
             )}
@@ -209,7 +209,7 @@ export function SearchableSelect({
                     placeholder={placeholder}
                     disabled={disabled}
                     className={cn(
-                        "h-8 text-xs rounded-none border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-none font-mono",
+                        "h-8 text-[12.5px] rounded-[5px] border-[var(--line-strong)] bg-[var(--canvas)] text-[var(--ink)] shadow-none",
                         clearable ? "pr-14" : "pr-7",
                         inputClassName
                     )}
@@ -220,7 +220,7 @@ export function SearchableSelect({
                         <button
                             type="button"
                             onClick={handleClear}
-                            className="h-6 w-6 flex items-center justify-center text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200"
+                            className="h-6 w-6 flex items-center justify-center rounded-[4px] text-[var(--ink-3)] hover:text-[var(--ink)] hover:bg-[var(--hover)] transition-colors"
                             title="Hapus pilihan"
                         >
                             <X className="size-3" />
@@ -229,7 +229,7 @@ export function SearchableSelect({
                     <button
                         type="button"
                         onClick={() => !disabled && setOpen(!open)}
-                        className="h-6 w-6 flex items-center justify-center text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200"
+                        className="h-6 w-6 flex items-center justify-center rounded-[4px] text-[var(--ink-3)] hover:text-[var(--ink)] hover:bg-[var(--hover)] transition-colors"
                         disabled={disabled}
                     >
                         <ChevronDown
@@ -245,10 +245,10 @@ export function SearchableSelect({
                     style={menuStyle}
                     onPointerDown={(e) => e.stopPropagation()}
                     onMouseDown={(e) => e.stopPropagation()}
-                    className="overflow-auto bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-none shadow-lg text-xs"
+                    className="overflow-auto rounded-[6px] border border-[var(--line-strong)] bg-[var(--canvas)] shadow-[0_8px_20px_rgba(24,23,21,0.1)] text-[12px] py-1"
                 >
                     {filteredOptions.length === 0 ? (
-                        <div className="px-3 py-2 text-neutral-400 font-mono text-center">
+                        <div className="px-3 py-2 text-[var(--ink-3)] text-center">
                             {emptyText}
                         </div>
                     ) : (
@@ -262,23 +262,23 @@ export function SearchableSelect({
                                         handleSelect(opt);
                                     }}
                                     className={cn(
-                                        "px-3 py-1.5 cursor-pointer border-b border-neutral-100 dark:border-neutral-900 last:border-b-0 flex items-center justify-between transition-colors",
-                                        "hover:bg-neutral-100/70 dark:hover:bg-neutral-900",
-                                        index === highlightedIndex && "bg-neutral-100 dark:bg-neutral-900",
-                                        isSelected && "bg-neutral-200/50 dark:bg-neutral-800/60 font-semibold"
+                                        "mx-1 px-2.5 py-1.5 rounded-[4px] cursor-pointer flex items-center justify-between transition-colors",
+                                        "hover:bg-[var(--hover)]",
+                                        index === highlightedIndex && "bg-[var(--hover)]",
+                                        isSelected && "bg-[var(--wa-tint)] text-[var(--wa)] font-medium"
                                     )}
                                 >
-                                    <div>
-                                        <div className="font-mono text-neutral-900 dark:text-neutral-100">
+                                    <div className="min-w-0">
+                                        <div className={cn("truncate", isSelected ? "text-[var(--wa)]" : "text-[var(--ink)]")}>
                                             {opt.label}
                                         </div>
                                         {opt.description && (
-                                            <div className="text-[11px] text-neutral-400 font-mono">
+                                            <div className="text-[11px] text-[var(--ink-3)] truncate">
                                                 {opt.description}
                                             </div>
                                         )}
                                     </div>
-                                    {isSelected && <Check className="size-3.5 text-neutral-900 dark:text-white shrink-0 ml-2" />}
+                                    {isSelected && <Check className="size-3.5 text-[var(--wa)] shrink-0 ml-2" />}
                                 </div>
                             );
                         })

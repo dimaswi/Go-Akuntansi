@@ -64,7 +64,7 @@ export const StockTransferShow: React.FC = () => {
     if (loading || !transfer) {
         return (
             <AppLayout>
-                <div className="w-full border border-neutral-200 dark:border-neutral-800 rounded-none bg-white dark:bg-neutral-950 p-12 text-center text-xs text-neutral-500 font-mono">
+                <div className="w-full border border-[var(--line)] rounded-[6px] bg-[var(--canvas)] p-12 text-center text-xs text-neutral-500 font-mono">
                     Memuat rincian bukti transfer stok...
                 </div>
             </AppLayout>
@@ -76,29 +76,29 @@ export const StockTransferShow: React.FC = () => {
     return (
         <AppLayout>
             <div className="w-full max-w-full space-y-4">
-                <div className="w-full border border-neutral-200 dark:border-neutral-800 rounded-none bg-white dark:bg-neutral-950 overflow-hidden shadow-none">
+                <div className="w-full border border-[var(--line)] rounded-[6px] bg-[var(--canvas)] overflow-hidden shadow-none">
                     
                     {/* Header Bar */}
-                    <div className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950">
+                    <div className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--line)] bg-[var(--canvas)]">
                         <div className="flex items-center gap-3">
                             <Button
                                 type="button"
                                 variant="outline"
                                 size="sm"
                                 onClick={() => navigate('/inventory/stock-transfers')}
-                                className="h-8 w-8 p-0 rounded-none border border-neutral-200 dark:border-neutral-800 shadow-none text-neutral-700 dark:text-neutral-300"
+                                className="h-8 w-8 p-0 rounded-[5px] border border-[var(--line)] shadow-none text-[var(--ink-2)]"
                                 title="Kembali"
                             >
                                 <ArrowLeft className="size-4" />
                             </Button>
 
                             <div className="flex items-center gap-2.5">
-                                <div className="size-8 bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 flex items-center justify-center font-bold text-sm shrink-0">
+                                <div className="size-8 rounded-[6px] bg-[var(--wa-tint)] text-[var(--wa)] border border-[var(--wa)]/15 flex items-center justify-center font-bold text-sm shrink-0">
                                     <ArrowRightLeft className="size-4" />
                                 </div>
                                 <div>
                                     <div className="flex items-center gap-2">
-                                        <h1 className="text-sm font-bold uppercase tracking-tight text-neutral-900 dark:text-white font-mono">
+                                        <h1 className="text-sm font-bold uppercase tracking-tight text-[var(--ink)] font-mono">
                                             {transfer.nomor_transfer}
                                         </h1>
                                         <span className={`px-2 py-0.5 text-xs font-semibold uppercase tracking-wider ${
@@ -125,7 +125,7 @@ export const StockTransferShow: React.FC = () => {
                                         size="sm"
                                         onClick={() => setShowReceiveConfirm(true)}
                                         disabled={receiving}
-                                        className="bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 hover:bg-neutral-800 rounded-none h-8 px-3 text-xs font-semibold gap-1.5 shadow-none"
+                                        className="bg-[var(--wa)] text-white hover:bg-[var(--wa-hover)] rounded-[5px] h-8 px-3 text-xs font-semibold gap-1.5 shadow-none"
                                     >
                                         <CheckCircle2 className="size-3.5" />
                                         <span>{receiving ? 'Menyimpan...' : 'Konfirmasi Penerimaan Barang'}</span>
@@ -136,16 +136,16 @@ export const StockTransferShow: React.FC = () => {
                     </div>
 
                     {/* Content Details */}
-                    <div className="w-full max-w-full divide-y divide-neutral-200 dark:divide-neutral-800">
+                    <div className="w-full max-w-full divide-y divide-[var(--line)]">
                         {/* Units Transfer Route Banner */}
-                        <div className="p-4 bg-neutral-50/50 dark:bg-neutral-900/30 flex flex-col md:flex-row items-center justify-between gap-4">
+                        <div className="p-4 bg-[var(--subtle)] flex flex-col md:flex-row items-center justify-between gap-4">
                             <div className="flex items-center gap-3">
                                 <div className="p-2 bg-neutral-100 dark:bg-neutral-800">
                                     <Building2 className="size-5 text-neutral-600 dark:text-neutral-300" />
                                 </div>
                                 <div>
                                     <span className="text-[10px] font-mono uppercase text-neutral-500 block">Unit Pengirim</span>
-                                    <span className="text-xs font-bold text-neutral-900 dark:text-white">
+                                    <span className="text-xs font-bold text-[var(--ink)]">
                                         {transfer.from_department?.name || 'Gudang Pusat / Logistik'}
                                     </span>
                                 </div>
@@ -159,7 +159,7 @@ export const StockTransferShow: React.FC = () => {
                                 </div>
                                 <div>
                                     <span className="text-[10px] font-mono uppercase text-neutral-500 block">Unit Penerima</span>
-                                    <span className="text-xs font-bold text-neutral-900 dark:text-white">
+                                    <span className="text-xs font-bold text-[var(--ink)]">
                                         {transfer.to_department?.name || 'Departemen Terpilih'}
                                     </span>
                                 </div>
@@ -168,29 +168,29 @@ export const StockTransferShow: React.FC = () => {
 
                         {/* Items Grid */}
                         <div className="p-4 space-y-3">
-                            <h3 className="text-xs font-bold uppercase tracking-wider text-neutral-800 dark:text-neutral-200 flex items-center gap-1.5">
+                            <h3 className="text-xs font-bold uppercase tracking-wider text-[var(--ink)] flex items-center gap-1.5">
                                 <Package className="size-3.5" />
                                 <span>Rincian Barang yang Dimutasi</span>
                             </h3>
 
                             <div className="space-y-2 text-xs">
-                                <div className="flex justify-between py-1 border-b border-neutral-100 dark:border-neutral-800">
+                                <div className="flex justify-between py-1 border-b border-[var(--line)]">
                                     <span className="text-neutral-500">Nama Barang:</span>
-                                    <span className="font-semibold text-neutral-900 dark:text-white">
+                                    <span className="font-semibold text-[var(--ink)]">
                                         {transfer.item?.name || '-'}
                                     </span>
                                 </div>
-                                <div className="flex justify-between py-1 border-b border-neutral-100 dark:border-neutral-800">
+                                <div className="flex justify-between py-1 border-b border-[var(--line)]">
                                     <span className="text-neutral-500">Kode Barang:</span>
                                     <span className="font-mono">{transfer.item?.code || '-'}</span>
                                 </div>
-                                <div className="flex justify-between py-1.5 border-b border-neutral-100 dark:border-neutral-800">
+                                <div className="flex justify-between py-1.5 border-b border-[var(--line)]">
                                     <span className="text-neutral-500 font-semibold">Kuantitas Transfer:</span>
-                                    <span className="font-mono font-bold text-sm text-neutral-900 dark:text-white">
+                                    <span className="font-mono font-bold text-sm text-[var(--ink)]">
                                         {Number(transfer.quantity)} {transfer.item?.unit_of_measure || 'Unit'}
                                     </span>
                                 </div>
-                                <div className="flex justify-between py-1 border-b border-neutral-100 dark:border-neutral-800">
+                                <div className="flex justify-between py-1 border-b border-[var(--line)]">
                                     <span className="text-neutral-500">Status Fisik:</span>
                                     <span className="font-semibold uppercase text-xs">
                                         {isDone ? 'Sudah Diterima di Tujuan' : 'Dalam Proses Mutasi / Transit'}

@@ -111,27 +111,27 @@ export const AssetCategoryCreate: React.FC = () => {
             <div className="w-full max-w-full space-y-4">
                 <form
                     onSubmit={handleSubmit}
-                    className="w-full border border-neutral-200 dark:border-neutral-800 rounded-none bg-white dark:bg-neutral-950 overflow-hidden shadow-none"
+                    className="w-full border border-[var(--line)] rounded-[6px] bg-[var(--canvas)] overflow-hidden shadow-none"
                 >
                     {/* Header Bar */}
-                    <div className="px-4 py-3 flex items-center justify-between border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950">
+                    <div className="px-4 py-3 flex items-center justify-between border-b border-[var(--line)] bg-[var(--canvas)]">
                         <div className="flex items-center gap-2.5">
                             <Link to="/aset/categories">
                                 <Button
                                     type="button"
                                     variant="outline"
                                     size="sm"
-                                    className="h-8 w-8 p-0 rounded-none border border-neutral-200 dark:border-neutral-800 shadow-none text-neutral-700 dark:text-neutral-300"
+                                    className="h-8 w-8 p-0 rounded-[5px] border border-[var(--line)] shadow-none text-[var(--ink-2)]"
                                     title="Kembali"
                                 >
                                     <ArrowLeft className="size-4" />
                                 </Button>
                             </Link>
-                            <div className="size-8 bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 flex items-center justify-center font-bold text-sm shrink-0">
+                            <div className="size-8 rounded-[6px] bg-[var(--wa-tint)] text-[var(--wa)] border border-[var(--wa)]/15 flex items-center justify-center font-bold text-sm shrink-0">
                                 <Tag className="size-4" />
                             </div>
                             <div>
-                                <h1 className="text-sm font-bold uppercase tracking-tight text-neutral-900 dark:text-white">
+                                <h1 className="text-sm font-bold uppercase tracking-tight text-[var(--ink)]">
                                     Tambah Kategori Aset Baru
                                 </h1>
                                 <p className="text-xs text-neutral-500 font-mono mt-0.5">
@@ -145,8 +145,8 @@ export const AssetCategoryCreate: React.FC = () => {
                     <div className="p-4 space-y-6 text-xs">
                         {/* Section 1: Informasi Kategori */}
                         <div>
-                            <div className="border-b border-neutral-200 dark:border-neutral-800 pb-2 mb-4">
-                                <h2 className="text-xs font-bold uppercase tracking-wider text-neutral-900 dark:text-white flex items-center gap-1.5">
+                            <div className="border-b border-[var(--line)] pb-2 mb-4">
+                                <h2 className="text-xs font-bold uppercase tracking-wider text-[var(--ink)] flex items-center gap-1.5">
                                     <Tag className="size-3.5 text-neutral-600" />
                                     <span>1. Identitas Kategori</span>
                                 </h2>
@@ -154,7 +154,7 @@ export const AssetCategoryCreate: React.FC = () => {
 
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
                                 <div>
-                                    <label className="block text-neutral-700 dark:text-neutral-300 font-bold mb-1">
+                                    <label className="block text-[var(--ink-2)] font-bold mb-1">
                                         Kode Kategori
                                     </label>
                                     <SearchableSelect
@@ -171,7 +171,7 @@ export const AssetCategoryCreate: React.FC = () => {
                                 </div>
 
                                 <div>
-                                    <label className="block text-neutral-700 dark:text-neutral-300 font-bold mb-1">
+                                    <label className="block text-[var(--ink-2)] font-bold mb-1">
                                         Nama Kategori Aset <span className="text-rose-500">*</span>
                                     </label>
                                     <Input
@@ -179,13 +179,13 @@ export const AssetCategoryCreate: React.FC = () => {
                                         onChange={(e) => setForm({ ...form, name: e.target.value })}
                                         placeholder="Contoh: Kendaraan Operasional / Alat Medis Radiologi"
                                         required
-                                        className="h-8 text-xs rounded-none font-medium"
+                                        className="h-8 text-xs rounded-[5px] font-medium"
                                     />
                                 </div>
                             </div>
 
                             <div>
-                                <label className="block text-neutral-700 dark:text-neutral-300 font-bold mb-1">
+                                <label className="block text-[var(--ink-2)] font-bold mb-1">
                                     Keterangan / Deskripsi
                                 </label>
                                 <textarea
@@ -193,15 +193,15 @@ export const AssetCategoryCreate: React.FC = () => {
                                     onChange={(e) => setForm({ ...form, description: e.target.value })}
                                     rows={2}
                                     placeholder="Deskripsi atau rincian cakupan kelompok aset..."
-                                    className="w-full text-xs p-2 rounded-none border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 focus:outline-none"
+                                    className="w-full text-xs p-2 rounded-[5px] border border-[var(--line)] bg-[var(--canvas)] focus:outline-none"
                                 />
                             </div>
                         </div>
 
                         {/* Section 2: Parameter Depresiasi Default */}
                         <div>
-                            <div className="border-b border-neutral-200 dark:border-neutral-800 pb-2 mb-4">
-                                <h2 className="text-xs font-bold uppercase tracking-wider text-neutral-900 dark:text-white flex items-center gap-1.5">
+                            <div className="border-b border-[var(--line)] pb-2 mb-4">
+                                <h2 className="text-xs font-bold uppercase tracking-wider text-[var(--ink)] flex items-center gap-1.5">
                                     <Sliders className="size-3.5 text-neutral-600" />
                                     <span>2. Standar Kebijakan Depresiasi</span>
                                 </h2>
@@ -209,7 +209,7 @@ export const AssetCategoryCreate: React.FC = () => {
 
                             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                                 <div>
-                                    <label className="block text-neutral-700 dark:text-neutral-300 font-bold mb-1">
+                                    <label className="block text-[var(--ink-2)] font-bold mb-1">
                                         Masa Manfaat (Tahun) <span className="text-rose-500">*</span>
                                     </label>
                                     <Input
@@ -218,7 +218,7 @@ export const AssetCategoryCreate: React.FC = () => {
                                         max={50}
                                         value={form.useful_life_years}
                                         onChange={(e) => setForm({ ...form, useful_life_years: Number(e.target.value) })}
-                                        className="h-8 text-xs rounded-none font-mono"
+                                        className="h-8 text-xs rounded-[5px] font-mono"
                                         required
                                     />
                                     <span className="text-[10px] text-neutral-500 font-mono mt-0.5 block">
@@ -227,7 +227,7 @@ export const AssetCategoryCreate: React.FC = () => {
                                 </div>
 
                                 <div>
-                                    <label className="block text-neutral-700 dark:text-neutral-300 font-bold mb-1">
+                                    <label className="block text-[var(--ink-2)] font-bold mb-1">
                                         Metode Penyusutan Default
                                     </label>
                                     <SearchableSelect
@@ -245,7 +245,7 @@ export const AssetCategoryCreate: React.FC = () => {
                                 </div>
 
                                 <div>
-                                    <label className="block text-neutral-700 dark:text-neutral-300 font-bold mb-1">
+                                    <label className="block text-[var(--ink-2)] font-bold mb-1">
                                         Estimasi Nilai Residu (% dari Biaya Perolehan)
                                     </label>
                                     <Input
@@ -255,7 +255,7 @@ export const AssetCategoryCreate: React.FC = () => {
                                         step={0.1}
                                         value={form.salvage_percentage}
                                         onChange={(e) => setForm({ ...form, salvage_percentage: Number(e.target.value) })}
-                                        className="h-8 text-xs rounded-none font-mono"
+                                        className="h-8 text-xs rounded-[5px] font-mono"
                                     />
                                     <span className="text-[10px] text-neutral-500 font-mono mt-0.5 block">
                                         Tarif Penyusutan: {form.useful_life_years > 0 ? (100 / form.useful_life_years).toFixed(1) : 0}% / Tahun
@@ -266,8 +266,8 @@ export const AssetCategoryCreate: React.FC = () => {
 
                         {/* Section 3: Integrasi Akun Akuntansi (COA) */}
                         <div>
-                            <div className="border-b border-neutral-200 dark:border-neutral-800 pb-2 mb-4">
-                                <h2 className="text-xs font-bold uppercase tracking-wider text-neutral-900 dark:text-white flex items-center gap-1.5">
+                            <div className="border-b border-[var(--line)] pb-2 mb-4">
+                                <h2 className="text-xs font-bold uppercase tracking-wider text-[var(--ink)] flex items-center gap-1.5">
                                     <BookOpen className="size-3.5 text-neutral-600" />
                                     <span>3. Integrasi Akun Buku Besar (COA)</span>
                                 </h2>
@@ -275,7 +275,7 @@ export const AssetCategoryCreate: React.FC = () => {
 
                             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
                                 <div>
-                                    <label className="block text-neutral-700 dark:text-neutral-300 font-bold mb-1">
+                                    <label className="block text-[var(--ink-2)] font-bold mb-1">
                                         Akun Aset Tetap
                                     </label>
                                     <SearchableSelect
@@ -290,7 +290,7 @@ export const AssetCategoryCreate: React.FC = () => {
                                 </div>
 
                                 <div>
-                                    <label className="block text-neutral-700 dark:text-neutral-300 font-bold mb-1">
+                                    <label className="block text-[var(--ink-2)] font-bold mb-1">
                                         Akun Akumulasi Penyusutan
                                     </label>
                                     <SearchableSelect
@@ -305,7 +305,7 @@ export const AssetCategoryCreate: React.FC = () => {
                                 </div>
 
                                 <div>
-                                    <label className="block text-neutral-700 dark:text-neutral-300 font-bold mb-1">
+                                    <label className="block text-[var(--ink-2)] font-bold mb-1">
                                         Akun Beban Penyusutan
                                     </label>
                                     <SearchableSelect
@@ -326,9 +326,9 @@ export const AssetCategoryCreate: React.FC = () => {
                                     id="is_active"
                                     checked={form.is_active}
                                     onChange={(e) => setForm({ ...form, is_active: e.target.checked })}
-                                    className="rounded-none border-neutral-300 text-neutral-900 focus:ring-0"
+                                    className="rounded-[5px] border-neutral-300 text-neutral-900 focus:ring-0"
                                 />
-                                <label htmlFor="is_active" className="text-xs font-semibold text-neutral-700 dark:text-neutral-300 cursor-pointer">
+                                <label htmlFor="is_active" className="text-xs font-semibold text-[var(--ink-2)] cursor-pointer">
                                     Status Kategori Aktif (Dapat dipilih saat pendaftaran aset baru)
                                 </label>
                             </div>
@@ -336,13 +336,13 @@ export const AssetCategoryCreate: React.FC = () => {
                     </div>
 
                     {/* Footer Actions */}
-                    <div className="p-4 border-t border-neutral-200 dark:border-neutral-800 bg-neutral-50/50 dark:bg-neutral-900/30 flex items-center justify-end gap-2">
+                    <div className="p-4 border-t border-[var(--line)] bg-[var(--subtle)] flex items-center justify-end gap-2">
                         <Link to="/aset/categories">
                             <Button
                                 type="button"
                                 variant="outline"
                                 size="sm"
-                                className="rounded-none h-8 text-xs border border-neutral-200 dark:border-neutral-800"
+                                className="rounded-[5px] h-8 text-xs border border-[var(--line)]"
                             >
                                 Batal
                             </Button>
@@ -352,7 +352,7 @@ export const AssetCategoryCreate: React.FC = () => {
                                 type="submit"
                                 disabled={submitting}
                                 size="sm"
-                                className="bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 hover:bg-neutral-800 rounded-none h-8 px-4 text-xs font-semibold gap-1.5 shadow-none"
+                                className="bg-[var(--wa)] text-white hover:bg-[var(--wa-hover)] rounded-[5px] h-8 px-4 text-xs font-semibold gap-1.5 shadow-none"
                             >
                                 <Save className="size-3.5" />
                                 <span>{submitting ? 'Menyimpan...' : 'Simpan Kategori'}</span>

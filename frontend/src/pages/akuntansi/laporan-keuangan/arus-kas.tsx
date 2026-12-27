@@ -118,27 +118,27 @@ export default function LaporanArusKas() {
         <AppLayout breadcrumbs={breadcrumbs}>
             <div className="w-full max-w-full">
                 {/* ─── Satu Kontainer Card Utuh (Single Unified Card Container) ──── */}
-                <div className="w-full border border-neutral-200 dark:border-neutral-800 rounded-none bg-white dark:bg-neutral-950 overflow-hidden shadow-none">
+                <div className="w-full border border-[var(--line)] rounded-[6px] bg-[var(--canvas)] overflow-hidden shadow-none">
                     {/* 1. Header Bar: Icon-Only Back Button + Title on Left, Empty beside Title */}
-                    <div className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950">
+                    <div className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--line)] bg-[var(--canvas)]">
                         <div className="flex items-center gap-3">
                             <Button
                                 type="button"
                                 variant="outline"
                                 size="sm"
                                 onClick={() => navigate('/akuntansi/laporan-keuangan')}
-                                className="h-8 w-8 p-0 rounded-none border border-neutral-200 dark:border-neutral-800 shadow-none text-neutral-700 dark:text-neutral-300"
+                                className="h-8 w-8 p-0 rounded-[5px] border border-[var(--line)] shadow-none text-[var(--ink-2)]"
                                 title="Kembali ke Daftar Laporan"
                             >
                                 <ArrowLeft className="size-4" />
                             </Button>
 
-                            <div className="size-8 bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 flex items-center justify-center font-bold text-sm shrink-0">
+                            <div className="size-8 rounded-[6px] bg-[var(--wa-tint)] text-[var(--wa)] border border-[var(--wa)]/15 flex items-center justify-center font-bold text-sm shrink-0">
                                 <Activity className="size-4" />
                             </div>
 
                             <div>
-                                <h1 className="text-sm font-bold uppercase tracking-tight text-neutral-900 dark:text-white">
+                                <h1 className="text-sm font-bold uppercase tracking-tight text-[var(--ink)]">
                                     Laporan Arus Kas (Statement of Cash Flows)
                                 </h1>
                                 <p className="text-[11px] text-neutral-500 font-mono">
@@ -158,7 +158,7 @@ export default function LaporanArusKas() {
                                     variant="outline"
                                     size="sm"
                                     onClick={() => toggleAllAccounts(allAccountIds)}
-                                    className="h-8 rounded-none border border-neutral-200 dark:border-neutral-800 text-xs px-2.5 gap-1.5 shadow-none"
+                                    className="h-8 rounded-[5px] border border-[var(--line)] text-xs px-2.5 gap-1.5 shadow-none"
                                     title={isAllExpanded ? 'Tutup Semua Rincian' : 'Buka Semua Rincian'}
                                 >
                                     <ChevronsUpDown className="size-3.5" />
@@ -172,7 +172,7 @@ export default function LaporanArusKas() {
                                 size="sm"
                                 onClick={fetchData}
                                 disabled={loading}
-                                className="h-8 rounded-none border border-neutral-200 dark:border-neutral-800 text-xs px-2.5 shadow-none"
+                                className="h-8 rounded-[5px] border border-[var(--line)] text-xs px-2.5 shadow-none"
                                 title="Segarkan Data"
                             >
                                 <RefreshCw className={cn('size-3.5', loading && 'animate-spin')} />
@@ -181,14 +181,14 @@ export default function LaporanArusKas() {
                     </div>
 
                     {/* 2. Shaded Filter Strip */}
-                    <div className="border-b border-neutral-200 dark:border-neutral-800 bg-neutral-50/70 dark:bg-neutral-900/40 px-4 py-2.5 flex flex-col md:flex-row md:items-center justify-between gap-3">
+                    <div className="border-b border-[var(--line)] bg-neutral-50/70 dark:bg-neutral-900/40 px-4 py-2.5 flex flex-col md:flex-row md:items-center justify-between gap-3">
                         <div className="flex items-center gap-3">
-                            <label className="flex items-center gap-2 text-xs text-neutral-700 dark:text-neutral-300 font-medium cursor-pointer select-none">
+                            <label className="flex items-center gap-2 text-xs text-[var(--ink-2)] font-medium cursor-pointer select-none">
                                 <input
                                     type="checkbox"
                                     checked={includePenyesuaian}
                                     onChange={(e) => setIncludePenyesuaian(e.target.checked)}
-                                    className="rounded-none border-neutral-300 dark:border-neutral-700 text-neutral-900 focus:ring-0 size-3.5"
+                                    className="rounded-[5px] border-neutral-300 dark:border-neutral-700 text-neutral-900 focus:ring-0 size-3.5"
                                 />
                                 <span>Sertakan Jurnal Penyesuaian (AJP)</span>
                             </label>
@@ -205,23 +205,23 @@ export default function LaporanArusKas() {
                                 type="date"
                                 value={startDate}
                                 onChange={(e) => setStartDate(e.target.value)}
-                                className="h-8 w-36 text-xs rounded-none border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-none font-mono"
+                                className="h-8 w-36 text-xs rounded-[5px] border-[var(--line)] bg-[var(--canvas)] shadow-none font-mono"
                             />
                             <span className="text-[11px] font-mono text-neutral-400">s/d</span>
                             <Input
                                 type="date"
                                 value={endDate}
                                 onChange={(e) => setEndDate(e.target.value)}
-                                className="h-8 w-36 text-xs rounded-none border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-none font-mono"
+                                className="h-8 w-36 text-xs rounded-[5px] border-[var(--line)] bg-[var(--canvas)] shadow-none font-mono"
                             />
                         </div>
                     </div>
 
                     {/* 3. Summary Metric Cards (KPI) */}
-                    <div className="p-4 border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950">
+                    <div className="p-4 border-b border-[var(--line)] bg-[var(--canvas)]">
                         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
                             {/* Saldo Awal */}
-                            <div className="p-3 border border-neutral-200 dark:border-neutral-800 bg-neutral-50/50 dark:bg-neutral-900/40">
+                            <div className="p-3 border border-[var(--line)] bg-neutral-50/50 dark:bg-neutral-900/40">
                                 <div className="flex items-center justify-between text-neutral-500 mb-1">
                                     <span className="text-[11px] font-semibold uppercase tracking-wider font-mono">
                                         Saldo Awal Kas
@@ -230,7 +230,7 @@ export default function LaporanArusKas() {
                                 </div>
                                 <div className={cn(
                                     'text-sm font-bold font-mono',
-                                    totalSaldoAwal < 0 ? 'text-rose-600 dark:text-rose-400' : 'text-neutral-900 dark:text-neutral-100'
+                                    totalSaldoAwal < 0 ? 'text-rose-600 dark:text-rose-400' : 'text-[var(--ink)]'
                                 )}>
                                     {formatRupiah(totalSaldoAwal)}
                                 </div>
@@ -240,7 +240,7 @@ export default function LaporanArusKas() {
                             </div>
 
                             {/* Kas Masuk */}
-                            <div className="p-3 border border-neutral-200 dark:border-neutral-800 bg-neutral-50/50 dark:bg-neutral-900/40">
+                            <div className="p-3 border border-[var(--line)] bg-neutral-50/50 dark:bg-neutral-900/40">
                                 <div className="flex items-center justify-between text-neutral-500 mb-1">
                                     <span className="text-[11px] font-semibold uppercase tracking-wider font-mono">
                                         Total Kas Masuk
@@ -256,7 +256,7 @@ export default function LaporanArusKas() {
                             </div>
 
                             {/* Kas Keluar */}
-                            <div className="p-3 border border-neutral-200 dark:border-neutral-800 bg-neutral-50/50 dark:bg-neutral-900/40">
+                            <div className="p-3 border border-[var(--line)] bg-neutral-50/50 dark:bg-neutral-900/40">
                                 <div className="flex items-center justify-between text-neutral-500 mb-1">
                                     <span className="text-[11px] font-semibold uppercase tracking-wider font-mono">
                                         Total Kas Keluar
@@ -272,7 +272,7 @@ export default function LaporanArusKas() {
                             </div>
 
                             {/* Net Arus Kas */}
-                            <div className="p-3 border border-neutral-200 dark:border-neutral-800 bg-neutral-50/50 dark:bg-neutral-900/40">
+                            <div className="p-3 border border-[var(--line)] bg-neutral-50/50 dark:bg-neutral-900/40">
                                 <div className="flex items-center justify-between text-neutral-500 mb-1">
                                     <span className="text-[11px] font-semibold uppercase tracking-wider font-mono">
                                         Net Arus Kas
@@ -319,7 +319,7 @@ export default function LaporanArusKas() {
                     <div className="overflow-x-auto">
                         <table className="w-full text-sm border-collapse">
                             <thead>
-                                <tr className="border-b border-neutral-200 dark:border-neutral-800 bg-neutral-100/70 dark:bg-neutral-900/80 text-xs font-bold text-neutral-700 dark:text-neutral-300 uppercase tracking-wider">
+                                <tr className="border-b border-[var(--line)] bg-neutral-100/70 dark:bg-neutral-900/80 text-xs font-bold text-[var(--ink-2)] uppercase tracking-wider">
                                     <th className="py-3 px-4 text-left w-12">#</th>
                                     <th className="py-3 px-4 text-left w-40">Kode Akun</th>
                                     <th className="py-3 px-4 text-left">Nama Rekening Kas / Bank</th>
@@ -330,7 +330,7 @@ export default function LaporanArusKas() {
                                     <th className="py-3 px-4 text-right w-36">Saldo Akhir</th>
                                 </tr>
                             </thead>
-                            <tbody className="divide-y divide-neutral-100 dark:divide-neutral-900">
+                            <tbody className="divide-y divide-[var(--line)]">
                                 {loading ? (
                                     <tr>
                                         <td colSpan={8} className="py-14 text-center text-neutral-500 text-sm">
@@ -358,17 +358,17 @@ export default function LaporanArusKas() {
                                             <React.Fragment key={group.akun.id}>
                                                 <tr
                                                     onClick={() => toggleAccount(group.akun.id)}
-                                                    className="hover:bg-neutral-50/70 dark:hover:bg-neutral-900/50 cursor-pointer transition select-none bg-white dark:bg-neutral-950"
+                                                    className="hover:bg-neutral-50/70 dark:hover:bg-neutral-900/50 cursor-pointer transition select-none bg-[var(--canvas)]"
                                                 >
                                                     <td className="py-3 px-4 font-mono text-neutral-400 text-xs">
                                                         {idx + 1}
                                                     </td>
                                                     <td className="py-3 px-4">
-                                                        <span className="font-mono text-xs font-bold px-2 py-0.5 bg-neutral-100 text-neutral-800 dark:bg-neutral-800 dark:text-neutral-200 border border-neutral-300 dark:border-neutral-700 rounded-none inline-block">
+                                                        <span className="font-mono text-xs font-bold px-2 py-0.5 bg-neutral-100 text-neutral-800 dark:bg-neutral-800 dark:text-neutral-200 border border-neutral-300 dark:border-neutral-700 rounded-[5px] inline-block">
                                                             {group.akun.kode_akun}
                                                         </span>
                                                     </td>
-                                                    <td className="py-3 px-4 font-semibold text-neutral-900 dark:text-neutral-100">
+                                                    <td className="py-3 px-4 font-semibold text-[var(--ink)]">
                                                         <div className="flex items-center gap-2">
                                                             {isExpanded ? (
                                                                 <ChevronDown className="size-4 text-neutral-400" />
@@ -383,7 +383,7 @@ export default function LaporanArusKas() {
                                                     </td>
                                                     <td className={cn(
                                                         'py-3 px-4 text-right font-mono font-medium tabular-nums',
-                                                        saldoAwalNum < 0 ? 'text-rose-600 dark:text-rose-400 font-semibold' : 'text-neutral-700 dark:text-neutral-300'
+                                                        saldoAwalNum < 0 ? 'text-rose-600 dark:text-rose-400 font-semibold' : 'text-[var(--ink-2)]'
                                                     )}>
                                                         {formatRupiah(saldoAwalNum)}
                                                     </td>
@@ -401,7 +401,7 @@ export default function LaporanArusKas() {
                                                     </td>
                                                     <td className={cn(
                                                         'py-3 px-4 text-right font-mono font-bold tabular-nums',
-                                                        saldoAkhirNum < 0 ? 'text-rose-600 dark:text-rose-400 font-semibold' : 'text-neutral-900 dark:text-white'
+                                                        saldoAkhirNum < 0 ? 'text-rose-600 dark:text-rose-400 font-semibold' : 'text-[var(--ink)]'
                                                     )}>
                                                         {formatRupiah(saldoAkhirNum)}
                                                     </td>
@@ -410,14 +410,14 @@ export default function LaporanArusKas() {
                                                 {/* Expanded Transaction Details */}
                                                 {isExpanded && (
                                                     <tr>
-                                                        <td colSpan={8} className="p-0 bg-neutral-50/50 dark:bg-neutral-900/30">
-                                                            <div className="px-6 py-3 border-y border-neutral-200 dark:border-neutral-800">
-                                                                <div className="text-xs font-bold uppercase tracking-wider text-neutral-600 dark:text-neutral-400 mb-2">
+                                                        <td colSpan={8} className="p-0 bg-[var(--subtle)]">
+                                                            <div className="px-6 py-3 border-y border-[var(--line)]">
+                                                                <div className="text-xs font-bold uppercase tracking-wider text-[var(--ink-2)] mb-2">
                                                                     Rincian Mutasi Kas: {group.akun.kode_akun} - {group.akun.nama_akun}
                                                                 </div>
-                                                                <table className="w-full text-xs border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950">
+                                                                <table className="w-full text-xs border border-[var(--line)] bg-[var(--canvas)]">
                                                                     <thead>
-                                                                        <tr className="border-b border-neutral-200 dark:border-neutral-800 bg-neutral-100/60 dark:bg-neutral-900/60 text-[11px] font-semibold text-neutral-500 uppercase tracking-wider">
+                                                                        <tr className="border-b border-[var(--line)] bg-neutral-100/60 dark:bg-neutral-900/60 text-[11px] font-semibold text-neutral-500 uppercase tracking-wider">
                                                                             <th className="py-2 px-3 text-left w-28">Tanggal</th>
                                                                             <th className="py-2 px-3 text-left w-44">No. Jurnal</th>
                                                                             <th className="py-2 px-3 text-left">Keterangan Transaksi</th>
@@ -426,7 +426,7 @@ export default function LaporanArusKas() {
                                                                             <th className="py-2 px-3 text-right w-36">Net (Rp)</th>
                                                                         </tr>
                                                                     </thead>
-                                                                    <tbody className="divide-y divide-neutral-100 dark:divide-neutral-900">
+                                                                    <tbody className="divide-y divide-[var(--line)]">
                                                                         {transaksiList.length === 0 ? (
                                                                             <tr>
                                                                                 <td colSpan={6} className="py-5 text-center text-neutral-400 italic font-mono text-[11px]">
@@ -438,13 +438,13 @@ export default function LaporanArusKas() {
                                                                                 const txNet = Number(tx.net || 0);
                                                                                 return (
                                                                                     <tr key={tIdx} className="hover:bg-neutral-50 dark:hover:bg-neutral-900/40">
-                                                                                        <td className="py-2 px-3 font-mono text-neutral-600 dark:text-neutral-400">
+                                                                                        <td className="py-2 px-3 font-mono text-[var(--ink-2)]">
                                                                                             {tx.tanggal ? tx.tanggal.split('T')[0] : '—'}
                                                                                         </td>
-                                                                                        <td className="py-2 px-3 font-mono font-medium text-neutral-800 dark:text-neutral-200">
+                                                                                        <td className="py-2 px-3 font-mono font-medium text-[var(--ink)]">
                                                                                             {tx.referensi || '—'}
                                                                                         </td>
-                                                                                        <td className="py-2 px-3 text-neutral-800 dark:text-neutral-200">
+                                                                                        <td className="py-2 px-3 text-[var(--ink)]">
                                                                                             {tx.keterangan || '—'}
                                                                                         </td>
                                                                                         <td className="py-2 px-3 text-right font-mono text-emerald-700 dark:text-emerald-400">
@@ -476,7 +476,7 @@ export default function LaporanArusKas() {
                             </tbody>
                             {accounts.length > 0 && (
                                 <tfoot>
-                                    <tr className="border-t-2 border-neutral-300 dark:border-neutral-700 bg-neutral-100/70 dark:bg-neutral-900 font-bold text-sm text-neutral-900 dark:text-white">
+                                    <tr className="border-t-2 border-neutral-300 dark:border-neutral-700 bg-neutral-100/70 dark:bg-neutral-900 font-bold text-sm text-[var(--ink)]">
                                         <td colSpan={3} className="py-3 px-4 text-right uppercase text-xs tracking-wider">
                                             Total Arus Kas:
                                         </td>

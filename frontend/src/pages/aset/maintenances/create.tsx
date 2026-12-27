@@ -138,27 +138,27 @@ export const AssetMaintenanceCreate: React.FC = () => {
             <div className="w-full max-w-full space-y-4">
                 <form
                     onSubmit={handleSubmit}
-                    className="w-full border border-neutral-200 dark:border-neutral-800 rounded-none bg-white dark:bg-neutral-950 overflow-hidden shadow-none"
+                    className="w-full border border-[var(--line)] rounded-[6px] bg-[var(--canvas)] overflow-hidden shadow-none"
                 >
                     {/* Header Bar */}
-                    <div className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950">
+                    <div className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--line)] bg-[var(--canvas)]">
                         <div className="flex items-center gap-2.5">
                             <Link to={backTarget}>
                                 <Button
                                     type="button"
                                     variant="outline"
                                     size="sm"
-                                    className="h-8 w-8 p-0 rounded-none border border-neutral-200 dark:border-neutral-800 shadow-none text-neutral-700 dark:text-neutral-300"
+                                    className="h-8 w-8 p-0 rounded-[5px] border border-[var(--line)] shadow-none text-[var(--ink-2)]"
                                     title="Kembali"
                                 >
                                     <ArrowLeft className="size-4" />
                                 </Button>
                             </Link>
-                            <div className="size-8 bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 flex items-center justify-center font-bold text-sm shrink-0">
+                            <div className="size-8 rounded-[6px] bg-[var(--wa-tint)] text-[var(--wa)] border border-[var(--wa)]/15 flex items-center justify-center font-bold text-sm shrink-0">
                                 <Wrench className="size-4" />
                             </div>
                             <div>
-                                <h1 className="text-sm font-bold uppercase tracking-tight text-neutral-900 dark:text-white">
+                                <h1 className="text-sm font-bold uppercase tracking-tight text-[var(--ink)]">
                                     Catat Pemeliharaan / Servis Aset
                                 </h1>
                                 <p className="text-xs text-neutral-500 font-mono mt-0.5">
@@ -172,8 +172,8 @@ export const AssetMaintenanceCreate: React.FC = () => {
                     <div className="p-4 space-y-6 text-xs">
                         {/* Section 1: Rincian Pekerjaan Servis */}
                         <div>
-                            <div className="border-b border-neutral-200 dark:border-neutral-800 pb-2 mb-4">
-                                <h2 className="text-xs font-bold uppercase tracking-wider text-neutral-900 dark:text-white flex items-center gap-1.5">
+                            <div className="border-b border-[var(--line)] pb-2 mb-4">
+                                <h2 className="text-xs font-bold uppercase tracking-wider text-[var(--ink)] flex items-center gap-1.5">
                                     <Wrench className="size-3.5 text-neutral-600" />
                                     <span>1. Rincian Pekerjaan Servis</span>
                                 </h2>
@@ -181,7 +181,7 @@ export const AssetMaintenanceCreate: React.FC = () => {
 
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
                                 <div>
-                                    <label className="block text-neutral-700 dark:text-neutral-300 font-bold mb-1">
+                                    <label className="block text-[var(--ink-2)] font-bold mb-1">
                                         Pilih Aset <span className="text-rose-500">*</span>
                                     </label>
                                     <SearchableSelect
@@ -193,7 +193,7 @@ export const AssetMaintenanceCreate: React.FC = () => {
                                 </div>
 
                                 <div>
-                                    <label className="block text-neutral-700 dark:text-neutral-300 font-bold mb-1">
+                                    <label className="block text-[var(--ink-2)] font-bold mb-1">
                                         Tanggal Pemeliharaan <span className="text-rose-500">*</span>
                                     </label>
                                     <Input
@@ -201,14 +201,14 @@ export const AssetMaintenanceCreate: React.FC = () => {
                                         value={form.maintenance_date}
                                         onChange={(e) => setForm({ ...form, maintenance_date: e.target.value })}
                                         required
-                                        className="h-8 text-xs rounded-none font-mono"
+                                        className="h-8 text-xs rounded-[5px] font-mono"
                                     />
                                 </div>
                             </div>
 
                             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
                                 <div>
-                                    <label className="block text-neutral-700 dark:text-neutral-300 font-bold mb-1">
+                                    <label className="block text-[var(--ink-2)] font-bold mb-1">
                                         Kategori / Jenis Pemeliharaan <span className="text-rose-500">*</span>
                                     </label>
                                     <SearchableSelect
@@ -225,7 +225,7 @@ export const AssetMaintenanceCreate: React.FC = () => {
                                 </div>
 
                                 <div>
-                                    <label className="block text-neutral-700 dark:text-neutral-300 font-bold mb-1">
+                                    <label className="block text-[var(--ink-2)] font-bold mb-1">
                                         Status Pengerjaan
                                     </label>
                                     <SearchableSelect
@@ -241,7 +241,7 @@ export const AssetMaintenanceCreate: React.FC = () => {
                                 </div>
 
                                 <div>
-                                    <label className="block text-neutral-700 dark:text-neutral-300 font-bold mb-1">
+                                    <label className="block text-[var(--ink-2)] font-bold mb-1">
                                         Biaya Servis / Penggantian (Rp)
                                     </label>
                                     <Input
@@ -251,39 +251,39 @@ export const AssetMaintenanceCreate: React.FC = () => {
                                         value={form.cost}
                                         onChange={(e) => setForm({ ...form, cost: e.target.value })}
                                         placeholder="0"
-                                        className="h-8 text-xs rounded-none font-mono"
+                                        className="h-8 text-xs rounded-[5px] font-mono"
                                     />
                                 </div>
                             </div>
 
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
                                 <div>
-                                    <label className="block text-neutral-700 dark:text-neutral-300 font-bold mb-1">
+                                    <label className="block text-[var(--ink-2)] font-bold mb-1">
                                         Nama Bengkel / Vendor / Penyedia Servis
                                     </label>
                                     <Input
                                         value={form.vendor_name}
                                         onChange={(e) => setForm({ ...form, vendor_name: e.target.value })}
                                         placeholder="Contoh: Auto 2000 / CV Medika Servis..."
-                                        className="h-8 text-xs rounded-none"
+                                        className="h-8 text-xs rounded-[5px]"
                                     />
                                 </div>
 
                                 <div>
-                                    <label className="block text-neutral-700 dark:text-neutral-300 font-bold mb-1">
+                                    <label className="block text-[var(--ink-2)] font-bold mb-1">
                                         Teknisi Pelaksana / PIC Internal
                                     </label>
                                     <Input
                                         value={form.performed_by}
                                         onChange={(e) => setForm({ ...form, performed_by: e.target.value })}
                                         placeholder="Nama staf pemeliharaan..."
-                                        className="h-8 text-xs rounded-none"
+                                        className="h-8 text-xs rounded-[5px]"
                                     />
                                 </div>
                             </div>
 
                             <div className="mb-4">
-                                <label className="block text-neutral-700 dark:text-neutral-300 font-bold mb-1">
+                                <label className="block text-[var(--ink-2)] font-bold mb-1">
                                     Deskripsi Pekerjaan / Temuan Kerusakan
                                 </label>
                                 <textarea
@@ -291,32 +291,32 @@ export const AssetMaintenanceCreate: React.FC = () => {
                                     onChange={(e) => setForm({ ...form, description: e.target.value })}
                                     rows={2}
                                     placeholder="Rincian suku cadang yang diganti, tindakan teknis..."
-                                    className="w-full text-xs p-2 rounded-none border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 focus:outline-none"
+                                    className="w-full text-xs p-2 rounded-[5px] border border-[var(--line)] bg-[var(--canvas)] focus:outline-none"
                                 />
                             </div>
 
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 <div>
-                                    <label className="block text-neutral-700 dark:text-neutral-300 font-bold mb-1">
+                                    <label className="block text-[var(--ink-2)] font-bold mb-1">
                                         Target Pemeliharaan Berikutnya (Opsional)
                                     </label>
                                     <Input
                                         type="date"
                                         value={form.next_maintenance_date}
                                         onChange={(e) => setForm({ ...form, next_maintenance_date: e.target.value })}
-                                        className="h-8 text-xs rounded-none font-mono"
+                                        className="h-8 text-xs rounded-[5px] font-mono"
                                     />
                                 </div>
 
                                 <div>
-                                    <label className="block text-neutral-700 dark:text-neutral-300 font-bold mb-1">
+                                    <label className="block text-[var(--ink-2)] font-bold mb-1">
                                         Catatan / Garansi Servis
                                     </label>
                                     <Input
                                         value={form.notes}
                                         onChange={(e) => setForm({ ...form, notes: e.target.value })}
                                         placeholder="Contoh: Garansi servis 30 hari..."
-                                        className="h-8 text-xs rounded-none"
+                                        className="h-8 text-xs rounded-[5px]"
                                     />
                                 </div>
                             </div>
@@ -324,13 +324,13 @@ export const AssetMaintenanceCreate: React.FC = () => {
                     </div>
 
                     {/* Footer Actions */}
-                    <div className="p-4 border-t border-neutral-200 dark:border-neutral-800 bg-neutral-50/50 dark:bg-neutral-900/30 flex items-center justify-end gap-2">
+                    <div className="p-4 border-t border-[var(--line)] bg-[var(--subtle)] flex items-center justify-end gap-2">
                         <Link to={backTarget}>
                             <Button
                                 type="button"
                                 variant="outline"
                                 size="sm"
-                                className="rounded-none h-8 text-xs border border-neutral-200 dark:border-neutral-800"
+                                className="rounded-[5px] h-8 text-xs border border-[var(--line)]"
                             >
                                 Batal
                             </Button>
@@ -340,7 +340,7 @@ export const AssetMaintenanceCreate: React.FC = () => {
                                 type="submit"
                                 disabled={submitting}
                                 size="sm"
-                                className="bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 hover:bg-neutral-800 rounded-none h-8 px-4 text-xs font-semibold gap-1.5 shadow-none"
+                                className="bg-[var(--wa)] text-white hover:bg-[var(--wa-hover)] rounded-[5px] h-8 px-4 text-xs font-semibold gap-1.5 shadow-none"
                             >
                                 <Save className="size-3.5" />
                                 <span>{submitting ? 'Menyimpan...' : 'Simpan Pemeliharaan'}</span>

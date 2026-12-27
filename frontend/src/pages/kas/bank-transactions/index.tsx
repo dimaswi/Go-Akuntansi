@@ -200,15 +200,15 @@ export default function BankTransactionIndex() {
         <AppLayout breadcrumbs={breadcrumbs}>
             <div className="w-full max-w-full">
                 {/* Satu Kontainer Card Utuh (Single Unified Card Container) */}
-                <div className="w-full border border-neutral-200 dark:border-neutral-800 rounded-none bg-white dark:bg-neutral-950 overflow-hidden shadow-none">
+                <div className="w-full border border-[var(--line)] rounded-[6px] bg-[var(--canvas)] overflow-hidden shadow-none">
                     {/* 1. Header Bar: Title on Left, Action Buttons on Right */}
-                    <div className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950">
+                    <div className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--line)] bg-[var(--canvas)]">
                         <div className="flex items-center gap-2.5">
-                            <div className="size-8 bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 flex items-center justify-center font-bold text-sm shrink-0">
+                            <div className="size-8 rounded-[6px] bg-[var(--wa-tint)] text-[var(--wa)] border border-[var(--wa)]/15 flex items-center justify-center font-bold text-sm shrink-0">
                                 <Landmark className="size-4" />
                             </div>
                             <div>
-                                <h1 className="text-sm font-bold uppercase tracking-tight text-neutral-900 dark:text-white">
+                                <h1 className="text-sm font-bold uppercase tracking-tight text-[var(--ink)]">
                                     Transaksi Bank (Bank Movement)
                                 </h1>
                                 <p className="text-[11px] text-neutral-500 font-mono flex items-center gap-1.5">
@@ -230,7 +230,7 @@ export default function BankTransactionIndex() {
                                     variant="ghost"
                                     size="sm"
                                     onClick={handleReset}
-                                    className="h-8 text-xs text-neutral-500 hover:text-neutral-900 dark:hover:text-neutral-100 gap-1 px-2.5 rounded-none"
+                                    className="h-8 text-xs text-neutral-500 hover:text-neutral-900 dark:hover:text-neutral-100 gap-1 px-2.5 rounded-[5px]"
                                     title="Reset semua filter ke default"
                                 >
                                     <RotateCcw className="size-3.5" />
@@ -244,7 +244,7 @@ export default function BankTransactionIndex() {
                                 size="sm"
                                 onClick={() => fetchTransactions()}
                                 disabled={loading}
-                                className="h-8 rounded-none border border-neutral-200 dark:border-neutral-800 text-xs px-2.5 shadow-none"
+                                className="h-8 rounded-[5px] border border-[var(--line)] text-xs px-2.5 shadow-none"
                                 title="Segarkan Data"
                             >
                                 <RefreshCw className={cn('size-3.5', loading && 'animate-spin')} />
@@ -253,7 +253,7 @@ export default function BankTransactionIndex() {
                             <Can permission={['kas.bank-transaction.create', 'kas.cash-management.daily-entry']}>
                                 <Button
                                     size="sm"
-                                    className="bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 hover:bg-neutral-800 rounded-none h-8 px-3 text-xs font-semibold gap-1.5 shadow-none"
+                                    className="bg-[var(--wa)] text-white hover:bg-[var(--wa-hover)] rounded-[5px] h-8 px-3 text-xs font-semibold gap-1.5 shadow-none"
                                     onClick={() => navigate('/kas/bank-transactions/create')}
                                 >
                                     <Plus className="size-3.5" />
@@ -264,11 +264,11 @@ export default function BankTransactionIndex() {
                     </div>
 
                     {/* 2. Shaded Filter Strip */}
-                    <div className="border-b border-neutral-200 dark:border-neutral-800 bg-neutral-50/70 dark:bg-neutral-900/40 px-4 py-2.5">
+                    <div className="border-b border-[var(--line)] bg-neutral-50/70 dark:bg-neutral-900/40 px-4 py-2.5">
                         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
                             {/* Search */}
                             <div>
-                                <label className="text-[11px] font-semibold text-neutral-600 dark:text-neutral-400 uppercase tracking-wider block mb-1">
+                                <label className="text-[11px] font-semibold text-[var(--ink-2)] uppercase tracking-wider block mb-1">
                                     Cari No. Transaksi / Pihak
                                 </label>
                                 <div className="relative">
@@ -281,14 +281,14 @@ export default function BankTransactionIndex() {
                                             setSearchTerm(e.target.value);
                                             setPage(1);
                                         }}
-                                        className="h-8 pl-8 text-xs rounded-none border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-none font-mono"
+                                        className="h-8 pl-8 text-xs rounded-[5px] border-[var(--line)] bg-[var(--canvas)] shadow-none font-mono"
                                     />
                                 </div>
                             </div>
 
                             {/* Rekening Bank */}
                             <div>
-                                <label className="text-xs font-semibold text-neutral-700 dark:text-neutral-300 uppercase tracking-wider block mb-1">
+                                <label className="text-xs font-semibold text-[var(--ink-2)] uppercase tracking-wider block mb-1">
                                     Rekening Bank
                                 </label>
                                 <SearchableSelect
@@ -299,13 +299,13 @@ export default function BankTransactionIndex() {
                                         setPage(1);
                                     }}
                                     placeholder="Semua Rekening Bank"
-                                    className="h-8 text-xs rounded-none border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-none"
+                                    className="h-8 text-xs rounded-[5px] border-[var(--line)] bg-[var(--canvas)] shadow-none"
                                 />
                             </div>
 
                             {/* Jenis Mutasi (Synced with Laravel) */}
                             <div>
-                                <label className="text-xs font-semibold text-neutral-700 dark:text-neutral-300 uppercase tracking-wider block mb-1">
+                                <label className="text-xs font-semibold text-[var(--ink-2)] uppercase tracking-wider block mb-1">
                                     Jenis Mutasi
                                 </label>
                                 <NativeSearchableSelect
@@ -314,7 +314,7 @@ export default function BankTransactionIndex() {
                                         setJenisFilter(e.target.value);
                                         setPage(1);
                                     }}
-                                    className="h-8 w-full border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 px-2.5 text-xs text-neutral-900 dark:text-neutral-100 rounded-none shadow-none outline-none cursor-pointer font-medium"
+                                    className="h-8 w-full border border-[var(--line)] bg-[var(--canvas)] px-2.5 text-xs text-[var(--ink)] rounded-[5px] shadow-none outline-none cursor-pointer font-medium"
                                 >
                                     <option value="all">Semua Jenis Mutasi</option>
                                     <option value="penerimaan">Penerimaan Bank (Masuk)</option>
@@ -326,7 +326,7 @@ export default function BankTransactionIndex() {
 
                             {/* Status */}
                             <div>
-                                <label className="text-xs font-semibold text-neutral-700 dark:text-neutral-300 uppercase tracking-wider block mb-1">
+                                <label className="text-xs font-semibold text-[var(--ink-2)] uppercase tracking-wider block mb-1">
                                     Status Jurnal
                                 </label>
                                 <NativeSearchableSelect
@@ -335,7 +335,7 @@ export default function BankTransactionIndex() {
                                         setStatusFilter(e.target.value);
                                         setPage(1);
                                     }}
-                                    className="h-8 w-full border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 px-2.5 text-xs text-neutral-900 dark:text-neutral-100 rounded-none shadow-none outline-none cursor-pointer font-medium"
+                                    className="h-8 w-full border border-[var(--line)] bg-[var(--canvas)] px-2.5 text-xs text-[var(--ink)] rounded-[5px] shadow-none outline-none cursor-pointer font-medium"
                                 >
                                     <option value="all">Semua Status</option>
                                     <option value="draft">Draft</option>
@@ -345,7 +345,7 @@ export default function BankTransactionIndex() {
 
                             {/* Dari Tanggal */}
                             <div>
-                                <label className="text-xs font-semibold text-neutral-700 dark:text-neutral-300 uppercase tracking-wider block mb-1">
+                                <label className="text-xs font-semibold text-[var(--ink-2)] uppercase tracking-wider block mb-1">
                                     Dari Tanggal
                                 </label>
                                 <Input
@@ -355,13 +355,13 @@ export default function BankTransactionIndex() {
                                         setTanggalDari(e.target.value);
                                         setPage(1);
                                     }}
-                                    className="h-8 text-xs rounded-none border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-none font-mono"
+                                    className="h-8 text-xs rounded-[5px] border-[var(--line)] bg-[var(--canvas)] shadow-none font-mono"
                                 />
                             </div>
 
                             {/* Sampai Tanggal */}
                             <div>
-                                <label className="text-xs font-semibold text-neutral-700 dark:text-neutral-300 uppercase tracking-wider block mb-1">
+                                <label className="text-xs font-semibold text-[var(--ink-2)] uppercase tracking-wider block mb-1">
                                     Sampai Tanggal
                                 </label>
                                 <Input
@@ -371,35 +371,35 @@ export default function BankTransactionIndex() {
                                         setTanggalSampai(e.target.value);
                                         setPage(1);
                                     }}
-                                    className="h-8 text-xs rounded-none border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-none font-mono"
+                                    className="h-8 text-xs rounded-[5px] border-[var(--line)] bg-[var(--canvas)] shadow-none font-mono"
                                 />
                             </div>
                         </div>
                     </div>
 
                     {/* 3. Strip Ringkasan Saldo Mutasi Bank (Flat Divided Strip like Buku Besar - No Floating Nested Cards) */}
-                    <div className="grid grid-cols-2 md:grid-cols-4 border-b border-neutral-200 dark:border-neutral-800 divide-x divide-neutral-200 dark:divide-neutral-800 bg-neutral-50/40 dark:bg-neutral-900/30 text-xs font-mono">
+                    <div className="grid grid-cols-2 md:grid-cols-4 border-b border-[var(--line)] divide-x divide-[var(--line)] bg-[var(--subtle)] text-xs font-mono">
                         <div className="px-4 py-2.5">
-                            <span className="text-xs uppercase font-semibold text-neutral-500 dark:text-neutral-400 block">Total Penerimaan (Masuk)</span>
+                            <span className="text-xs uppercase font-semibold text-[var(--ink-3)] block">Total Penerimaan (Masuk)</span>
                             <span className="text-sm font-bold text-emerald-700 dark:text-emerald-400 block mt-0.5">
                                 {formatRupiah(totals.penerimaan)}
                             </span>
                         </div>
                         <div className="px-4 py-2.5">
-                            <span className="text-xs uppercase font-semibold text-neutral-500 dark:text-neutral-400 block">Total Pengeluaran (Keluar)</span>
+                            <span className="text-xs uppercase font-semibold text-[var(--ink-3)] block">Total Pengeluaran (Keluar)</span>
                             <span className="text-sm font-bold text-rose-700 dark:text-rose-400 block mt-0.5">
                                 {formatRupiah(totals.pengeluaran)}
                             </span>
                         </div>
                         <div className="px-4 py-2.5">
-                            <span className="text-xs uppercase font-semibold text-neutral-500 dark:text-neutral-400 block">Net Mutasi Kas Bank</span>
-                            <span className={cn("text-sm font-bold block mt-0.5", totals.net >= 0 ? "text-neutral-900 dark:text-neutral-100" : "text-rose-600")}>
+                            <span className="text-xs uppercase font-semibold text-[var(--ink-3)] block">Net Mutasi Kas Bank</span>
+                            <span className={cn("text-sm font-bold block mt-0.5", totals.net >= 0 ? "text-[var(--ink)]" : "text-rose-600")}>
                                 {formatRupiah(totals.net)}
                             </span>
                         </div>
                         <div className="px-4 py-2.5">
-                            <span className="text-xs uppercase font-semibold text-neutral-500 dark:text-neutral-400 block">Total Transaksi</span>
-                            <span className="text-sm font-bold text-neutral-900 dark:text-neutral-100 block mt-0.5">
+                            <span className="text-xs uppercase font-semibold text-[var(--ink-3)] block">Total Transaksi</span>
+                            <span className="text-sm font-bold text-[var(--ink)] block mt-0.5">
                                 {totalRecords} Data
                             </span>
                         </div>
@@ -409,7 +409,7 @@ export default function BankTransactionIndex() {
                     <div className="overflow-x-auto">
                         <table className="w-full text-xs border-collapse">
                             <thead>
-                                <tr className="border-b border-neutral-200 dark:border-neutral-800 bg-neutral-100/70 dark:bg-neutral-900/80 text-xs font-bold text-neutral-700 dark:text-neutral-300 uppercase tracking-wider">
+                                <tr className="border-b border-[var(--line)] bg-neutral-100/70 dark:bg-neutral-900/80 text-xs font-bold text-[var(--ink-2)] uppercase tracking-wider">
                                     <th className="py-2.5 px-3 text-left w-10 whitespace-nowrap">No</th>
                                     <th className="py-2.5 px-3 text-left w-36 whitespace-nowrap">No. Transaksi</th>
                                     <th className="py-2.5 px-3 text-left w-28 whitespace-nowrap">Tanggal</th>
@@ -422,7 +422,7 @@ export default function BankTransactionIndex() {
                                     <th className="py-2.5 px-3 text-right w-32 whitespace-nowrap">Aksi</th>
                                 </tr>
                             </thead>
-                            <tbody className={cn("divide-y divide-neutral-100 dark:divide-neutral-900 transition-opacity duration-150", loading && "opacity-50 pointer-events-none")}>
+                            <tbody className={cn("divide-y divide-[var(--line)] transition-opacity duration-150", loading && "opacity-50 pointer-events-none")}>
                                 {loading && transactions.length === 0 ? (
                                     <tr>
                                         <td colSpan={10} className="py-8 text-center text-neutral-500 text-xs">
@@ -447,11 +447,11 @@ export default function BankTransactionIndex() {
                                                 {(page - 1) * perPage + idx + 1}
                                             </td>
                                             <td className="py-1.5 px-3 whitespace-nowrap">
-                                                <span className="font-mono text-xs font-bold px-1.5 py-0.5 bg-neutral-100 text-neutral-800 dark:bg-neutral-800 dark:text-neutral-200 border border-neutral-300 dark:border-neutral-700 rounded-none inline-block">
+                                                <span className="font-mono text-xs font-bold px-1.5 py-0.5 bg-neutral-100 text-neutral-800 dark:bg-neutral-800 dark:text-neutral-200 border border-neutral-300 dark:border-neutral-700 rounded-[5px] inline-block">
                                                     {tx.nomor_transaksi}
                                                 </span>
                                             </td>
-                                            <td className="py-1.5 px-3 text-neutral-600 dark:text-neutral-400 font-mono text-xs whitespace-nowrap">
+                                            <td className="py-1.5 px-3 text-[var(--ink-2)] font-mono text-xs whitespace-nowrap">
                                                 {tx.tanggal_transaksi
                                                     ? new Date(tx.tanggal_transaksi).toLocaleDateString('id-ID', {
                                                         day: 'numeric',
@@ -461,7 +461,7 @@ export default function BankTransactionIndex() {
                                                     : '-'}
                                             </td>
                                             <td className="py-1.5 px-3 max-w-[180px]">
-                                                <div className="font-medium text-neutral-900 dark:text-neutral-100 text-xs truncate" title={tx.bank_account?.nama_bank}>
+                                                <div className="font-medium text-[var(--ink)] text-xs truncate" title={tx.bank_account?.nama_bank}>
                                                     {tx.bank_account?.nama_bank || '-'}
                                                 </div>
                                                 <div className="text-[11px] text-neutral-500 font-mono leading-none truncate">
@@ -471,7 +471,7 @@ export default function BankTransactionIndex() {
                                             <td className="py-1.5 px-3 text-center whitespace-nowrap">
                                                 <span
                                                     className={cn(
-                                                        'inline-block px-1.5 py-0.5 rounded-none text-[11px] font-semibold uppercase tracking-wider border whitespace-nowrap',
+                                                        'inline-block px-1.5 py-0.5 rounded-[5px] text-[11px] font-semibold uppercase tracking-wider border whitespace-nowrap',
                                                         tx.jenis_transaksi === 'penerimaan' || tx.jenis_transaksi === 'transfer_masuk'
                                                             ? 'bg-emerald-50 text-emerald-700 border-emerald-300 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800'
                                                             : 'bg-rose-50 text-rose-700 border-rose-300 dark:bg-rose-950/40 dark:text-rose-300 dark:border-rose-800'
@@ -481,7 +481,7 @@ export default function BankTransactionIndex() {
                                                 </span>
                                             </td>
                                             <td className="py-1.5 px-3 max-w-xs xl:max-w-md">
-                                                <div className="font-semibold text-neutral-900 dark:text-neutral-100 text-xs leading-tight truncate" title={tx.pihak_terkait || '-'}>
+                                                <div className="font-semibold text-[var(--ink)] text-xs leading-tight truncate" title={tx.pihak_terkait || '-'}>
                                                     {tx.pihak_terkait || '-'}
                                                 </div>
                                                 <div className="text-[11px] text-neutral-500 truncate leading-tight" title={tx.keterangan || '-'}>
@@ -507,7 +507,7 @@ export default function BankTransactionIndex() {
                                                         setReconcileTarget(tx);
                                                     }}
                                                     className={cn(
-                                                        'inline-flex items-center gap-1 px-1.5 py-0.5 rounded-none text-[11px] font-semibold uppercase tracking-wider border transition-colors whitespace-nowrap',
+                                                        'inline-flex items-center gap-1 px-1.5 py-0.5 rounded-[5px] text-[11px] font-semibold uppercase tracking-wider border transition-colors whitespace-nowrap',
                                                         tx.is_reconciled
                                                             ? 'bg-blue-50 text-blue-700 border-blue-300 hover:bg-blue-100 dark:bg-blue-950/40 dark:text-blue-300 dark:border-blue-800'
                                                             : 'bg-neutral-100 text-neutral-600 border-neutral-300 hover:bg-neutral-200 dark:bg-neutral-800 dark:text-neutral-400 dark:border-neutral-700'
@@ -530,7 +530,7 @@ export default function BankTransactionIndex() {
                                             <td className="py-1.5 px-3 text-center whitespace-nowrap">
                                                 <span
                                                     className={cn(
-                                                        'inline-block px-1.5 py-0 rounded-none text-[11px] font-semibold uppercase tracking-wider border whitespace-nowrap',
+                                                        'inline-block px-1.5 py-0 rounded-[5px] text-[11px] font-semibold uppercase tracking-wider border whitespace-nowrap',
                                                         tx.status === 'posted'
                                                             ? 'bg-emerald-50 text-emerald-700 border-emerald-300 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800'
                                                             : 'bg-amber-50 text-amber-700 border-amber-300 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800'
@@ -548,7 +548,7 @@ export default function BankTransactionIndex() {
                                                         <Button
                                                             variant="ghost"
                                                             size="sm"
-                                                            className="h-6 w-6 p-0 rounded-none text-neutral-600 hover:text-neutral-900"
+                                                            className="h-6 w-6 p-0 rounded-[5px] text-neutral-600 hover:text-neutral-900"
                                                             onClick={() => navigate(`/kas/bank-transactions/${tx.id}`)}
                                                             title="Lihat Detail"
                                                         >
@@ -562,7 +562,7 @@ export default function BankTransactionIndex() {
                                                                 <Button
                                                                     variant="ghost"
                                                                     size="sm"
-                                                                    className="h-6 w-6 p-0 rounded-none text-neutral-600 hover:text-neutral-900"
+                                                                    className="h-6 w-6 p-0 rounded-[5px] text-neutral-600 hover:text-neutral-900"
                                                                     onClick={() => navigate(`/kas/bank-transactions/${tx.id}/edit`)}
                                                                     title="Edit"
                                                                 >
@@ -573,7 +573,7 @@ export default function BankTransactionIndex() {
                                                                 <Button
                                                                     variant="ghost"
                                                                     size="sm"
-                                                                    className="h-6 w-6 p-0 rounded-none text-emerald-600 hover:text-emerald-700 hover:bg-emerald-50"
+                                                                    className="h-6 w-6 p-0 rounded-[5px] text-emerald-600 hover:text-emerald-700 hover:bg-emerald-50"
                                                                     onClick={() => navigate(`/kas/bank-transactions/${tx.id}/post-to-journal`)}
                                                                     title="Posting ke Jurnal"
                                                                 >
@@ -584,7 +584,7 @@ export default function BankTransactionIndex() {
                                                                 <Button
                                                                     variant="ghost"
                                                                     size="sm"
-                                                                    className="h-6 w-6 p-0 rounded-none text-rose-600 hover:text-rose-700 hover:bg-rose-50"
+                                                                    className="h-6 w-6 p-0 rounded-[5px] text-rose-600 hover:text-rose-700 hover:bg-rose-50"
                                                                     onClick={() => {
                                                                         setDeleteId(tx.id);
                                                                         setDeleteTx(tx);
@@ -600,7 +600,7 @@ export default function BankTransactionIndex() {
                                                             <Button
                                                                 variant="ghost"
                                                                 size="sm"
-                                                                className="h-6 w-6 p-0 rounded-none text-emerald-600 hover:text-emerald-800 hover:bg-emerald-50"
+                                                                className="h-6 w-6 p-0 rounded-[5px] text-emerald-600 hover:text-emerald-800 hover:bg-emerald-50"
                                                                 onClick={() => navigate(`/kas/bank-transactions/${tx.id}/post-to-journal`)}
                                                                 title="Lihat Jurnal"
                                                             >
@@ -618,7 +618,7 @@ export default function BankTransactionIndex() {
                     </div>
 
                     {/* 4. Pagination Section */}
-                    <div className="px-4 py-2.5 border-t border-neutral-200 dark:border-neutral-800 bg-neutral-50/50 dark:bg-neutral-900/30 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-neutral-600 dark:text-neutral-400 font-mono">
+                    <div className="px-4 py-2.5 border-t border-[var(--line)] bg-[var(--subtle)] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[var(--ink-2)] font-mono">
                         <div className="flex items-center gap-2">
                             <span>Baris per halaman:</span>
                             <NativeSearchableSelect
@@ -627,7 +627,7 @@ export default function BankTransactionIndex() {
                                     setPerPage(Number(e.target.value));
                                     setPage(1);
                                 }}
-                                className="h-7 border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 px-2 rounded-none text-xs text-neutral-800 dark:text-neutral-200 outline-none"
+                                className="h-7 border border-[var(--line)] bg-[var(--canvas)] px-2 rounded-[5px] text-xs text-[var(--ink)] outline-none"
                             >
                                 <option value={10}>10</option>
                                 <option value={20}>20</option>
@@ -650,7 +650,7 @@ export default function BankTransactionIndex() {
                                     size="sm"
                                     onClick={() => setPage(1)}
                                     disabled={page <= 1 || loading}
-                                    className="h-7 w-7 p-0 rounded-none border-neutral-200 dark:border-neutral-800 shadow-none"
+                                    className="h-7 w-7 p-0 rounded-[5px] border-[var(--line)] shadow-none"
                                     title="Halaman Pertama"
                                 >
                                     <ChevronsLeft className="size-3.5" />
@@ -660,7 +660,7 @@ export default function BankTransactionIndex() {
                                     size="sm"
                                     onClick={() => setPage((p) => Math.max(1, p - 1))}
                                     disabled={page <= 1 || loading}
-                                    className="h-7 w-7 p-0 rounded-none border-neutral-200 dark:border-neutral-800 shadow-none"
+                                    className="h-7 w-7 p-0 rounded-[5px] border-[var(--line)] shadow-none"
                                     title="Halaman Sebelumnya"
                                 >
                                     <ChevronLeft className="size-3.5" />
@@ -670,7 +670,7 @@ export default function BankTransactionIndex() {
                                     size="sm"
                                     onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
                                     disabled={page >= totalPages || loading}
-                                    className="h-7 w-7 p-0 rounded-none border-neutral-200 dark:border-neutral-800 shadow-none"
+                                    className="h-7 w-7 p-0 rounded-[5px] border-[var(--line)] shadow-none"
                                     title="Halaman Berikutnya"
                                 >
                                     <ChevronRight className="size-3.5" />
@@ -680,7 +680,7 @@ export default function BankTransactionIndex() {
                                     size="sm"
                                     onClick={() => setPage(totalPages)}
                                     disabled={page >= totalPages || loading}
-                                    className="h-7 w-7 p-0 rounded-none border-neutral-200 dark:border-neutral-800 shadow-none"
+                                    className="h-7 w-7 p-0 rounded-[5px] border-[var(--line)] shadow-none"
                                     title="Halaman Terakhir"
                                 >
                                     <ChevronsRight className="size-3.5" />
